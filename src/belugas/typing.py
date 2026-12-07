@@ -352,6 +352,7 @@ Themes = Literal[
     "monokai",
     "murphy",
     "native",
+    "night-owl",
     "nord-darker",
     "nord",
     "one-dark",

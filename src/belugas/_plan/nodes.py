@@ -350,6 +350,7 @@ Do NOT edit manually.
 Node = (
     Agg
     | AggColumns
+    | BaseScan
     | Cast
     | Drop
     | DropRows
@@ -361,6 +362,7 @@ Node = (
     | JoinAsof
     | JoinCross
     | Limit
+    | LogicalNode
     | Pivot
     | Rename
     | Select
@@ -373,7 +375,6 @@ Node = (
     | Unpivot
     | WithColumns
     | WithRowIndex
-    | BaseScan
 )
 """All nodes that can be part of the logical plan.
 
