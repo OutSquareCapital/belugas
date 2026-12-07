@@ -66,6 +66,7 @@ dev = [
     { name = "pytz" },
     { name = "ruff" },
     { name = "sdsort" },
+    { name = "tombi" },
     { name = "typer" },
 ]
 
@@ -92,6 +93,7 @@ dev = [
     { name = "pytz", specifier = ">=2025.2" },
     { name = "ruff", specifier = ">=0.14.14" },
     { name = "sdsort", specifier = ">=0.4.2" },
+    { name = "tombi", specifier = ">=1.5.4" },
     { name = "typer", specifier = ">=0.21.1" },
 ]
 
@@ -798,6 +800,28 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/2c/a2/baf597176256e6f51186acd6da64ed8bb38420ef03ee91d202071428341d/sqlglotc-30.38.0-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:151e8e57d13c59761c6ffc12b31280a9e99f35f4700daca3d90982cb7f21cfa4", size = 17657776, upload-time = "2026-12-04T14:47:52.19Z" },
     { url = "https://files.pythonhosted.org/packages/7f/69/0747592937b1f9854d0ffa290213ffb533fe991c1b9539a9e84568e28223/sqlglotc-30.38.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:e6a4f7d1f4bfe37cc1aa6190be8665d2952df84b751641bde9245161af937536", size = 18677201, upload-time = "2026-12-04T14:47:54.943Z" },
     { url = "https://files.pythonhosted.org/packages/8d/01/3a5a84e400a5fb4a8f81f44200d76f0e564d8daa702accb6b06164b3dfc0/sqlglotc-30.38.0-cp315-cp315-win_amd64.whl", hash = "sha256:5aa7a4e705b63d6cb0f00bae4dbb8cb16f3391308541888a80c3cca22fdf695b", size = 12233521, upload-time = "2026-12-04T14:47:56.794Z" },
+]
+
+[[package]]
+name = "tombi"
+version = "1.11.4"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/f6/10/a3a0e2f9479e1ae438267d6292d35c728398bd963c4dd16837be7787650d/tombi-1.11.4.tar.gz", hash = "sha256:09334e1033ba15eb23f643e4fbeeec2eb03d5c585bda65d36b467999f69858b3", size = 943865, upload-time = "2026-12-03T07:51:36.408Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/6e/bf/bb25fbb839f4143fbaeaf7336b422ed2fff523df7c3defc20f9e09c601a2/tombi-1.11.4-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:403ab5f7a84f03440b9c172f31dfc8361a64b4b9c9752f57cf5ee59e9f511cc5", size = 9459786, upload-time = "2026-12-03T07:50:31.04Z" },
+    { url = "https://files.pythonhosted.org/packages/8d/4e/fb142a4824f63d4d7e15693bce02bc247ed454b5df1c9587aafb719f52be/tombi-1.11.4-py3-none-macosx_11_0_arm64.whl", hash = "sha256:1e3c54c0193b49d5dc274f03a975b9c3f201b40b5dd55cf08f90d7fcd410a3e4", size = 8954946, upload-time = "2026-12-03T07:50:33.936Z" },
+    { url = "https://files.pythonhosted.org/packages/64/e4/e4802bac98bc8b72833a5fffb42fe802c6c136a661b537a005ed528e17eb/tombi-1.11.4-py3-none-manylinux2014_armv7l.manylinux_2_17_armv7l.whl", hash = "sha256:f527cbe0934b1f26e9f4f19814c7ccbdcafc66e1dfae229fce400877dc252116", size = 9378140, upload-time = "2026-12-03T07:50:36.723Z" },
+    { url = "https://files.pythonhosted.org/packages/fe/4f/35584dd1ee13ce179861241aa5b3b03ee41c11d7e60bbe739d860be95182/tombi-1.11.4-py3-none-manylinux2014_i686.manylinux_2_17_i686.whl", hash = "sha256:10570dd8904a57d1c520310135f89966bbab039c5fd3ebfb81696b7edafef9cd", size = 9857237, upload-time = "2026-12-03T07:50:39.021Z" },
+    { url = "https://files.pythonhosted.org/packages/c9/e8/b7d3235d3bcaf0e5da418cb6e91530901167ea5f0fea1a277a875d8dceac/tombi-1.11.4-py3-none-manylinux2014_ppc64le.manylinux_2_17_ppc64le.whl", hash = "sha256:85a7fa53967b8e76da55d1007df5a80f7301d7eced9f2896fd923e719cf23e5f", size = 10169204, upload-time = "2026-12-03T07:50:41.821Z" },
+    { url = "https://files.pythonhosted.org/packages/97/0f/84b61d68f30c585c8aac7df5f13be23ecd5bf724d42100176a9129a64bea/tombi-1.11.4-py3-none-manylinux2014_s390x.manylinux_2_17_s390x.whl", hash = "sha256:3ac3d166a50c1cf1bcde848df47b40952abf493785242eca3f70090b2cc990a2", size = 10028583, upload-time = "2026-12-03T07:50:44.429Z" },
+    { url = "https://files.pythonhosted.org/packages/d8/dd/140b1f89b9f7b3bfeaaea3e77a3a0361e5ec91fadc3a2a057991752c3b24/tombi-1.11.4-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:e496fd821bb92b2950a0fd6655d568e6823e459607a9f51f82d40ad37e7dd7cd", size = 9827193, upload-time = "2026-12-03T07:50:47.232Z" },
+    { url = "https://files.pythonhosted.org/packages/67/9d/af10e40cbf0d6de6fff17d03febf0f50dfa312372c8a51f33af347630246/tombi-1.11.4-py3-none-manylinux_2_28_aarch64.whl", hash = "sha256:1f70f9666f6f27740f5a6480dc2714c8a2b28e8f4208c3bfcd0181b6a4589fcb", size = 9203058, upload-time = "2026-12-03T07:50:50.273Z" },
+    { url = "https://files.pythonhosted.org/packages/8a/b8/0dce9a8638c0a41674f91e4dba2b2dc4c269c945d54676af5ce4a771dae5/tombi-1.11.4-py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:3526a5e230c3d06cf140e0c30d684e0c65f74c40ad9c77bab099837b8bdd626f", size = 9232537, upload-time = "2026-12-03T07:50:52.964Z" },
+    { url = "https://files.pythonhosted.org/packages/7f/b1/f20c5848a19608d956521b2da282077920c2996af0687044000566d3c3a0/tombi-1.11.4-py3-none-musllinux_1_2_armv7l.whl", hash = "sha256:f9260a097c110c4987bb03522a4ed26514a85b55dfb552ec27a22ad4c8672bd1", size = 9387303, upload-time = "2026-12-03T07:50:55.769Z" },
+    { url = "https://files.pythonhosted.org/packages/af/d0/f6ff7ac8769825175beeed989949e51c57f51a94ea22ca9816fff0e103bd/tombi-1.11.4-py3-none-musllinux_1_2_i686.whl", hash = "sha256:276317905df301b767a1f32717657c2ad53cccd9fd23a1a11ea8eecbfffd4ffe", size = 9694460, upload-time = "2026-12-03T07:50:58.583Z" },
+    { url = "https://files.pythonhosted.org/packages/40/d7/4905bc90beeba1ad73853d8b4e01926ea09fcc972612ee16484d2a5acf54/tombi-1.11.4-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:7f47e4312c7ec9f54bb6d1b95589b7cae720371d05ac93bccdeeca07e7de1115", size = 9914760, upload-time = "2026-12-03T07:51:01.272Z" },
+    { url = "https://files.pythonhosted.org/packages/35/32/a90c05d6f9a0f98f3b16a2ec869000a3cc9e5967fcd4627dcb1f77429ba4/tombi-1.11.4-py3-none-win32.whl", hash = "sha256:bf0d714aea9ef4c0e3245e78e133b516735ecb1f8d4aa0f5295443d6bf3bc2f5", size = 9402647, upload-time = "2026-12-03T07:51:03.694Z" },
+    { url = "https://files.pythonhosted.org/packages/79/5b/0b4e2e5570b1ae3ca508ae28cd2005c8ba560fb3e2241d71f718556839e7/tombi-1.11.4-py3-none-win_amd64.whl", hash = "sha256:351f3a76bb8c8e2f25bea847ea32726a1f08e433a71ac1f2a9da2d9b8748a81f", size = 10826491, upload-time = "2026-12-03T07:51:06.287Z" },
 ]
 
 [[package]]
