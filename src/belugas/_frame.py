@@ -86,7 +86,7 @@ class LazyFrame(CoreHandler[nodes.Node]):
     def _into_pl(self, *, lazy: Literal[False]) -> pl.DataFrame: ...
     def _into_pl(self, *, lazy: bool) -> pl.LazyFrame | pl.DataFrame:
         res = self._collect()
-        df = res.relation.pl(lazy=lazy)
+        df: pl.DataFrame | pl.LazyFrame = res.relation.pl(lazy=lazy)  # pyright: ignore[reportAny]
         if Marker.TEMP in res.schema:
             return df.drop(Marker.TEMP)
         return df
@@ -919,9 +919,9 @@ class LazyFrame(CoreHandler[nodes.Node]):
         render_mode: RenderModeLiteral | None = None,
     ) -> None:
         return self._collect().relation.show(
-            max_width=max_width,
-            max_rows=max_rows,
-            max_col_width=max_col_width,
+            max_width=max_width,  # pyright: ignore[reportArgumentType]
+            max_rows=max_rows,  # pyright: ignore[reportArgumentType]
+            max_col_width=max_col_width,  # pyright: ignore[reportArgumentType]
             null_value=null_value,
             render_mode=render_mode,
         )

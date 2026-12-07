@@ -35,7 +35,7 @@ def try_seq[T](val: TryIter[T]) -> Option[Seq[T]]:
     Returns:
         Option[Seq[T]]: `Some(Seq)` if the value is iterable, otherwise `None`.
     """
-    return try_iter(val).collect(Seq).then_some()
+    return try_iter(val).collect(Seq[T]).then_some()
 
 
 def try_iter[T](val: TryIter[T]) -> PyoIterator[T]:

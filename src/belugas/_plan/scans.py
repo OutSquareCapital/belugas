@@ -197,7 +197,7 @@ def _named(j: object) -> str:
     return f"column_{j}"
 
 
-def _into_tup[T](vals: Iterable[SupportsGetItem[T, T]], key: T) -> tuple[T, ...]:
+def _into_tup[K, V](vals: Iterable[SupportsGetItem[K, V]], key: K) -> tuple[V, ...]:
     return Iter(vals).map(operator.itemgetter(key)).collect(tuple)
 
 

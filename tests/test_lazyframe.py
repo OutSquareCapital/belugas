@@ -149,7 +149,7 @@ def test_sort_multiple_cols(
 def test_sort_no_nulls_handling() -> None:
     data = pl.DataFrame({"a": [3, 1, 2]})
     assert_lf_eq(
-        duckdb.from_arrow(data).sort("a").limit(1).pl(lazy=True),
+        duckdb.from_arrow(data).sort("a").limit(1).pl(lazy=True),  # pyright: ignore[reportAny]
         bl.LazyFrame(data).sort("a").limit(1),
     )
 
