@@ -32,9 +32,8 @@ lint.ignore = [
 lint.select = ["ALL"]
 preview = true
 
-[format]
-docstring-code-format = true
-preview = true
+[lint.flake8-pytest-style]
+parametrize-values-type = "tuple"
 
 [lint.pydocstyle]
 convention = "google"
@@ -55,3 +54,7 @@ convention = "google"
 
 [lint.isort]
 combine-as-imports = true
+
+[format]
+docstring-code-format = true
+preview = true

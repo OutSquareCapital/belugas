@@ -85,7 +85,7 @@ def test_timestamp(unit: t.TimeUnit) -> None:
     assert_eq(bl_dt.timestamp(unit), pl_dt.timestamp(unit))
 
 
-@pytest.mark.parametrize("fmt", ["%Y-%m-%d", "%H:%M"])
+@pytest.mark.parametrize("fmt", ("%Y-%m-%d", "%H:%M"))
 def test_date_time_boundaries(fmt: str) -> None:
     assert_eq(bl_dt.to_string(fmt), pl_dt.to_string(fmt))
 

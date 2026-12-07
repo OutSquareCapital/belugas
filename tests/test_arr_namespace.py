@@ -50,17 +50,17 @@ def test_get_out_of_bounds() -> None:
         assert_eq(bl_arr.get(10), pl_arr.get(10))
 
 
-@pytest.mark.parametrize("index", [0, 1, -1])
+@pytest.mark.parametrize("index", (0, 1, -1))
 def test_get(index: int) -> None:
     assert_eq(bl_arr.get(index), pl_arr.get(index))
 
 
-@pytest.mark.parametrize("n", [0, 1, 2, 20])
+@pytest.mark.parametrize("n", (0, 1, 2, 20))
 def test_head(n: int) -> None:
     assert_eq(bl_arr.head(n), pl_arr.head(n))
 
 
-@pytest.mark.parametrize("n", [0, 1, 2, 20])
+@pytest.mark.parametrize("n", (0, 1, 2, 20))
 def test_tail(n: int) -> None:
     assert_eq(bl_arr.tail(n), pl_arr.tail(n))
 
@@ -92,7 +92,7 @@ def test_head_tail_with_str_n() -> None:
 
 @pytest.mark.parametrize(
     "fns",
-    [
+    (
         (bl_arr.min, pl_arr.min),
         (bl_arr.max, pl_arr.max),
         (bl_arr.mean, pl_arr.mean),
@@ -103,7 +103,7 @@ def test_head_tail_with_str_n() -> None:
         (bl_arr.reverse, pl_arr.reverse),
         (bl_arr.len, pl_arr.len),
         (bl_arr.n_unique, pl_arr.n_unique),
-    ],
+    ),
 )
 def test_simple_method(fns: Fns) -> None:
     assert_eq(fns[0](), fns[1]())
@@ -111,14 +111,14 @@ def test_simple_method(fns: Fns) -> None:
 
 @pytest.mark.parametrize(
     "fns",
-    [(bl_arr_bool.any, pl_arr_bool.any), (bl_arr_bool.all, pl_arr_bool.all)],
+    ((bl_arr_bool.any, pl_arr_bool.any), (bl_arr_bool.all, pl_arr_bool.all)),
 )
 def test_simple_bool_methods(fns: Fns) -> None:
     assert_eq(fns[0](), fns[1]())
 
 
-@pytest.mark.parametrize("descending", [False, True])
-@pytest.mark.parametrize("nulls_last", [False, True])
+@pytest.mark.parametrize("descending", (False, True))
+@pytest.mark.parametrize("nulls_last", (False, True))
 def test_sort(descending: bool, nulls_last: bool) -> None:
     assert_eq(
         bl_arr.sort(descending=descending, nulls_last=nulls_last),
@@ -142,13 +142,13 @@ def test_eval_bool() -> None:
     assert_eq(bl_arr.eval(bl.element().gt(3)), pl_arr.eval(pl.element().gt(3)))
 
 
-@pytest.mark.parametrize("ddof", [0, 1])
-@pytest.mark.parametrize("fns", [(bl_arr.var, pl_arr.var), (bl_arr.std, pl_arr.std)])
+@pytest.mark.parametrize("ddof", (0, 1))
+@pytest.mark.parametrize("fns", ((bl_arr.var, pl_arr.var), (bl_arr.std, pl_arr.std)))
 def test_std_var(fns: FnsParam[int], ddof: int) -> None:
     assert_eq(fns[0](ddof), fns[1](ddof))
 
 
-@pytest.mark.parametrize("ignore_nulls", [False, True])
+@pytest.mark.parametrize("ignore_nulls", (False, True))
 def test_join(ignore_nulls: bool) -> None:
     assert_eq(
         bl_arr_str_vals.join("-", ignore_nulls=ignore_nulls),

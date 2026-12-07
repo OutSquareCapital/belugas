@@ -11,7 +11,7 @@ LEFT = pl.DataFrame({"id1": [1, 2, 3], "id2": ["a", "b", "c"], "a": [10, 20, 30]
 RIGHT = pl.DataFrame({"id1": [2, 3, 4], "id2": ["b", "c", "d"], "b": [200, 300, 400]})
 
 
-@pytest.mark.parametrize("on", [["id1", "id2"], ["id1"]])
+@pytest.mark.parametrize("on", (["id1", "id2"], ["id1"]))
 @pytest.mark.parametrize("how", t.JoinStrategy.__args__)
 def test_join_on(on: list[str], how: t.JoinStrategy) -> None:
     assert_lf_eq(
@@ -20,7 +20,7 @@ def test_join_on(on: list[str], how: t.JoinStrategy) -> None:
     )
 
 
-@pytest.mark.parametrize("on", [["id1", "id2"], ["id1"]])
+@pytest.mark.parametrize("on", (["id1", "id2"], ["id1"]))
 @pytest.mark.parametrize("how", t.JoinStrategy.__args__)
 def test_join_left_on_right_on(on: list[str], how: t.JoinStrategy) -> None:
     assert_lf_eq(

@@ -28,7 +28,7 @@ pl_uint = pl.col("uint")
 pl_age = pl.col("age")
 pl_nan_vals = pl.col("nan_vals")
 pl_float_vals = pl.col("float_vals")
-desc_param = pytest.mark.parametrize("descending", [True, False])
+desc_param = pytest.mark.parametrize("descending", (True, False))
 type Fns = tuple[Callable[[], bl.Expr], Callable[[], pl.Expr]]
 
 
@@ -50,7 +50,7 @@ def test_xor() -> None:
     assert_eq(bl_x.xor("n"), pl_x.xor("n"))
 
 
-@pytest.mark.parametrize("by", ["age", "n", 2])
+@pytest.mark.parametrize("by", ("age", "n", 2))
 def test_repeat_by(by: int | str) -> None:
     assert_eq(bl_x.repeat_by(by), pl_x.repeat_by(by))
 
@@ -256,7 +256,7 @@ def test_forward_fill() -> None:
     assert_eq(bl_a.forward_fill(), pl_a.forward_fill())
 
 
-@pytest.mark.parametrize("limit", [1, 2, None])
+@pytest.mark.parametrize("limit", (1, 2, None))
 def test_backward_fill(limit: int | None) -> None:
     assert_eq(bl_n.backward_fill(limit), pl_n.backward_fill(limit))
 
@@ -325,12 +325,12 @@ def test_is_in() -> None:
     assert_eq(bl_x.is_in([2, 3]), pl_x.is_in([2, 3]))
 
 
-@pytest.mark.parametrize("n", [0, 1, 2, -1, -2])
+@pytest.mark.parametrize("n", (0, 1, 2, -1, -2))
 def test_shift(n: int) -> None:
     assert_eq(bl_x.shift(n), pl_x.shift(n))
 
 
-@pytest.mark.parametrize("n", [0, 1, 2, -1, -2])
+@pytest.mark.parametrize("n", (0, 1, 2, -1, -2))
 def test_pct_change(n: int) -> None:
     assert_eq(bl_x.pct_change(n), pl_x.pct_change(n))
 
@@ -409,9 +409,9 @@ class RollingFn[T: bl.Expr | pl.Expr](Protocol):
     ) -> T: ...
 
 
-@pytest.mark.parametrize("center", [True, False])
-@pytest.mark.parametrize("window_size", [2, 4])
-@pytest.mark.parametrize("min_samples", [None, 1, 2])
+@pytest.mark.parametrize("center", (True, False))
+@pytest.mark.parametrize("window_size", (2, 4))
+@pytest.mark.parametrize("min_samples", (None, 1, 2))
 @pytest.mark.parametrize("method", _ROLLING_FNS, ids=_ROLLING_FNS.pipe(into_ids))
 def test_rolling(
     method: tuple[RollingFn[bl.Expr], RollingFn[pl.Expr]],
@@ -439,8 +439,8 @@ def test_rolling_var() -> None:
     )
 
 
-@pytest.mark.parametrize("lower_bound", [None, 2, 10])
-@pytest.mark.parametrize("upper_bound", [None, 10, 20])
+@pytest.mark.parametrize("lower_bound", (None, 2, 10))
+@pytest.mark.parametrize("upper_bound", (None, 10, 20))
 def test_clip(lower_bound: int | None, upper_bound: int | None) -> None:
     assert_eq(
         bl_x.clip(lower_bound=lower_bound, upper_bound=upper_bound),
@@ -448,10 +448,10 @@ def test_clip(lower_bound: int | None, upper_bound: int | None) -> None:
     )
 
 
-bias_arg = pytest.mark.parametrize("bias", [True, False])
+bias_arg = pytest.mark.parametrize("bias", (True, False))
 
 
-@pytest.mark.parametrize("fisher", [True, False])
+@pytest.mark.parametrize("fisher", (True, False))
 @bias_arg
 def test_kurtosis(fisher: bool, bias: bool) -> None:
     assert_eq(
@@ -477,7 +477,7 @@ def test_quantile() -> None:
 
 
 @desc_param
-@pytest.mark.parametrize("order_by", ["n", None])
+@pytest.mark.parametrize("order_by", ("n", None))
 def test_over(order_by: str | None, descending: bool) -> None:
     assert_eq(
         bl_x.sum().over("a", order_by=order_by, descending=descending),
@@ -513,7 +513,7 @@ def test_filter_agg_with_window() -> None:
     )
 
 
-@pytest.mark.parametrize("nulls_last", [True, False])
+@pytest.mark.parametrize("nulls_last", (True, False))
 def test_over_with_nulls_last(*, nulls_last: bool) -> None:
     assert_eq(
         bl_n.first().over("a", order_by="x", nulls_last=nulls_last),
@@ -527,8 +527,8 @@ def test_fill_null(strategy: t.FillNullStrategy) -> None:
     assert_eq(bl_age.fill_null(strategy=strategy), pl_age.fill_null(strategy=strategy))
 
 
-@pytest.mark.parametrize("limit", [0, 1])
-@pytest.mark.parametrize("strategy", ["forward", "backward"])
+@pytest.mark.parametrize("limit", (0, 1))
+@pytest.mark.parametrize("strategy", ("forward", "backward"))
 def test_fill_null_limit(strategy: t.FillNullStrategy, limit: int) -> None:
     assert_eq(
         bl_age.fill_null(strategy=strategy, limit=limit),
@@ -573,7 +573,7 @@ def test_fill_val_and_strat() -> None:
         _ = pl_age.fill_null(value=0, strategy="min")
 
 
-@pytest.mark.parametrize("ddof", [0, 1])
+@pytest.mark.parametrize("ddof", (0, 1))
 def test_std_and_var(ddof: int) -> None:
     assert_eq(bl_x.std(ddof=ddof), pl_x.std(ddof=ddof))
     assert_eq(bl_x.var(ddof=ddof), pl_x.var(ddof=ddof))
@@ -622,7 +622,7 @@ def test_cum_max() -> None:
 
 
 @desc_param
-@pytest.mark.parametrize("nulls_last", [True, False])
+@pytest.mark.parametrize("nulls_last", (True, False))
 def test_arg_sort(descending: bool, nulls_last: bool) -> None:
     assert_eq(
         bl_x.arg_sort(descending=descending, nulls_last=nulls_last),
@@ -630,7 +630,7 @@ def test_arg_sort(descending: bool, nulls_last: bool) -> None:
     )
 
 
-@pytest.mark.parametrize("decimals", [0, 1, 2])
+@pytest.mark.parametrize("decimals", (0, 1, 2))
 def test_truncate(decimals: int) -> None:
     assert_eq(bl_float_vals.truncate(decimals), pl_float_vals.truncate(decimals))
 
@@ -643,7 +643,7 @@ def test_dot() -> None:
 
 
 @pytest.mark.parametrize(
-    ("base", "normalize"), [(1, False), (2, True), (2, False), (3, True), (3, False)]
+    ("base", "normalize"), ((1, False), (2, True), (2, False), (3, True), (3, False))
 )
 def test_entropy(base: int, *, normalize: bool) -> None:
     assert_eq(

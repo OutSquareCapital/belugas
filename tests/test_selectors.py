@@ -85,7 +85,7 @@ def test_selector_cast() -> None:
 
 @pytest.mark.parametrize(
     ("bl_expr", "pl_expr"),
-    [
+    (
         (cs.by_name("x").cast(bl.Boolean()), cs_pl.by_name("x").cast(pl.Boolean)),
         (cs.by_name("x").sum(), cs_pl.by_name("x").sum()),
         (cs.by_name("a").not_(), cs_pl.by_name("a").not_()),
@@ -113,7 +113,7 @@ def test_selector_cast() -> None:
             cs.by_name("a", "b").not_().__invert__(),
             cs_pl.by_name("a", "b").not_().__invert__(),
         ),
-    ],
+    ),
     ids=(
         "cast",
         "sum",
@@ -152,10 +152,10 @@ def test_selector_in_group_by_agg() -> None:
 
 @pytest.mark.parametrize(
     "lf",
-    [
+    (
         sample_bl().select(bl.col("a"), total=cs.contains("vals")),
         sample_bl().group_by("a").agg(total=cs.contains("vals")),
-    ],
+    ),
     ids=["select", "agg"],
 )
 def test_named_selector(lf: bl.LazyFrame) -> None:

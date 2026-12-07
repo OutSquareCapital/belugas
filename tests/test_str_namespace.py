@@ -160,12 +160,12 @@ def test_replace() -> None:
 _SPACE = " "
 
 
-@pytest.mark.parametrize("characters", [" ", None])
+@pytest.mark.parametrize("characters", (" ", None))
 def test_strip_chars(characters: str | None) -> None:
     assert_eq(bl_text.str.strip_chars(characters), pl_text.str.strip_chars(characters))
 
 
-@pytest.mark.parametrize("characters", [" ", None])
+@pytest.mark.parametrize("characters", (" ", None))
 def test_strip_chars_start(characters: str | None) -> None:
     assert_eq(
         bl_text.str.strip_chars_start(characters),
@@ -178,8 +178,8 @@ def test_strip_chars_end() -> None:
     assert_eq(bl_text.str.strip_chars_end(_SPACE), pl_text.str.strip_chars_end(_SPACE))
 
 
-@pytest.mark.parametrize("offset", [0, 2, 5])
-@pytest.mark.parametrize("length", [None, 1, 3, 5])
+@pytest.mark.parametrize("offset", (0, 2, 5))
+@pytest.mark.parametrize("length", (None, 1, 3, 5))
 def test_slice(offset: int, length: int) -> None:
     assert_eq(
         bl_text_short.str.slice(offset=offset, length=length),
@@ -191,7 +191,7 @@ def test_len_bytes() -> None:
     assert_eq(bl_text.str.len_bytes(), pl_text.str.len_bytes())
 
 
-@pytest.mark.parametrize("n", [1, 2, 3])
+@pytest.mark.parametrize("n", (1, 2, 3))
 def test_head_tail(n: int) -> None:
     assert_eq(bl_text.str.head(n), pl_text.str.head(n))
     assert_eq(bl_text.str.tail(n), pl_text.str.tail(n))
@@ -241,7 +241,7 @@ def test_escape_regex() -> None:
 
 
 @pytest.mark.parametrize(
-    "json_path", [("$.a", "$.a"), (bl.col("json_path"), pl.col("json_path"))]
+    "json_path", (("$.a", "$.a"), (bl.col("json_path"), pl.col("json_path")))
 )
 def test_json_path_match(json_path: TestArgs) -> None:
     assert_eq(
@@ -250,8 +250,8 @@ def test_json_path_match(json_path: TestArgs) -> None:
     )
 
 
-@pytest.mark.parametrize("delimiter", ["|", "-", ","])
-@pytest.mark.parametrize("ignore_nulls", [True, False])
+@pytest.mark.parametrize("delimiter", ("|", "-", ","))
+@pytest.mark.parametrize("ignore_nulls", (True, False))
 def test_join(delimiter: str, ignore_nulls: bool) -> None:
     assert_eq(
         bl_text_short.str.join(delimiter, ignore_nulls=ignore_nulls),
@@ -295,7 +295,7 @@ def test_normalize() -> None:
     )
 
 
-@pytest.mark.parametrize("scale", [0, 2, 3])
+@pytest.mark.parametrize("scale", (0, 2, 3))
 def test_to_decimal(scale: int) -> None:
     assert_eq(
         bl.col("numbers").str.to_decimal(scale=scale),
@@ -305,11 +305,11 @@ def test_to_decimal(scale: int) -> None:
 
 @pytest.mark.parametrize(
     "prefixes",
-    [
+    (
         ("prefix_", "prefix_"),
         (bl.col("prefix_col"), pl.col("prefix_col")),
         ("foo", "foo"),
-    ],
+    ),
 )
 def test_strip_prefix(prefixes: TestArgs) -> None:
     assert_eq(
@@ -320,11 +320,11 @@ def test_strip_prefix(prefixes: TestArgs) -> None:
 
 @pytest.mark.parametrize(
     "suffixes",
-    [
+    (
         ("_suffix", "_suffix"),
         (bl.col("suffix_col"), pl.col("suffix_col")),
         ("bar", "bar"),
-    ],
+    ),
 )
 def test_strip_suffix(suffixes: TestArgs) -> None:
     assert_eq(
@@ -354,8 +354,8 @@ def test_replace_all() -> None:
     )
 
 
-@pytest.mark.parametrize("pattern", ["a", r"\d+"])
-@pytest.mark.parametrize("literal", [True, False])
+@pytest.mark.parametrize("pattern", ("a", r"\d+"))
+@pytest.mark.parametrize("literal", (True, False))
 def test_count_matches(pattern: str, literal: bool) -> None:
     assert_eq(
         (bl_text.str.count_matches(pattern, literal=literal)),
@@ -363,8 +363,8 @@ def test_count_matches(pattern: str, literal: bool) -> None:
     )
 
 
-@pytest.mark.parametrize("length", [5, 10])
-@pytest.mark.parametrize("fill_char", ["*", "-", " "])
+@pytest.mark.parametrize("length", (5, 10))
+@pytest.mark.parametrize("fill_char", ("*", "-", " "))
 def test_pad_start(length: int, fill_char: str) -> None:
     assert_eq(
         bl_text_short.str.pad_start(length, fill_char=fill_char),
@@ -372,8 +372,8 @@ def test_pad_start(length: int, fill_char: str) -> None:
     )
 
 
-@pytest.mark.parametrize("length", [5, 10])
-@pytest.mark.parametrize("fill_char", ["*", "-", " "])
+@pytest.mark.parametrize("length", (5, 10))
+@pytest.mark.parametrize("fill_char", ("*", "-", " "))
 def test_pad_end(length: int, fill_char: str) -> None:
     assert_eq(
         bl_text_short.str.pad_end(length, fill_char=fill_char),
@@ -381,7 +381,7 @@ def test_pad_end(length: int, fill_char: str) -> None:
     )
 
 
-@pytest.mark.parametrize("length", [4, 5, 10])
+@pytest.mark.parametrize("length", (4, 5, 10))
 def test_zfill(length: int) -> None:
     assert_eq(bl.col("numbers").str.zfill(length), pl.col("numbers").str.zfill(length))
     assert_eq(
@@ -390,7 +390,7 @@ def test_zfill(length: int) -> None:
     )
 
 
-@pytest.mark.parametrize("encoding", ["base64", "hex"])
+@pytest.mark.parametrize("encoding", ("base64", "hex"))
 def test_encode(encoding: TransferEncoding) -> None:
     assert_eq(bl_text.str.encode(encoding), pl_text.str.encode(encoding))
 

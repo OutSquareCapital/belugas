@@ -91,7 +91,7 @@ def test_from_numpy_1d() -> None:
     assert_eq(bl.from_numpy(arr1d, "col").collect(), pl.from_numpy(arr1d, orient="col"))
 
 
-@pytest.mark.parametrize("orient", ["row", "col"])
+@pytest.mark.parametrize("orient", ("row", "col"))
 def test_from_numpy_2d(orient: t.Orientation) -> None:
 
     data = [1, 2, 3, 4]
@@ -105,7 +105,7 @@ def test_from_numpy_2d(orient: t.Orientation) -> None:
     )
 
 
-@pytest.mark.parametrize("orient", ["row", "col"])
+@pytest.mark.parametrize("orient", ("row", "col"))
 def test_from_numpy_3d(orient: t.Orientation) -> None:
 
     arr3d = np.arange(2 * 3 * 4).reshape(2, 3, 4)
@@ -116,7 +116,7 @@ def test_from_numpy_3d(orient: t.Orientation) -> None:
     )
 
 
-@pytest.mark.parametrize("orient", ["row", "col"])
+@pytest.mark.parametrize("orient", ("row", "col"))
 def test_from_numpy_4d(orient: t.Orientation) -> None:
 
     arr4d = np.arange(2 * 2 * 3 * 4).reshape(2, 2, 3, 4)
@@ -165,7 +165,7 @@ def test_from_seq_of_seqs() -> None:
     assert_eq(bl.from_records(seqs).collect(), pl.from_records(seqs))
 
 
-@pytest.mark.parametrize("orient", ["row", "col"])
+@pytest.mark.parametrize("orient", ("row", "col"))
 def test_from_seq_of_seqs_orient(orient: t.Orientation) -> None:
     seqs = ((1, 2, 3), (4, 5, 6))
     assert_eq(

@@ -48,7 +48,7 @@ def test_name_to_uppercase_all() -> None:
     assert_eq(bl.all().name.to_uppercase(), pl.all().name.to_uppercase())
 
 
-@pytest.mark.parametrize("literal", [True, False])
+@pytest.mark.parametrize("literal", (True, False))
 def test_name_replace(literal: bool) -> None:
     assert_eq(
         bl_x.name.replace("x", "y", literal=literal),

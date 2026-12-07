@@ -75,8 +75,8 @@ def test_sum() -> None:
     assert_eq(bl_list_num.sum(), pl_list_num.sum())
 
 
-@pytest.mark.parametrize("descending", [True, False])
-@pytest.mark.parametrize("nulls_last", [True, False])
+@pytest.mark.parametrize("descending", (True, False))
+@pytest.mark.parametrize("nulls_last", (True, False))
 def test_sort(descending: bool, nulls_last: bool) -> None:
     assert_eq(
         bl_list_num.sort(descending=descending, nulls_last=nulls_last),
@@ -111,12 +111,12 @@ def test_last() -> None:
     assert_eq(bl_list_num.last(), pl_list_num.last())
 
 
-@pytest.mark.parametrize("n", [0, 1, 2, 20])
+@pytest.mark.parametrize("n", (0, 1, 2, 20))
 def test_head(n: int) -> None:
     assert_eq(bl_list_num.head(n), pl_list_num.head(n))
 
 
-@pytest.mark.parametrize("n", [0, 1, 2, 20])
+@pytest.mark.parametrize("n", (0, 1, 2, 20))
 def test_tail(n: int) -> None:
     assert_eq(bl_list_num.tail(n), pl_list_num.tail(n))
 

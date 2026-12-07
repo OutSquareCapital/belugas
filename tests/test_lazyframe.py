@@ -91,7 +91,7 @@ def test_explain(lf: bl.LazyFrame) -> None:
 
 
 @pytest.mark.parametrize(
-    "cols", [["age"], ["age", "salary"], ["name", "age", "salary", "id"]]
+    "cols", (["age"], ["age", "salary"], ["name", "age", "salary", "id"])
 )
 def test_select(lf: bl.LazyFrame, cols: list[str]) -> None:
     assert_lf_eq(lf.lazy().select(cols), lf.select(cols))
@@ -116,8 +116,8 @@ def test_select_unique_name_prefix(lf: bl.LazyFrame) -> None:
     )
 
 
-@pytest.mark.parametrize("col", ["age", "salary"])
-@pytest.mark.parametrize("descending", [True, False])
+@pytest.mark.parametrize("col", ("age", "salary"))
+@pytest.mark.parametrize("descending", (True, False))
 def test_sort_single_col(lf: bl.LazyFrame, col: str, descending: bool) -> None:
     assert_lf_eq(lf.lazy().sort(col), lf.sort(col))
     assert_lf_eq(
@@ -130,7 +130,7 @@ sort_flags = [True, False, [True, False], [False, True], [False, False], [True, 
 
 
 @pytest.mark.parametrize(
-    "cols", [["age", "salary"], ["department", "age"], ["salary", "department"]]
+    "cols", (["age", "salary"], ["department", "age"], ["salary", "department"])
 )
 @pytest.mark.parametrize("descending", sort_flags)
 @pytest.mark.parametrize("nulls_last", sort_flags)
@@ -214,8 +214,8 @@ def test_limit(lf: bl.LazyFrame) -> None:
     assert_lf_eq(lf.collect().lazy().sort("id").limit(3), lf.sort("id").limit(3))
 
 
-@pytest.mark.parametrize("offset", [1, -2, -4, -10])
-@pytest.mark.parametrize("length", [2, None, 4, 0])
+@pytest.mark.parametrize("offset", (1, -2, -4, -10))
+@pytest.mark.parametrize("length", (2, None, 4, 0))
 def test_slice(lf: bl.LazyFrame, offset: int, length: int | None) -> None:
     assert_lf_eq(
         lf.lazy().slice(offset, length),
@@ -230,7 +230,7 @@ def test_slice_errors(lf: bl.LazyFrame) -> None:
         _ = lf.lazy().slice(0, -1)
 
 
-@pytest.mark.parametrize("n", [0, 2, 5])
+@pytest.mark.parametrize("n", (0, 2, 5))
 def test_tail(lf: bl.LazyFrame, n: int) -> None:
     assert_lf_eq(lf.lazy().tail(n), lf.tail(n))
     with pytest.raises(ValueError, match="`n` must be greater than or equal to 0"):
@@ -313,7 +313,7 @@ def test_pipe(lf: bl.LazyFrame) -> None:
     assert_lf_eq(lf.lazy().pipe(lambda df: df), lf.pipe(lambda lf: lf))
 
 
-@pytest.mark.parametrize("cols", [["age"], ["age", "salary"]])
+@pytest.mark.parametrize("cols", (["age"], ["age", "salary"]))
 def test_drop_single_column(lf: bl.LazyFrame, cols: list[str]) -> None:
     assert_lf_eq(lf.lazy().drop(*cols), lf.drop(*cols))
 
@@ -326,7 +326,7 @@ def test_drop_then_with_columns(lf: bl.LazyFrame) -> None:
 
 
 @pytest.mark.parametrize(
-    "mapping", [{"age": "years"}, {"age": "years", "name": "full_name"}]
+    "mapping", ({"age": "years"}, {"age": "years", "name": "full_name"})
 )
 def test_rename(lf: bl.LazyFrame, mapping: dict[str, str]) -> None:
     assert_lf_eq(lf.lazy().rename(mapping), lf.rename(mapping))
@@ -366,7 +366,7 @@ def test_fill_null_with_strategy(strategy: t.FillNullStrategy) -> None:
     )
 
 
-@pytest.mark.parametrize("strategy", ["forward", "backward"])
+@pytest.mark.parametrize("strategy", ("forward", "backward"))
 def test_fill_null_with_strategy_limit(strategy: t.FillNullStrategy) -> None:
     df = bl.LazyFrame({"a": [1, None, None, 4, None]})
     assert_lf_eq(
@@ -381,7 +381,7 @@ def test_fill_null_with_value_limit_error() -> None:
         _ = df.fill_null(0, limit=1).collect()
 
 
-@pytest.mark.parametrize("strategy", ["min", "max", "mean", "zero", "one"])
+@pytest.mark.parametrize("strategy", ("min", "max", "mean", "zero", "one"))
 def test_fill_null_with_non_directional_strategy_limit_error(
     strategy: t.FillNullStrategy,
 ) -> None:
@@ -397,8 +397,8 @@ def test_fill_null_with_negative_limit_error() -> None:
         _ = df.fill_null(strategy="forward", limit=-1).collect()
 
 
-@pytest.mark.parametrize("n", [-2, -1, 0, 1, 2])
-@pytest.mark.parametrize("fill_value", [None, 0, 999])
+@pytest.mark.parametrize("n", (-2, -1, 0, 1, 2))
+@pytest.mark.parametrize("fill_value", (None, 0, 999))
 def test_shift(n: int, fill_value: int | None) -> None:
     df = bl.LazyFrame({"a": [1, 2, 3, 4, 5]})
     assert_lf_eq(
@@ -406,18 +406,18 @@ def test_shift(n: int, fill_value: int | None) -> None:
     )
 
 
-@pytest.mark.parametrize("ddof", [0, 1])
+@pytest.mark.parametrize("ddof", (0, 1))
 def test_std_var(ddof: int) -> None:
     df = bl.LazyFrame({"a": [1, 2, 3, 4, 5]})
     assert_lf_eq(df.lazy().select("a").std(ddof=ddof), df.select("a").std(ddof=ddof))
     assert_lf_eq(df.lazy().select("a").var(ddof=ddof), df.select("a").var(ddof=ddof))
 
 
-@pytest.mark.parametrize("by", [["age", "department"], ["age", "salary"]])
+@pytest.mark.parametrize("by", (["age", "department"], ["age", "salary"]))
 @pytest.mark.parametrize(
-    "reverse", [[True, False], [False, True], [False, False], [True, True]]
+    "reverse", ([True, False], [False, True], [False, False], [True, True])
 )
-@pytest.mark.parametrize("k", [1, 3, 5])
+@pytest.mark.parametrize("k", (1, 3, 5))
 def test_top_bottom_k(
     lf: bl.LazyFrame, k: int, by: list[str] | str, reverse: bool | list[bool]
 ) -> None:
@@ -432,9 +432,9 @@ def test_top_bottom_k(
     )
 
 
-@pytest.mark.parametrize("by", ["age", "salary"])
-@pytest.mark.parametrize("reverse", [True, False])
-@pytest.mark.parametrize("k", [1, 3, 5])
+@pytest.mark.parametrize("by", ("age", "salary"))
+@pytest.mark.parametrize("reverse", (True, False))
+@pytest.mark.parametrize("k", (1, 3, 5))
 def test_top_bottom_k_single(
     lf: bl.LazyFrame, k: int, by: list[str] | str, reverse: bool | list[bool]
 ) -> None:
@@ -449,7 +449,7 @@ def test_top_bottom_k_single(
     )
 
 
-@pytest.mark.parametrize("seed", [0, 42, 12345])
+@pytest.mark.parametrize("seed", (0, 42, 12345))
 def test_hash_seed(seed: int) -> None:
     df = bl.LazyFrame({"text": ["apple", "banana", "apple"]})
     hashes = df.select(bl_text.hash(seed)).collect().get_column("text").to_list()
@@ -465,12 +465,12 @@ def test_hash_seed(seed: int) -> None:
     )
 
 
-@pytest.mark.parametrize("subset", [None, "value"])
+@pytest.mark.parametrize("subset", (None, "value"))
 def test_drop_nulls(lf: bl.LazyFrame, subset: list[str]) -> None:
     assert_lf_eq(lf.lazy().drop_nulls(subset), lf.drop_nulls(subset))
 
 
-@pytest.mark.parametrize("columns", ["vals1", "vals2", ["vals1", "vals2"]])
+@pytest.mark.parametrize("columns", ("vals1", "vals2", ["vals1", "vals2"]))
 def test_explode(columns: list[str] | str) -> None:
     """Frame-level explode follows native UNNEST semantics.
 
@@ -564,7 +564,7 @@ def test_filter_window(lf: bl.LazyFrame) -> None:
 
 
 @pytest.mark.parametrize("strategy", t.UniqueKeepStrategy.__args__)
-@pytest.mark.parametrize("subset", [None, "department", ["department", "sex"]])
+@pytest.mark.parametrize("subset", (None, "department", ["department", "sex"]))
 def test_unique(
     lf: bl.LazyFrame, strategy: t.UniqueKeepStrategy, subset: str | list[str] | None
 ) -> None:
@@ -574,7 +574,7 @@ def test_unique(
     )
 
 
-@pytest.mark.parametrize("strategy", ["first", "last"])
+@pytest.mark.parametrize("strategy", ("first", "last"))
 def test_unique_without_order_by_error(strategy: t.UniqueKeepStrategy) -> None:
     df = bl.LazyFrame({"a": [1, 1, 2], "b": [1, 2, 3]})
     with pytest.raises(ValueError, match="`order_by` must be specified"):
@@ -594,7 +594,7 @@ def test_select_with_named_expr() -> None:
     assert_lf_eq(expected, result)
 
 
-@pytest.mark.parametrize("quantile", [0.0, 0.5, 1.0])
+@pytest.mark.parametrize("quantile", (0.0, 0.5, 1.0))
 def test_quantile(lf: bl.LazyFrame, quantile: float) -> None:
     assert_lf_eq(
         lf.lazy().select("age", "salary").quantile(quantile),
@@ -606,7 +606,7 @@ def test_reverse(lf: bl.LazyFrame) -> None:
     assert_lf_eq(lf.lazy().reverse(), lf.reverse())
 
 
-@pytest.mark.parametrize("subset", [["a"], ["b"], ["a", "b"]])
+@pytest.mark.parametrize("subset", (["a"], ["b"], ["a", "b"]))
 def test_drop_nans(subset: list[str]) -> None:
     """We convert data from polars to bl instead of the other way around in this test.
 

@@ -27,7 +27,7 @@ def test_alias_mutability() -> None:
 
 @pytest.mark.parametrize(
     "exprs",
-    [
+    (
         ExprPair(
             bl.when(bl_x.gt(0)).then(bl_y).otherwise(bl_x),
             pl.when(pl_x.gt(0)).then(pl_y).otherwise(pl_x),
@@ -40,7 +40,7 @@ def test_alias_mutability() -> None:
             bl.when(bl_x.gt(0)).then(bl_y.mul(2)).otherwise(bl_y),
             pl.when(pl_x.gt(0)).then(pl_y.mul(2)).otherwise(pl_y),
         ),
-    ],
+    ),
     ids=["then_y", "then_lit", "then_mul"],
 )
 def test_when_alias(exprs: ExprPair) -> None:

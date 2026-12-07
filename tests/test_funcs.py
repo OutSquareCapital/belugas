@@ -98,7 +98,7 @@ def test_any_horizontal() -> None:
     assert_eq(bl.any_horizontal("a", "b"), pl.any_horizontal("a", "b"))
 
 
-@pytest.mark.parametrize("ignore_nulls", [False, True])
+@pytest.mark.parametrize("ignore_nulls", (False, True))
 def test_any(ignore_nulls: bool) -> None:
     assert_eq(
         bl.any("a", "b", ignore_nulls=ignore_nulls),
@@ -119,7 +119,7 @@ def test_approx_n_unique() -> None:
     assert_eq_eager(bl.approx_n_unique("x"), pl.approx_n_unique("x"))
 
 
-@pytest.mark.parametrize("reverse", [False, True])
+@pytest.mark.parametrize("reverse", (False, True))
 def test_cum_count(reverse: bool) -> None:
     assert_eq(
         bl.cum_count("x", reverse=reverse),
@@ -131,7 +131,7 @@ def test_cum_sum() -> None:
     assert_eq(bl.cum_sum("x"), pl.cum_sum("x"))
 
 
-@pytest.mark.parametrize("ddof", [0, 1])
+@pytest.mark.parametrize("ddof", (0, 1))
 @pytest.mark.parametrize("fns", _STD_VAR_FNS, ids=_STD_VAR_FNS.into_ids())
 def test_std_var(fns: Fns, ddof: int) -> None:
     assert_eq(*fns.call("x", ddof=ddof))
