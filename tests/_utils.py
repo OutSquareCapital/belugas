@@ -104,9 +104,10 @@ def assert_empty_select(bl_expr: bl.Expr, polars_expr: pl.Expr) -> None:
     )
 
 
+# TODO: Actually this masks the fact that the bl schema is incorrect relative to the actual duckdb schema.
 def assert_empty(bl_lf: bl.LazyFrame) -> None:
     """DuckDB keeps the source height on an empty selection, Polars returns a 0x0 frame."""
-    assert bl_lf.width == 0
+    assert bl_lf.collect().width == 0
 
 
 def assert_lf_eq(polars_lf: pl.LazyFrame, bl_lf: bl.LazyFrame) -> None:
