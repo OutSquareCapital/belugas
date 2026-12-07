@@ -190,4 +190,5 @@ def set_pl_config() -> None:
         .set_fmt_str_lengths(1000)
         .set_tbl_rows(-1)
         .set_tbl_cols(-1)
+        .set_tbl_width_chars(-1)
     )

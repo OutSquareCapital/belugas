@@ -1,4 +1,5 @@
-# belugas vs Polars API Comparison Report
+
+# belugas vs Polars API Comparison Report.
 
 This report shows the API coverage of belugas compared to polars.
 
@@ -6,34 +7,37 @@ This report shows the API coverage of belugas compared to polars.
 
 Each summary cell is relative to Polars.
 
-| Class                 | Coverage                                                                                     | Belugas Total | Compared | Matched | Missing | Mismatched | Belugas Only |
-| --------------------- | -------------------------------------------------------------------------------------------- | ------------- | -------- | ------- | ------- | ---------- | ------------ |
-| LazyFrame             | <span style="color: #f39c12;">███</span><span style="color: #bdc3c7;">░░░░░░░</span> (32.9%) | 63            | 55       | 27      | 27      | 28         | 8            |
-| Expr                  | <span style="color: #f39c12;">███</span><span style="color: #bdc3c7;">░░░░░░░</span> (39.1%) | 330           | 129      | 84      | 86      | 45         | 201          |
-| LazyGroupBy           | <span style="color: #27ae60;">██████</span><span style="color: #bdc3c7;">░░░░</span> (62.5%) | 12            | 12       | 10      | 4       | 2          | 0            |
-| ExprStringNameSpace   | <span style="color: #f39c12;">███</span><span style="color: #bdc3c7;">░░░░░░░</span> (31.2%) | 122           | 38       | 15      | 10      | 23         | 84           |
-| ExprListNameSpace     | <span style="color: #f39c12;">████</span><span style="color: #bdc3c7;">░░░░░░</span> (41.9%) | 90            | 28       | 18      | 15      | 10         | 62           |
-| ExprStructNameSpace   | <span style="color: #f39c12;">████</span><span style="color: #bdc3c7;">░░░░░░</span> (40.0%) | 16            | 3        | 2       | 2       | 1          | 13           |
-| ExprNameNameSpace     | <span style="color: #27ae60;">██████</span><span style="color: #bdc3c7;">░░░░</span> (60.0%) | 8             | 7        | 6       | 3       | 1          | 1            |
-| ExprArrayNameSpace    | <span style="color: #f39c12;">████</span><span style="color: #bdc3c7;">░░░░░░</span> (45.2%) | 70            | 26       | 14      | 5       | 12         | 44           |
-| ExprDateTimeNameSpace | <span style="color: #f39c12;">████</span><span style="color: #bdc3c7;">░░░░░░</span> (46.7%) | 79            | 27       | 21      | 18      | 6          | 52           |
-| ModuleFunctions       | <span style="color: #e74c3c;">█</span><span style="color: #bdc3c7;">░░░░░░░░░</span> (16.6%) | 80            | 65       | 28      | 104     | 37         | 15           |
-| selectors             | <span style="color: #f39c12;">█████</span><span style="color: #bdc3c7;">░░░░░</span> (54.3%) | 23            | 23       | 19      | 12      | 4          | 0            |
-| DataType              | <span style="color: #f39c12;">█████</span><span style="color: #bdc3c7;">░░░░░</span> (53.3%) | 14            | 10       | 8       | 5       | 2          | 4            |
-| Schema                | <span style="color: #e74c3c;"></span><span style="color: #bdc3c7;">░░░░░░░░░░</span> (0.0%)  | 0             | 0        | 0       | 19      | 0          | 0            |
+| Class                 | Coverage                     | Belugas Total | Compared | Matched | Missing | Mismatched | Belugas Only |
+|-----------------------|------------------------------|---------------|----------|---------|---------|------------|--------------|
+| LazyFrame             | 🟧🟧🟧⬜⬜⬜⬜⬜⬜⬜ (32.9%) | 63            | 55       | 27      | 27      | 28         | 8            |
+| Expr                  | 🟧🟧🟧⬜⬜⬜⬜⬜⬜⬜ (39.5%) | 494           | 132      | 88      | 91      | 44         | 362          |
+| LazyGroupBy           | 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ (62.5%) | 12            | 12       | 10      | 4       | 2          | 0            |
+| ExprStringNameSpace   | 🟧🟧🟧⬜⬜⬜⬜⬜⬜⬜ (31.2%) | 125           | 37       | 15      | 11      | 22         | 88           |
+| ExprListNameSpace     | 🟧🟧🟧🟧⬜⬜⬜⬜⬜⬜ (40.9%) | 90            | 28       | 18      | 16      | 10         | 62           |
+| ExprStructNameSpace   | 🟥🟥⬜⬜⬜⬜⬜⬜⬜⬜ (28.6%) | 16            | 3        | 2       | 4       | 1          | 13           |
+| ExprNameNameSpace     | 🟧🟧🟧🟧🟧⬜⬜⬜⬜⬜ (50.0%) | 8             | 7        | 6       | 5       | 1          | 1            |
+| ExprArrayNameSpace    | 🟧🟧🟧🟧⬜⬜⬜⬜⬜⬜ (43.8%) | 70            | 26       | 14      | 6       | 12         | 44           |
+| ExprDateTimeNameSpace | 🟧🟧🟧🟧⬜⬜⬜⬜⬜⬜ (46.7%) | 79            | 27       | 21      | 18      | 6          | 52           |
+| ModuleFunctions       | 🟥⬜⬜⬜⬜⬜⬜⬜⬜⬜ (15.3%) | 80            | 66       | 28      | 117     | 38         | 14           |
+| selectors             | 🟧🟧🟧🟧🟧⬜⬜⬜⬜⬜ (52.8%) | 23            | 23       | 19      | 13      | 4          | 0            |
+| DataType              | 🟧🟧🟧🟧🟧⬜⬜⬜⬜⬜ (53.3%) | 14            | 10       | 8       | 5       | 2          | 4            |
+| Schema                | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ (0.0%)  | 0             | 0        | 0       | 19      | 0          | 0            |
 
 ## LazyFrame
+
 
 ### [x] Missing Methods (27)
 
 - `collect_async`
   - **Polars**: (gevent: bool, engine: EngineType, optimizations: QueryOptFlags) -> Awaitable[DataFrame] | _GeventDataFrameResult[DataFrame]
 - `collect_batches`
-  - **Polars**: (chunk_size: int | None, maintain_order: bool, lazy: bool, engine: EngineType, optimizations: QueryOptFlags) -> Iterator[DataFrame]
+  - **Polars**: (chunk_size: int | None, maintain_order: bool, lazy: bool, engine: EngineType, optimizations: QueryOptFlags) -> _CollectBatches
 - `deserialize`
   - **Polars**: (source: str | bytes | Path | IOBase, format: SerializationFormat) -> LazyFrame
 - `execute`
   - **Polars**: (optimizations: QueryOptFlags, engine: EngineType, **_kwargs: Any) -> QueryResult
+- `from_lazyframe_resolver`
+  - **Polars**: (resolver: LazyFrameResolver) -> LazyFrame
 - `gather`
   - **Polars**: (indices: int | Sequence[int] | IntoExpr | pl.Series | np.ndarray[Any, Any] | pl.LazyFrame, null_on_oob: bool) -> LazyFrame
 - `group_by_dynamic`
@@ -43,17 +47,15 @@ Each summary cell is relative to Polars.
 - `interpolate`
   - **Polars**: () -> LazyFrame
 - `join_where`
-  - **Polars**: (other: LazyFrame, *predicates: Expr | Iterable[Expr], suffix: str) -> LazyFrame
+  - **Polars**: (other: LazyFrame, *predicates: Expr | Iterable[Expr], how: JoinWhereStrategy, suffix: str) -> LazyFrame
 - `map_batches`
-  - **Polars**: (function: Callable[[DataFrame], DataFrame], predicate_pushdown: bool, projection_pushdown: bool, slice_pushdown: bool, no_optimizations: bool | None, schema: None | SchemaDict, validate_output_schema: bool, streamable: bool) -> LazyFrame
+  - **Polars**: (function: Callable[[DataFrame], DataFrame], predicate_pushdown: bool, projection_pushdown: bool, slice_pushdown: bool, schema: None | SchemaDict, validate_output_schema: bool, streamable: bool) -> LazyFrame
 - `match_to_schema`
   - **Polars**: (schema: SchemaDict | Schema, missing_columns: Literal['insert', 'raise'] | Mapping[str, Literal['insert', 'raise'] | Expr] | Expr, missing_struct_fields: Literal['insert', 'raise'] | Mapping[str, Literal['insert', 'raise']], extra_columns: Literal['ignore', 'raise'], extra_struct_fields: Literal['ignore', 'raise'] | Mapping[str, Literal['ignore', 'raise']], integer_cast: Literal['upcast', 'forbid'] | Mapping[str, Literal['upcast', 'forbid']], float_cast: Literal['upcast', 'forbid'] | Mapping[str, Literal['upcast', 'forbid']]) -> LazyFrame
 - `merge_sorted`
-  - **Polars**: (other: LazyFrame, key: str, maintain_order: bool) -> LazyFrame
+  - **Polars**: (other: LazyFrame, key: str | Sequence[str], maintain_order: bool) -> LazyFrame
 - `pipe_with_schema`
   - **Polars**: (function: Callable[[LazyFrame, Schema], LazyFrame]) -> LazyFrame
-- `profile`
-  - **Polars**: (type_coercion: bool, predicate_pushdown: bool, projection_pushdown: bool, simplify_expression: bool, no_optimization: bool, slice_pushdown: bool, comm_subplan_elim: bool, comm_subexpr_elim: bool, cluster_with_columns: bool, collapse_joins: bool, show_plot: bool, truncate_nodes: int, figsize: tuple[int, int], engine: EngineType, optimizations: QueryOptFlags, **_kwargs: Any) -> tuple[DataFrame, DataFrame]
 - `remote`
   - **Polars**: (context: ClientContext | None, plan_type: PlanTypePreference, n_retries: int, engine: Engine, scaling_mode: ScalingMode) -> LazyFrameRemote
 - `remove`
@@ -65,19 +67,19 @@ Each summary cell is relative to Polars.
 - `set_sorted`
   - **Polars**: (column: str | list[str], *more_columns: str, descending: bool | list[bool], nulls_last: bool | list[bool]) -> LazyFrame
 - `show_graph`
-  - **Polars**: (optimized: bool, show: bool, output_path: str | Path | None, raw_output: bool, figsize: tuple[float, float], type_coercion: bool,_type_check: bool, predicate_pushdown: bool, projection_pushdown: bool, simplify_expression: bool, slice_pushdown: bool, comm_subplan_elim: bool, comm_subexpr_elim: bool, cluster_with_columns: bool, collapse_joins: bool, engine: EngineType, plan_stage: PlanStage,_check_order: bool, optimizations: QueryOptFlags) -> str | None
+  - **Polars**: (optimized: bool, show: bool, output_path: str | Path | None, raw_output: bool, figsize: tuple[float, float], engine: EngineType, plan_stage: PlanStage, optimizations: QueryOptFlags) -> str | None
 - `sink_batches`
   - **Polars**: (function: Callable[[DataFrame], bool | None], chunk_size: int | None, maintain_order: bool, lazy: bool, engine: EngineType, optimizations: QueryOptFlags) -> LazyFrame | None
 - `sink_delta`
-  - **Polars**: (target: DeltaTable, mode: Literal['error', 'append', 'overwrite', 'ignore', 'merge'], storage_options: StorageOptionsDict | None, credential_provider: CredentialProviderFunction | Literal['auto'] | None, delta_write_options: dict[str, Any] | None, delta_merge_options: dict[str, Any] | None, optimizations: QueryOptFlags) -> TableMerger | None
+  - **Polars**: (target: DeltaTable, mode: Literal['error', 'append', 'overwrite', 'ignore', 'merge'], storage_options: StorageOptionsDict | None, credential_provider: CredentialProviderFunction | Literal['auto'] | None, delta_write_options: dict[str, Any] | None, delta_merge_options: dict[str, Any] | None, engine: EngineType, optimizations: QueryOptFlags) -> TableMerger | None
 - `sink_iceberg`
-  - **Polars**: (target: Table, mode: Literal['append', 'overwrite'], catalog: IcebergCatalogConfig | None, storage_options: StorageOptionsDict | None) -> DataFrame
+  - **Polars**: (target: Table, mode: Literal['append', 'overwrite'], schema_mode: Literal['merge', 'overwrite'] | None, overwrite_filter: BooleanExpression | str | None, partition_overwrite: Literal['dynamic'] | None, create_if_not_exists: bool, create_namespace_if_not_exists: bool, snapshot_properties: dict[str, str] | None, catalog: IcebergCatalogConfig | str | None, storage_options: StorageOptionsDict | None, compression: ParquetCompression, compression_level: int | None, row_group_size: int | None, maintain_order: bool, engine: EngineType) -> DataFrame
 - `sink_ipc`
-  - **Polars**: (path: str | Path | IO[bytes] | PartitionBy, compression: IpcCompression | None, compat_level: CompatLevel | None, record_batch_size: int | None, maintain_order: bool, storage_options: StorageOptionsDict | None, credential_provider: CredentialProviderFunction | Literal['auto'] | None, retries: int | None, sync_on_close: SyncOnCloseMethod | None, mkdir: bool, lazy: bool, engine: EngineType, optimizations: QueryOptFlags, _record_batch_statistics: bool) -> LazyFrame | None
+  - **Polars**: (path: str | Path | IO[bytes] | PartitionBy, compression: IpcCompression | None, compat_level: CompatLevel | None, record_batch_size: int | None, maintain_order: bool, storage_options: StorageOptionsDict | None, credential_provider: CredentialProviderFunction | Literal['auto'] | None, sync_on_close: SyncOnCloseMethod | None, mkdir: bool, lazy: bool, engine: EngineType, optimizations: QueryOptFlags, _record_batch_statistics: bool, sinked_paths_callback: SinkedPathsCallback | None) -> LazyFrame | None
 - `sink_ndjson`
-  - **Polars**: (path: str | Path | IO[bytes] | IO[str] | PartitionBy, compression: Literal['uncompressed', 'gzip', 'zstd'], compression_level: int | None, check_extension: bool, maintain_order: bool, storage_options: StorageOptionsDict | None, credential_provider: CredentialProviderFunction | Literal['auto'] | None, retries: int | None, sync_on_close: SyncOnCloseMethod | None, mkdir: bool, lazy: bool, engine: EngineType, optimizations: QueryOptFlags) -> LazyFrame | None
+  - **Polars**: (path: str | Path | IO[bytes] | IO[str] | PartitionBy, compression: Literal['uncompressed', 'gzip', 'zstd'], compression_level: int | None, check_extension: bool, maintain_order: bool, storage_options: StorageOptionsDict | None, credential_provider: CredentialProviderFunction | Literal['auto'] | None, sync_on_close: SyncOnCloseMethod | None, mkdir: bool, lazy: bool, engine: EngineType, optimizations: QueryOptFlags) -> LazyFrame | None
 - `sql`
-  - **Polars**: (query: str, table_name: str) -> LazyFrame
+  - **Polars**: (query: str, table_name: str, params: Sequence[Any] | Mapping[str, Any] | None) -> LazyFrame
 - `update`
   - **Polars**: (other: LazyFrame, on: str | Sequence[str] | None, how: Literal['left', 'inner', 'full'], left_on: str | Sequence[str] | None, right_on: str | Sequence[str] | None, include_nulls: bool, maintain_order: MaintainOrderJoin | None) -> LazyFrame
 
@@ -90,7 +92,7 @@ Each summary cell is relative to Polars.
   - **Polars**: (`dtypes: Mapping[ColumnNameOrSelector | PolarsDataType, PolarsDataType | PythonDataType] | PolarsDataType | pl.DataTypeExpr | Schema`, `strict: bool`) -> LazyFrame
   - **belugas**: (`dtypes: Mapping[str, dt.DataType] | dt.DataType`) -> Self
 - `collect`
-  - **Polars**: (`type_coercion: bool`, `predicate_pushdown: bool`, `projection_pushdown: bool`, `simplify_expression: bool`, `slice_pushdown: bool`, `comm_subplan_elim: bool`, `comm_subexpr_elim: bool`, `cluster_with_columns: bool`, `collapse_joins: bool`, `no_optimization: bool`, `engine: EngineType`, `background: bool`, `optimizations: QueryOptFlags`, `**_kwargs: Any`) -> DataFrame | InProcessQuery
+  - **Polars**: (`engine: EngineType`, `background: bool`, `optimizations: QueryOptFlags`, `**_kwargs: Any`) -> DataFrame | InProcessQuery
   - **belugas**: () -> DataFrame
 - `describe`
   - **Polars**: (`percentiles: Sequence[float] | float | None`, `interpolation: QuantileMethod`) -> DataFrame
@@ -105,7 +107,7 @@ Each summary cell is relative to Polars.
   - **Polars**: (`subset: ColumnNameOrSelector | Collection[ColumnNameOrSelector] | None`) -> LazyFrame
   - **belugas**: (`subset: TryIter[str]`) -> Self
 - `explain`
-  - **Polars**: (`format: ExplainFormat`, `optimized: bool`, `type_coercion: bool`, `predicate_pushdown: bool`, `projection_pushdown: bool`, `simplify_expression: bool`, `slice_pushdown: bool`, `comm_subplan_elim: bool`, `comm_subexpr_elim: bool`, `cluster_with_columns: bool`, `collapse_joins: bool`, `streaming: bool`, `engine: EngineType`, `tree_format: bool | None`, `optimizations: QueryOptFlags`) -> str
+  - **Polars**: (`format: ExplainFormat`, `optimized: bool`, `engine: EngineType`, `optimizations: QueryOptFlags`) -> str
   - **belugas**: (`kind: ExplainType | ExplainTypeLiteral`) -> str
 - `explode`
   - **Polars**: (columns: ColumnNameOrSelector | Iterable[ColumnNameOrSelector], *more_columns: ColumnNameOrSelector, `empty_as_null: bool`, `keep_nulls: bool`) -> LazyFrame
@@ -120,7 +122,7 @@ Each summary cell is relative to Polars.
   - **Polars**: (`*by: IntoExpr | Iterable[IntoExpr]`, `maintain_order: bool`, `**named_by: IntoExpr`) -> LazyGroupBy
   - **belugas**: (`keys: TryIter[IntoExpr]`, *more_keys: IntoExpr, `drop_null_keys: bool`, `strategy: GroupByClause | None`) -> LazyGroupBy
 - `join`
-  - **Polars**: (other: LazyFrame, `on: str | Expr | Sequence[str | Expr] | None`, how: JoinStrategy, `left_on: str | Expr | Sequence[str | Expr] | None`, `right_on: str | Expr | Sequence[str | Expr] | None`, suffix: str, `validate: JoinValidation`, `nulls_equal: bool`, `coalesce: bool | None`, `maintain_order: MaintainOrderJoin | None`, allow_parallel: bool, force_parallel: bool) -> LazyFrame
+  - **Polars**: (other: LazyFrame, `on: str | Expr | Sequence[str | Expr] | None`, how: JoinStrategy, `left_on: str | Expr | Sequence[str | Expr] | None`, `right_on: str | Expr | Sequence[str | Expr] | None`, suffix: str, `validate: JoinValidation`, `nulls_equal: bool`, `coalesce: bool | None`, `maintain_order: MaintainOrderJoin | None`, `build_side: JoinBuildSide`, allow_parallel: bool, force_parallel: bool) -> LazyFrame
   - **belugas**: (other: Self, `on: TryIter[str]`, how: JoinStrategy, `left_on: TryIter[str]`, `right_on: TryIter[str]`, suffix: str) -> Self
 - `join_asof`
   - **Polars**: (other: LazyFrame, `left_on: str | None | Expr`, `right_on: str | None | Expr`, `on: str | None | Expr`, `by_left: str | Sequence[str] | None`, `by_right: str | Sequence[str] | None`, `by: str | Sequence[str] | None`, strategy: AsofJoinStrategy, suffix: str, `tolerance: str | int | float | timedelta | None`, allow_parallel: bool, force_parallel: bool, `coalesce: bool`, `allow_exact_matches: bool`, `check_sortedness: bool`) -> LazyFrame
@@ -144,10 +146,10 @@ Each summary cell is relative to Polars.
   - **Polars**: (`limit: int | None`, `ascii_tables: bool | None`, `decimal_separator: str | None`, `thousands_separator: str | bool | None`, `float_precision: int | None`, `fmt_float: FloatFmt | None`, `fmt_str_lengths: int | None`, `fmt_table_cell_list_len: int | None`, `tbl_cell_alignment: Alignment | None`, `tbl_cell_numeric_alignment: Alignment | None`, `tbl_cols: int | None`, `tbl_column_data_type_inline: bool | None`, `tbl_dataframe_shape_below: bool | None`, `tbl_formatting: TableFormatNames | None`, `tbl_hide_column_data_types: bool | None`, `tbl_hide_column_names: bool | None`, `tbl_hide_dtype_separator: bool | None`, `tbl_hide_dataframe_shape: bool | None`, `tbl_width_chars: int | None`, `trim_decimal_zeros: bool | None`) -> None
   - **belugas**: (`max_width: SupportsInt | None`, `max_rows: SupportsInt | None`, `max_col_width: SupportsInt | None`, `null_value: str | None`, `render_mode: RenderModeLiteral | None`) -> None
 - `sink_csv`
-  - **Polars**: (`path: str | Path | IO[bytes] | IO[str] | PartitionBy`, `include_bom: bool`, `compression: Literal['uncompressed', 'gzip', 'zstd']`, `compression_level: int | None`, `check_extension: bool`, include_header: bool, separator: str, `line_terminator: str`, `quote_char: str`, `batch_size: int`, `datetime_format: str | None`, date_format: str | None, `time_format: str | None`, `float_scientific: bool | None`, `float_precision: int | None`, `decimal_comma: bool`, `null_value: str | None`, `quote_style: CsvQuoteStyle | None`, `maintain_order: bool`, `storage_options: StorageOptionsDict | None`, `credential_provider: CredentialProviderFunction | Literal['auto'] | None`, `retries: int | None`, `sync_on_close: SyncOnCloseMethod | None`, `mkdir: bool`, `lazy: bool`, `engine: EngineType`, `optimizations: QueryOptFlags`) -> LazyFrame | None
+  - **Polars**: (`path: str | Path | IO[bytes] | IO[str] | PartitionBy`, `include_bom: bool`, `compression: Literal['uncompressed', 'gzip', 'zstd']`, `compression_level: int | None`, `check_extension: bool`, include_header: bool, separator: str, `line_terminator: str`, `quote_char: str`, `batch_size: int`, `datetime_format: str | None`, date_format: str | None, `time_format: str | None`, `float_scientific: bool | None`, `float_precision: int | None`, `decimal_comma: bool`, `null_value: str | None`, `quote_style: CsvQuoteStyle | None`, `maintain_order: bool`, `storage_options: StorageOptionsDict | None`, `credential_provider: CredentialProviderFunction | Literal['auto'] | None`, `sync_on_close: SyncOnCloseMethod | None`, `mkdir: bool`, `lazy: bool`, `engine: EngineType`, `optimizations: QueryOptFlags`) -> LazyFrame | None
   - **belugas**: (path: str | Path, separator: str, include_header: bool, `na_rep: str | None`, `quotechar: str | None`, `escapechar: str | None`, date_format: str | None, `timestamp_format: str | None`, `quoting: str | int | None`, `encoding: str | None`, `compression: CsvCompression | None`, `overwrite: bool | None`, `per_thread_output: bool | None`, `use_tmp_file: bool | None`, `partition_by: list[str] | None`, `write_partition_columns: bool | None`) -> None
 - `sink_parquet`
-  - **Polars**: (`path: str | Path | IO[bytes] | PartitionBy`, `compression: str`, `compression_level: int | None`, `statistics: bool | str | dict[str, bool]`, row_group_size: int | None, `data_page_size: int | None`, `maintain_order: bool`, `storage_options: StorageOptionsDict | None`, `credential_provider: CredentialProviderFunction | Literal['auto'] | None`, `retries: int | None`, `sync_on_close: SyncOnCloseMethod | None`, `metadata: ParquetMetadata | None`, `arrow_schema: ArrowSchemaExportable | None`, `mkdir: bool`, `lazy: bool`, `engine: EngineType`, `optimizations: QueryOptFlags`, `_sinked_paths_callback: SinkedPathsCallback | None`) -> LazyFrame | None
+  - **Polars**: (`path: str | Path | IO[bytes] | PartitionBy`, compression: ParquetCompression, `compression_level: int | None`, `statistics: bool | str | dict[str, bool]`, row_group_size: int | None, `data_page_size: int | None`, `maintain_order: bool`, `storage_options: StorageOptionsDict | None`, `credential_provider: CredentialProviderFunction | Literal['auto'] | None`, `sync_on_close: SyncOnCloseMethod | None`, `metadata: ParquetMetadata | None`, `arrow_schema: ArrowSchemaExportable | None`, `encryption: ParquetEncryption | None`, `mkdir: bool`, `lazy: bool`, `engine: EngineType`, `optimizations: QueryOptFlags`, `sinked_paths_callback: SinkedPathsCallback | None`) -> LazyFrame | None
   - **belugas**: (path: str | Path, `compression: ParquetCompression | None`, `field_ids: ParquetFieldsOptions | None`, `row_group_size_bytes: str | int | None`, row_group_size: int | None, `overwrite: bool | None`, `per_thread_output: bool | None`, `use_tmp_file: bool | None`, `partition_by: list[str] | None`, `write_partition_columns: bool | None`, `append: bool | None`, `filename_pattern: str | None`, `file_size_bytes: str | int | None`) -> None
 - `sort`
   - **Polars**: (by: IntoExpr | Iterable[IntoExpr], *more_by: IntoExpr, `descending: bool | Sequence[bool]`, nulls_last: bool | Sequence[bool], maintain_order: bool, multithreaded: bool) -> LazyFrame
@@ -162,7 +164,7 @@ Each summary cell is relative to Polars.
   - **Polars**: (`columns: ColumnNameOrSelector | Collection[ColumnNameOrSelector] | None`, *more_columns: ColumnNameOrSelector, `separator: str | None`) -> LazyFrame
   - **belugas**: (`columns: TryIter[IntoExprColumn]`, *more_columns: IntoExprColumn) -> Self
 - `unpivot`
-  - **Polars**: (`on: ColumnNameOrSelector | Sequence[ColumnNameOrSelector] | None`, `index: ColumnNameOrSelector | Sequence[ColumnNameOrSelector] | None`, `variable_name: str | None`, `value_name: str | None`, `streamable: bool`) -> LazyFrame
+  - **Polars**: (`on: ColumnNameOrSelector | Sequence[ColumnNameOrSelector] | None`, `index: ColumnNameOrSelector | Sequence[ColumnNameOrSelector] | None`, `variable_name: str | None`, `value_name: str | None`) -> LazyFrame
   - **belugas**: (`on: TryIter[str]`, `index: TryIter[str]`, variable_name: str, value_name: str, `order_by: TryIter[str]`) -> Self
 - `with_row_index`
   - **Polars**: (name: str, `offset: int`) -> LazyFrame
@@ -181,16 +183,21 @@ Each summary cell is relative to Polars.
 
 ## Expr
 
-### [x] Missing Methods (86)
 
-- `agg_groups`
-  - **Polars**: () -> Expr
+### [x] Missing Methods (91)
+
 - `append`
   - **Polars**: (other: IntoExpr, upcast: bool) -> Expr
 - `arg_true`
   - **Polars**: () -> Expr
 - `arg_unique`
   - **Polars**: () -> Expr
+- `bin_intervals`
+  - **Polars**: (intervals: Sequence[Any] | Series | int, labels: Sequence[str_] | Literal[False], include_intervals: bool, right_closed: bool) -> Expr
+- `bin_quantiles`
+  - **Polars**: (quantiles: Sequence[float] | int, labels: Sequence[str_] | Literal[False], include_intervals: bool, right_closed: bool) -> Expr
+- `bin_ranks`
+  - **Polars**: (ranks: Sequence[float] | int, labels: Sequence[str_] | Literal[False], include_intervals: bool) -> Expr
 - `bitwise_count_ones`
   - **Polars**: () -> Expr
 - `bitwise_count_zeros`
@@ -211,26 +218,30 @@ Each summary cell is relative to Polars.
   - **Polars**: () -> ExprCatNameSpace
 - `cumulative_eval`
   - **Polars**: (expr: Expr, min_samples: int) -> Expr
-- `cut`
-  - **Polars**: (breaks: Sequence[float], labels: Sequence[str_] | None, left_closed: bool, include_breaks: bool) -> Expr
 - `deserialize`
   - **Polars**: (source: str_ | Path | IOBase | bytes, format: SerializationFormat) -> Expr
 - `drop_nans`
   - **Polars**: () -> Expr
 - `drop_nulls`
   - **Polars**: () -> Expr
-- `eq_missing`
-  - **Polars**: (other: Any) -> Expr
+- `erf`
+  - **Polars**: () -> Expr
+- `erfc`
+  - **Polars**: () -> Expr
 - `ewm_mean`
   - **Polars**: (com: float | None, span: float | None, half_life: float | None, alpha: float | None, adjust: bool, min_samples: int, ignore_nulls: bool) -> Expr
 - `ewm_mean_by`
-  - **Polars**: (by: str_| IntoExpr, half_life: str_ | timedelta) -> Expr
+  - **Polars**: (by: str_ | IntoExpr, half_life: str_ | timedelta) -> Expr
 - `ewm_std`
   - **Polars**: (com: float | None, span: float | None, half_life: float | None, alpha: float | None, adjust: bool, bias: bool, min_samples: int, ignore_nulls: bool) -> Expr
+- `ewm_sum`
+  - **Polars**: (com: float | None, span: float | None, half_life: float | None, alpha: float | None, min_samples: int, ignore_nulls: bool) -> Expr
+- `ewm_sum_by`
+  - **Polars**: (by: str_ | IntoExpr, half_life: str_ | timedelta) -> Expr
 - `ewm_var`
   - **Polars**: (com: float | None, span: float | None, half_life: float | None, alpha: float | None, adjust: bool, bias: bool, min_samples: int, ignore_nulls: bool) -> Expr
 - `exclude`
-  - **Polars**: (columns: str_| PolarsDataType | Collection[str_ | PolarsDataType], *more_columns: str_ | PolarsDataType) -> Expr
+  - **Polars**: (columns: str_ | PolarsDataType | Collection[str_ | PolarsDataType], *more_columns: str_ | PolarsDataType) -> Expr
 - `explode`
   - **Polars**: (empty_as_null: bool, keep_nulls: bool) -> Expr
 - `ext`
@@ -257,6 +268,8 @@ Each summary cell is relative to Polars.
   - **Polars**: (by: IntoExpr) -> Expr
 - `is_empty`
   - **Polars**: (ignore_nulls: bool) -> Expr
+- `is_sorted`
+  - **Polars**: (descending: bool | None, nulls_last: bool | None) -> Expr
 - `item`
   - **Polars**: (allow_empty: bool) -> Expr
 - `limit`
@@ -264,25 +277,21 @@ Each summary cell is relative to Polars.
 - `lower_bound`
   - **Polars**: () -> Expr
 - `map_batches`
-  - **Polars**: (function: Callable[[Series], Series | Any], return_dtype: DataTypeExpr | None, agg_list: bool, is_elementwise: bool, returns_scalar: bool) -> Expr
+  - **Polars**: (function: Callable[[Series], Series | Any], return_dtype: DataTypeExpr | None, is_elementwise: bool, returns_scalar: bool) -> Expr
 - `map_elements`
-  - **Polars**: (function: Callable[[Any], Any], return_dtype: DataTypeExpr | None, skip_nulls: bool, pass_name: bool, strategy: MapElementsStrategy, returns_scalar: bool) -> Expr
+  - **Polars**: (function: Callable[[Any], Any], return_dtype: DataTypeExpr | None, skip_nulls: bool, pass_name: bool, strategy: MapElementsStrategy) -> Expr
 - `meta`
   - **Polars**: () -> ExprMetaNameSpace
 - `nan_max`
   - **Polars**: () -> Expr
 - `nan_min`
   - **Polars**: () -> Expr
-- `ne_missing`
-  - **Polars**: (other: Any) -> Expr
 - `peak_max`
   - **Polars**: () -> Expr
 - `peak_min`
   - **Polars**: () -> Expr
-- `qcut`
-  - **Polars**: (quantiles: Sequence[float] | int, labels: Sequence[str_] | None, left_closed: bool, allow_duplicates: bool, include_breaks: bool) -> Expr
-- `rechunk`
-  - **Polars**: () -> Expr
+- `pipe_with_dtype`
+  - **Polars**: (function: Callable[[Expr, DataType], IntoExpr]) -> Expr
 - `reinterpret`
   - **Polars**: (signed: bool | None, dtype: PolarsDataType | None) -> Expr
 - `replace_strict`
@@ -328,7 +337,7 @@ Each summary cell is relative to Polars.
 - `round_sig_figs`
   - **Polars**: (digits: int) -> Expr
 - `sample`
-  - **Polars**: (n: int | IntoExprColumn | None, fraction: float | IntoExprColumn | None, with_replacement: bool, shuffle: bool, seed: int | None) -> Expr
+  - **Polars**: (n: int | IntoExprColumn | None, fraction: float | IntoExprColumn | None, with_replacement: bool, shuffle: bool | None, seed: int | None) -> Expr
 - `search_sorted`
   - **Polars**: (element: ndarray[Any, Any], side: SearchSortedSide, descending: bool) -> Expr
 - `set_sorted`
@@ -349,14 +358,18 @@ Each summary cell is relative to Polars.
   - **Polars**: (k: int | IntoExprColumn) -> Expr
 - `top_k_by`
   - **Polars**: (by: IntoExpr | Iterable[IntoExpr], k: int | IntoExprColumn, reverse: bool | Sequence[bool]) -> Expr
+- `truncdiv`
+  - **Polars**: (other: Any) -> Expr
 - `unique_counts`
   - **Polars**: () -> Expr
 - `upper_bound`
   - **Polars**: () -> Expr
 - `value_counts`
   - **Polars**: (sort: bool, parallel: bool, name: str_ | None, normalize: bool) -> Expr
+- `x_log_y`
+  - **Polars**: (y: IntoExpr, base: float) -> Expr
 
-### [!] Signature Mismatches (45)
+### [!] Signature Mismatches (44)
 
 - `alias`
   - **Polars**: (`name: str_`) -> Expr
@@ -370,12 +383,15 @@ Each summary cell is relative to Polars.
 - `any`
   - **Polars**: (`ignore_nulls: bool`) -> Expr
   - **belugas**: () -> Self
+- `approx_quantile`
+  - **Polars**: (`quantile: float | Sequence[float | None] | Expr | None`, `method: ApproxQuantileMethod`, `error: float`, `error_tightness: ApproxQuantileErrorBound`) -> Expr
+  - **belugas**: (`pos: IntoExprColumn | SeqLiteral[float] | float`) -> Self
 - `arg_max`
   - **Polars**: () -> Expr
-  - **belugas**: (`val: IntoExpr`, `col2: IntoExprColumn | int | None`) -> Self
+  - **belugas**: (`val: IntoExpr`, `n: IntoExprColumn | int | None`) -> Self
 - `arg_min`
   - **Polars**: () -> Expr
-  - **belugas**: (`val: IntoExpr`, `col2: IntoExprColumn | int | None`) -> Self
+  - **belugas**: (`val: IntoExpr`, `n: IntoExprColumn | int | None`) -> Self
 - `cast`
   - **Polars**: (`dtype: DataTypeExpr | type[Any]`, `strict: bool`, `wrap_numerical: bool`) -> Expr
   - **belugas**: (`dtype: IntoDataType`) -> Self
@@ -400,12 +416,6 @@ Each summary cell is relative to Polars.
 - `forward_fill`
   - **Polars**: (`limit: int | None`) -> Expr
   - **belugas**: () -> Self
-- `from_json`
-  - **Polars**: (`value: str_`) -> Expr
-  - **belugas**: (`col1: IntoExprColumn`) -> Self
-- `hash`
-  - **Polars**: (seed: int, `seed_1: int | None`, `seed_2: int | None`, `seed_3: int | None`) -> Expr
-  - **belugas**: (seed: int) -> Self
 - `implode`
   - **Polars**: (`maintain_order: bool`) -> Expr
   - **belugas**: () -> Self
@@ -420,19 +430,19 @@ Each summary cell is relative to Polars.
   - **belugas**: (`x: IntoExprColumn | float | None`) -> Self
 - `max`
   - **Polars**: () -> Expr
-  - **belugas**: (`col1: IntoExprColumn | int | None`) -> Self
+  - **belugas**: (`n: IntoExprColumn | int | None`) -> Self
 - `max_by`
   - **Polars**: (by: IntoExpr) -> Expr
   - **belugas**: (by: IntoExpr, `col2: IntoExprColumn | int | None`) -> Self
 - `min`
   - **Polars**: () -> Expr
-  - **belugas**: (`col1: IntoExprColumn | int | None`) -> Self
+  - **belugas**: (`n: IntoExprColumn | int | None`) -> Self
 - `min_by`
   - **Polars**: (by: IntoExpr) -> Expr
   - **belugas**: (by: IntoExpr, `col2: IntoExprColumn | int | None`) -> Self
 - `mod`
   - **Polars**: (`other: Any`) -> Expr
-  - **belugas**: (`col1: IntoExprColumn | Decimal | float`) -> Self
+  - **belugas**: (`right: IntoExprColumn | Decimal | float`) -> Self
 - `mode`
   - **Polars**: (`maintain_order: bool`) -> Expr
   - **belugas**: () -> Self
@@ -452,7 +462,7 @@ Each summary cell is relative to Polars.
   - **Polars**: (`exponent: IntoExprColumn | int | float`) -> Expr
   - **belugas**: (`y: IntoExprColumn | float`) -> Self
 - `quantile`
-  - **Polars**: (`quantile: float | list_[float] | Expr`, interpolation: QuantileMethod) -> Expr
+  - **Polars**: (`quantile: float | Sequence[float | None] | Expr | None`, interpolation: QuantileMethod) -> Expr
   - **belugas**: (quantile: float, interpolation: bool) -> Self
 - `rank`
   - **Polars**: (method: RankMethod, descending: bool, `seed: int | None`) -> Expr
@@ -461,7 +471,7 @@ Each summary cell is relative to Polars.
   - **Polars**: (`by: Series | Expr | str_ | int`) -> Expr
   - **belugas**: (`by: IntoExprColumn | int`) -> Self
 - `replace`
-  - **Polars**: (`old: IntoExpr | Sequence[Any] | Mapping[Any, Any]`, `new: IntoExpr | Sequence[Any] | NoDefault`, `default: IntoExpr | NoDefault`, `return_dtype: PolarsDataType | None`) -> Expr
+  - **Polars**: (`old: IntoExpr | Sequence[Any] | Mapping[Any, Any]`, `new: IntoExpr | Sequence[Any] | NoDefault`) -> Expr
   - **belugas**: (old: IntoExpr, new: IntoExpr) -> Self
 - `rolling_max`
   - **Polars**: (window_size: int, `weights: list_[float] | None`, min_samples: int | None, center: bool) -> Expr
@@ -494,7 +504,7 @@ Each summary cell is relative to Polars.
   - **Polars**: (`other: Any`) -> Expr
   - **belugas**: (`right: IntoExprColumn | bytes | bytearray | memoryview | int`) -> Self
 
-### [+] Extra Methods (belugas-only) (201)
+### [+] Extra Methods (belugas-only) (362)
 
 - `acos`
 - `acosh`
@@ -502,7 +512,6 @@ Each summary cell is relative to Polars.
 - `ago`
 - `any_value`
 - `approx_count_distinct`
-- `approx_quantile`
 - `approx_top_k`
 - `arbitrary`
 - `arg_max_null`
@@ -513,11 +522,13 @@ Each summary cell is relative to Polars.
 - `argmin`
 - `asin`
 - `asinh`
+- `assert_true`
 - `atan`
 - `atan2`
 - `atanh`
 - `avg`
 - `between`
+- `binom`
 - `bit_and`
 - `bit_count`
 - `bit_length`
@@ -526,6 +537,7 @@ Each summary cell is relative to Polars.
 - `bit_xor`
 - `bitstring`
 - `bitstring_agg`
+- `bitstring_byte_comparable`
 - `can_cast_implicitly`
 - `cardinality`
 - `cast_to_type`
@@ -535,7 +547,149 @@ Each summary cell is relative to Polars.
 - `coalesce`
 - `col_description`
 - `collate`
+- `collate_aa`
+- `collate_af`
+- `collate_am`
+- `collate_ar`
+- `collate_ar_sa`
+- `collate_as`
+- `collate_az`
+- `collate_bal`
+- `collate_be`
+- `collate_bg`
+- `collate_blo`
+- `collate_bn`
+- `collate_bo`
+- `collate_br`
+- `collate_bs`
+- `collate_ca`
+- `collate_ceb`
+- `collate_chr`
+- `collate_cs`
+- `collate_cu`
+- `collate_cy`
+- `collate_da`
+- `collate_de`
+- `collate_de_at`
+- `collate_dsb`
+- `collate_dz`
+- `collate_ee`
+- `collate_el`
+- `collate_en`
+- `collate_en_us`
+- `collate_eo`
+- `collate_es`
+- `collate_et`
+- `collate_fa`
+- `collate_fa_af`
+- `collate_ff`
+- `collate_fi`
+- `collate_fil`
+- `collate_fo`
+- `collate_fr`
+- `collate_fr_ca`
+- `collate_fy`
+- `collate_ga`
+- `collate_gl`
+- `collate_gu`
+- `collate_ha`
+- `collate_haw`
+- `collate_he`
+- `collate_he_il`
+- `collate_hi`
+- `collate_hr`
+- `collate_hsb`
+- `collate_hu`
+- `collate_hy`
+- `collate_id`
+- `collate_id_id`
+- `collate_ig`
+- `collate_is`
+- `collate_it`
+- `collate_ja`
+- `collate_ka`
+- `collate_kk`
+- `collate_kl`
+- `collate_km`
+- `collate_kn`
+- `collate_ko`
+- `collate_kok`
+- `collate_ku`
+- `collate_ky`
+- `collate_lb`
+- `collate_lij`
+- `collate_lkt`
+- `collate_ln`
+- `collate_lo`
+- `collate_lt`
+- `collate_lv`
+- `collate_mk`
+- `collate_ml`
+- `collate_mn`
+- `collate_mr`
+- `collate_ms`
+- `collate_mt`
+- `collate_my`
+- `collate_nb`
+- `collate_nb_no`
+- `collate_ne`
+- `collate_nl`
+- `collate_nn`
+- `collate_no`
+- `collate_noaccent`
+- `collate_nso`
+- `collate_om`
+- `collate_or`
+- `collate_pa`
+- `collate_pa_in`
+- `collate_pl`
+- `collate_ps`
+- `collate_pt`
+- `collate_ro`
+- `collate_ru`
+- `collate_sa`
+- `collate_se`
+- `collate_sgs`
+- `collate_si`
+- `collate_sk`
+- `collate_sl`
+- `collate_smn`
+- `collate_sq`
+- `collate_sr`
+- `collate_sr_ba`
+- `collate_sr_me`
+- `collate_sr_rs`
+- `collate_ssy`
+- `collate_st`
+- `collate_sv`
+- `collate_sw`
+- `collate_ta`
+- `collate_te`
+- `collate_th`
+- `collate_tk`
+- `collate_tn`
+- `collate_to`
+- `collate_tr`
+- `collate_ug`
+- `collate_uk`
+- `collate_ur`
+- `collate_uz`
+- `collate_vi`
+- `collate_vo`
+- `collate_wae`
+- `collate_wo`
+- `collate_xh`
+- `collate_yi`
+- `collate_yo`
+- `collate_zh`
+- `collate_zh_cn`
+- `collate_zh_hk`
+- `collate_zh_mo`
+- `collate_zh_sg`
+- `collate_zh_tw`
+- `collate_zu`
 - `combine`
+- `combine_aggr`
 - `constant_or_null`
 - `contains`
 - `corr`
@@ -546,6 +700,8 @@ Each summary cell is relative to Polars.
 - `create_sort_key`
 - `cume_dist`
 - `currval`
+- `decimal_average`
+- `decimal_division`
 - `decode`
 - `dense_rank`
 - `element_at`
@@ -564,6 +720,7 @@ Each summary cell is relative to Polars.
 - `fmod`
 - `format_pg_type`
 - `format_type`
+- `from_json`
 - `from_json_strict`
 - `fsum`
 - `gamma`
@@ -583,7 +740,9 @@ Each summary cell is relative to Polars.
 - `histogram`
 - `histogram_exact`
 - `in_search_path`
+- `index_key`
 - `inner`
+- `invoke`
 - `is_histogram_other_bin`
 - `is_inf`
 - `is_not_in`
@@ -603,9 +762,9 @@ Each summary cell is relative to Polars.
 - `listagg`
 - `ln`
 - `log2`
+- `lttb`
 - `mad`
 - `make_type`
-- `map`
 - `md5`
 - `md5_number`
 - `md5_number_lower`
@@ -657,6 +816,7 @@ Each summary cell is relative to Polars.
 - `sem`
 - `set_bit`
 - `setseed`
+- `setval`
 - `sha1`
 - `sha256`
 - `shobj_description`
@@ -672,6 +832,7 @@ Each summary cell is relative to Polars.
 - `sum_no_overflow`
 - `sumkahan`
 - `switch`
+- `to_aggregate_state`
 - `to_binary`
 - `to_hex`
 - `to_json`
@@ -687,9 +848,19 @@ Each summary cell is relative to Polars.
 - `var_pop`
 - `var_samp`
 - `variance`
+- `variant_array_length`
+- `variant_bytes_to_variant`
+- `variant_comparator`
+- `variant_contains`
+- `variant_exists`
 - `variant_extract`
+- `variant_extract_string`
+- `variant_group_array`
+- `variant_group_object`
+- `variant_keys`
 - `variant_normalize`
 - `variant_to_parquet_variant`
+- `variant_type`
 - `variant_typeof`
 - `vector_type`
 - `wavg`
@@ -699,6 +870,7 @@ Each summary cell is relative to Polars.
 - `write_log`
 
 ## LazyGroupBy
+
 
 ### [x] Missing Methods (4)
 
@@ -720,9 +892,13 @@ Each summary cell is relative to Polars.
   - **Polars**: (`ignore_nulls: bool`) -> LazyFrame
   - **belugas**: () -> LazyFrame
 
+### [+] Extra Methods (belugas-only) (0)
+
+
 ## ExprStringNameSpace
 
-### [x] Missing Methods (10)
+
+### [x] Missing Methods (11)
 
 - `contains_any`
   - **Polars**: (patterns: IntoExpr, ascii_case_insensitive: bool) -> Expr
@@ -734,8 +910,10 @@ Each summary cell is relative to Polars.
   - **Polars**: (patterns: IntoExpr, ascii_case_insensitive: bool, overlapping: bool, leftmost: bool) -> Expr
 - `find_many`
   - **Polars**: (patterns: IntoExpr, ascii_case_insensitive: bool, overlapping: bool, leftmost: bool) -> Expr
+- `from_code_point`
+  - **Polars**: () -> Expr
 - `json_decode`
-  - **Polars**: (dtype: DataTypeExpr, infer_schema_length: int | None) -> Expr
+  - **Polars**: (dtype: DataTypeExpr) -> Expr
 - `replace_many`
   - **Polars**: (patterns: IntoExpr | Mapping[str, str], replace_with: IntoExpr | NoDefault, ascii_case_insensitive: bool, leftmost: bool) -> Expr
 - `split_exact`
@@ -745,11 +923,8 @@ Each summary cell is relative to Polars.
 - `to_integer`
   - **Polars**: (base: int | IntoExprColumn, dtype: PolarsIntegerType, strict: bool) -> Expr
 
-### [!] Signature Mismatches (23)
+### [!] Signature Mismatches (22)
 
-- `concat`
-  - **Polars**: (`delimiter: str | None`, `ignore_nulls: bool`) -> Expr
-  - **belugas**: (`*args: IntoExpr`) -> Expr
 - `contains`
   - **Polars**: (`pattern: str | Expr`, `literal: bool`, `strict: bool`) -> Expr
   - **belugas**: (`search_string: IntoExprColumn`) -> T
@@ -817,7 +992,7 @@ Each summary cell is relative to Polars.
   - **Polars**: (format: str | None, `strict: bool`, `cache: bool`) -> Expr
   - **belugas**: (`format: IntoExprColumn | None`) -> Expr
 
-### [+] Extra Methods (belugas-only) (84)
+### [+] Extra Methods (belugas-only) (88)
 
 - `agg`
 - `ascii`
@@ -828,6 +1003,7 @@ Each summary cell is relative to Polars.
 - `char_length`
 - `character_length`
 - `chr`
+- `concat`
 - `concat_ws`
 - `damerau_levenshtein`
 - `editdist3`
@@ -841,6 +1017,7 @@ Each summary cell is relative to Polars.
 - `hamming`
 - `hash`
 - `hex`
+- `hive_partition_component`
 - `ilike_escape`
 - `inner`
 - `instr`
@@ -865,11 +1042,13 @@ Each summary cell is relative to Polars.
 - `not_ilike_escape`
 - `not_like_escape`
 - `ord`
+- `overlay`
 - `parse_dirname`
 - `parse_dirpath`
 - `parse_filename`
 - `parse_formatted_bytes`
 - `parse_path`
+- `path_join`
 - `position`
 - `prefix`
 - `printf`
@@ -906,7 +1085,8 @@ Each summary cell is relative to Polars.
 
 ## ExprListNameSpace
 
-### [x] Missing Methods (15)
+
+### [x] Missing Methods (16)
 
 - `agg`
   - **Polars**: (expr: Expr) -> Expr
@@ -917,13 +1097,13 @@ Each summary cell is relative to Polars.
 - `diff`
   - **Polars**: (n: int, null_behavior: NullBehavior) -> Expr
 - `gather`
-  - **Polars**: (indices: Expr | Series | list[int] | list[list[int]], null_on_oob: bool) -> Expr
+  - **Polars**: (indices: IntoExprColumn | list[int] | list[list[int]], null_on_oob: bool) -> Expr
 - `gather_every`
   - **Polars**: (n: int | IntoExprColumn, offset: int | IntoExprColumn) -> Expr
 - `item`
   - **Polars**: (allow_empty: bool) -> Expr
 - `sample`
-  - **Polars**: (n: int | IntoExprColumn | None, fraction: float | IntoExprColumn | None, with_replacement: bool, shuffle: bool, seed: int | None) -> Expr
+  - **Polars**: (n: int | IntoExprColumn | None, fraction: float | IntoExprColumn | None, with_replacement: bool, shuffle: bool | None, seed: int | None) -> Expr
 - `set_difference`
   - **Polars**: (other: IntoExpr | Collection[Any]) -> Expr
 - `set_intersection`
@@ -936,8 +1116,10 @@ Each summary cell is relative to Polars.
   - **Polars**: (n: int | IntoExprColumn) -> Expr
 - `to_array`
   - **Polars**: (width: int) -> Expr
+- `to_map`
+  - **Polars**: () -> Expr
 - `to_struct`
-  - **Polars**: (n_field_strategy: ListToStructWidthStrategy | None, fields: Sequence[str] | Callable[[int], str] | None, upper_bound: int | None) -> Expr
+  - **Polars**: (fields: Sequence[str]) -> Expr
 
 ### [!] Signature Mismatches (10)
 
@@ -1039,8 +1221,13 @@ Each summary cell is relative to Polars.
 
 ## ExprStructNameSpace
 
-### [x] Missing Methods (2)
 
+### [x] Missing Methods (4)
+
+- `drop`
+  - **Polars**: (names: Sequence[str], strict: bool) -> Expr
+- `eval`
+  - **Polars**: (*exprs: IntoExpr | Iterable[IntoExpr], **named_exprs: IntoExpr) -> Expr
 - `rename_fields`
   - **Polars**: (names: Sequence[str]) -> Expr
 - `unnest`
@@ -1070,12 +1257,17 @@ Each summary cell is relative to Polars.
 
 ## ExprNameNameSpace
 
-### [x] Missing Methods (3)
+
+### [x] Missing Methods (5)
 
 - `map_fields`
   - **Polars**: (function: Callable[[str], str]) -> Expr
 - `prefix_fields`
   - **Polars**: (prefix: str) -> Expr
+- `strip_prefix`
+  - **Polars**: (prefix: str) -> Expr
+- `strip_suffix`
+  - **Polars**: (suffix: str) -> Expr
 - `suffix_fields`
   - **Polars**: (suffix: str) -> Expr
 
@@ -1091,18 +1283,21 @@ Each summary cell is relative to Polars.
 
 ## ExprArrayNameSpace
 
-### [x] Missing Methods (5)
+
+### [x] Missing Methods (6)
 
 - `arg_max`
   - **Polars**: () -> Expr
 - `arg_min`
   - **Polars**: () -> Expr
+- `dot`
+  - **Polars**: (other: IntoExpr | Sequence[Any]) -> Expr
 - `shift`
   - **Polars**: (n: int | IntoExprColumn) -> Expr
 - `to_list`
   - **Polars**: () -> Expr
 - `to_struct`
-  - **Polars**: (fields: Sequence[str] | Callable[[int], str] | None) -> Expr
+  - **Polars**: (fields: Sequence[str] | None) -> Expr
 
 ### [!] Signature Mismatches (12)
 
@@ -1191,6 +1386,7 @@ Each summary cell is relative to Polars.
 - `zip`
 
 ## ExprDateTimeNameSpace
+
 
 ### [x] Missing Methods (18)
 
@@ -1309,7 +1505,8 @@ Each summary cell is relative to Polars.
 
 ## ModuleFunctions
 
-### [x] Missing Methods (104)
+
+### [x] Missing Methods (117)
 
 - `BaseExtension`
   - **Polars**: (name: str, storage: PolarsDataType, metadata: str | None) -> None
@@ -1319,18 +1516,30 @@ Each summary cell is relative to Polars.
   - **Polars**: () -> None
 - `DataTypeExpr`
   - **Polars**: ()
+- `Engine`
+  - **Polars**: ()
 - `Extension`
   - **Polars**: (name: str, storage: PolarsDataType, metadata: str | None) -> None
 - `Field`
   - **Polars**: (name: str, dtype: PolarsDataType) -> None
 - `Float16`
   - **Polars**: ()
+- `InMemoryEngine`
+  - **Polars**: (monitoring: bool | None) -> None
 - `Object`
   - **Polars**: ()
+- `ParquetDecryptionProperties`
+  - **Polars**: (footer_key: bytes, column_keys: Mapping[str, bytes] | None, aad_prefix: bytes | None, verify_footer_signature: bool) -> None
+- `ParquetEncryptionProperties`
+  - **Polars**: (footer_key: bytes, column_keys: Mapping[str, bytes] | None, plaintext_footer: bool, aad_prefix: bytes | None, store_aad_prefix: bool) -> None
+- `RemoteEngine`
+  - **Polars**: (context: ClientContext | None, scaling_mode: ScalingMode, engine: EngineTypeName, plan_type: PlanTypePreference, n_retries: int, labels: list[str] | str | None, **kwargs: Any) -> None
 - `ScanCastOptions`
-  - **Polars**: (integer_cast: Literal['forbid'] | IntegerCastOption | Collection[IntegerCastOption], float_cast: Literal['forbid'] | FloatCastOption | Collection[FloatCastOption], datetime_cast: Literal['forbid'] | DatetimeCastOption | Collection[DatetimeCastOption], missing_struct_fields: Literal['insert', 'raise'], extra_struct_fields: Literal['ignore', 'raise'], categorical_to_string: Literal['allow', 'forbid'],_internal_call: bool) -> None
+  - **Polars**: (integer_cast: _CastConfig[IntegerCastOption], float_cast: _CastConfig[FloatCastOption], datetime_cast: _CastConfig[DatetimeCastOption], missing_struct_fields: Literal['insert', 'raise'], extra_struct_fields: Literal['ignore', 'raise'], categorical_to_string: Literal['allow', 'forbid'], _internal_call: bool) -> None
 - `Schema`
   - **Polars**: (schema: Mapping[str, SchemaInitDataType] | Iterable[tuple[str, SchemaInitDataType] | ArrowSchemaExportable] | ArrowSchemaExportable | None, check_dtypes: bool) -> None
+- `StreamingEngine`
+  - **Polars**: (monitoring: bool | None) -> None
 - `Unknown`
   - **Polars**: ()
 - `align_frames`
@@ -1344,11 +1553,11 @@ Each summary cell is relative to Polars.
 - `business_day_count`
   - **Polars**: (start: date | IntoExprColumn, end: date | IntoExprColumn, week_mask: Iterable[bool], holidays: Iterable[date] | Expr | Series) -> Expr
 - `collect_all`
-  - **Polars**: (lazy_frames: Iterable[LazyFrame], type_coercion: bool, predicate_pushdown: bool, projection_pushdown: bool, simplify_expression: bool, no_optimization: bool, slice_pushdown: bool, comm_subplan_elim: bool, comm_subexpr_elim: bool, cluster_with_columns: bool, collapse_joins: bool, optimizations: QueryOptFlags, engine: EngineType, lazy: bool) -> list[DataFrame] | LazyFrame
+  - **Polars**: (lazy_frames: Iterable[LazyFrame], optimizations: QueryOptFlags, engine: EngineType, lazy: bool) -> list[DataFrame] | LazyFrame
 - `collect_all_async`
-  - **Polars**: (lazy_frames: Iterable[LazyFrame], gevent: bool, engine: EngineType, optimizations: QueryOptFlags) -> Awaitable[list[DataFrame]] |_GeventDataFrameResult[list[DataFrame]]
+  - **Polars**: (lazy_frames: Iterable[LazyFrame], gevent: bool, engine: EngineType, optimizations: QueryOptFlags) -> Awaitable[list[DataFrame]] | _GeventDataFrameResult[list[DataFrame]]
 - `concat`
-  - **Polars**: (items: Iterable[PolarsType], how: ConcatMethod, rechunk: bool, parallel: bool, strict: bool) -> PolarsType
+  - **Polars**: (items: Iterable[PolarsType], how: ConcatMethod, rechunk: bool, parallel: bool, strict: bool | None) -> PolarsType
 - `concat_arr`
   - **Polars**: (exprs: IntoExpr | Iterable[IntoExpr], *more_exprs: IntoExpr) -> Expr
 - `concat_list`
@@ -1356,7 +1565,7 @@ Each summary cell is relative to Polars.
 - `concat_str`
   - **Polars**: (exprs: IntoExpr | Iterable[IntoExpr], *more_exprs: IntoExpr, separator: str, ignore_nulls: bool) -> Expr
 - `corr`
-  - **Polars**: (a: IntoExpr, b: IntoExpr, method: CorrelationMethod, ddof: int | None, propagate_nans: bool, eager: bool) -> Expr | Series
+  - **Polars**: (a: IntoExpr, b: IntoExpr, method: CorrelationMethod, propagate_nans: bool, eager: bool) -> Expr | Series
 - `cov`
   - **Polars**: (a: IntoExpr, b: IntoExpr, ddof: int, eager: bool) -> Expr | Series
 - `cum_fold`
@@ -1367,6 +1576,8 @@ Each summary cell is relative to Polars.
   - **Polars**: (*exprs: IntoExpr | Iterable[IntoExpr]) -> Expr
 - `date`
   - **Polars**: (year: Expr | str | int, month: Expr | str | int, day: Expr | str | int) -> Expr
+- `date_diff`
+  - **Polars**: (start: date | datetime | time | IntoExprColumn, end: date | datetime | time | IntoExprColumn, unit: DateDiffUnit) -> Expr
 - `date_range`
   - **Polars**: (start: date | datetime | IntoExprColumn, end: date | datetime | IntoExprColumn, interval: str | timedelta, closed: ClosedInterval, eager: bool) -> Series | Expr
 - `date_ranges`
@@ -1379,6 +1590,8 @@ Each summary cell is relative to Polars.
   - **Polars**: (start: datetime | date | IntoExprColumn, end: datetime | date | IntoExprColumn, interval: str | timedelta, closed: ClosedInterval, time_unit: TimeUnit | None, time_zone: str | None, eager: bool) -> Series | Expr
 - `defer`
   - **Polars**: (function: Callable[[], DataFrame], schema: SchemaDict | Callable[[], SchemaDict], validate_schema: bool) -> LazyFrame
+- `delete_iceberg`
+  - **Polars**: (target: Table, predicate: Expr, storage_options: StorageOptionsDict | None) -> None
 - `dtype_of`
   - **Polars**: (col_or_expr: str | Expr) -> DataTypeExpr
 - `duration`
@@ -1396,7 +1609,7 @@ Each summary cell is relative to Polars.
 - `format`
   - **Polars**: (f_string: str, *args: IntoExpr) -> Expr
 - `from_dataframe`
-  - **Polars**: (df: SupportsInterchange | ArrowArrayExportable | ArrowStreamExportable, allow_copy: bool | None, rechunk: bool) -> DataFrame
+  - **Polars**: (df: ArrowArrayExportable | ArrowStreamExportable, rechunk: bool) -> DataFrame
 - `from_epoch`
   - **Polars**: (column: str | Expr | Series | Sequence[int | float], time_unit: EpochTimeUnit) -> Expr | Series
 - `from_repr`
@@ -1405,8 +1618,6 @@ Each summary cell is relative to Polars.
   - **Polars**: (tensor: Tensor, schema: SchemaDefinition | None, schema_overrides: SchemaDict | None, orient: Orientation | None, force: bool) -> DataFrame
 - `get_index_type`
   - **Polars**: () -> PolarsIntegerType
-- `groups`
-  - **Polars**: (column: str) -> Expr
 - `head`
   - **Polars**: (column: str, n: int) -> Expr
 - `implode`
@@ -1421,16 +1632,20 @@ Each summary cell is relative to Polars.
   - **Polars**: (start: NumericLiteral | TemporalLiteral | IntoExpr, end: NumericLiteral | TemporalLiteral | IntoExpr, num_samples: int | IntoExpr, closed: ClosedInterval, eager: bool) -> Expr | Series
 - `linear_spaces`
   - **Polars**: (start: NumericLiteral | TemporalLiteral | IntoExprColumn, end: NumericLiteral | TemporalLiteral | IntoExprColumn, num_samples: int | IntoExprColumn, closed: ClosedInterval, as_array: bool, eager: bool) -> Expr | Series
+- `list`
+  - **Polars**: (exprs: IntoExpr | Iterable[IntoExpr], *more_exprs: IntoExpr) -> Expr
 - `map_batches`
   - **Polars**: (exprs: Sequence[str | Expr], function: Callable[[Sequence[Series]], Series | Any], return_dtype: DataTypeExpr | None, is_elementwise: bool, returns_scalar: bool) -> Expr
 - `map_groups`
   - **Polars**: (exprs: Sequence[str | Expr], function: Callable[[Sequence[Series]], Series | Any], return_dtype: DataTypeExpr | None, is_elementwise: bool, returns_scalar: bool) -> Expr
 - `merge_sorted`
-  - **Polars**: (items: Iterable[PolarsType], key: str, maintain_order: bool) -> PolarsType
+  - **Polars**: (items: Iterable[PolarsType], key: str | Sequence[str], maintain_order: bool) -> PolarsType
 - `nth`
   - **Polars**: (*indices: int | Sequence[int], strict: bool) -> Expr
 - `ones`
   - **Polars**: (n: int | Expr, dtype: PolarsDataType, eager: bool) -> Expr | Series
+- `pipe_with_dtype`
+  - **Polars**: (exprs: Sequence[str | Expr], function: Callable[[list[tuple[Expr, DataType]]], IntoExpr]) -> Expr
 - `quantile`
   - **Polars**: (column: str, quantile: float | Expr, interpolation: QuantileMethod) -> Expr
 - `read_avro`
@@ -1438,33 +1653,33 @@ Each summary cell is relative to Polars.
 - `read_clipboard`
   - **Polars**: (separator: str, **kwargs: Any) -> DataFrame
 - `read_csv`
-  - **Polars**: (source: str | Path | IO[str] | IO[bytes] | bytes, has_header: bool, columns: Sequence[int] | Sequence[str] | None, new_columns: Sequence[str] | None, separator: str, comment_prefix: str | None, quote_char: str | None, skip_rows: int, skip_lines: int, schema: SchemaDict | None, schema_overrides: Mapping[str, PolarsDataType] | Sequence[PolarsDataType] | None, null_values: str | Sequence[str] | dict[str, str] | None, missing_utf8_is_empty_string: bool, ignore_errors: bool, try_parse_dates: bool, n_threads: int | None, infer_schema: bool, infer_schema_length: int | None, batch_size: int, n_rows: int | None, encoding: CsvEncoding | str, low_memory: bool, rechunk: bool, use_pyarrow: bool, storage_options: StorageOptionsDict | None, skip_rows_after_header: int, row_index_name: str | None, row_index_offset: int, sample_size: int, eol_char: str, raise_if_empty: bool, truncate_ragged_lines: bool, decimal_comma: bool, glob: bool) -> DataFrame
+  - **Polars**: (source: str | Path | IO[str] | IO[bytes] | bytes | list[str] | list[Path] | list[IO[str]] | list[IO[bytes]] | list[bytes], columns: Sequence[int] | Sequence[str] | None, has_header: bool, separator: str, comment_prefix: str | None, quote_char: str | None, skip_rows: int, skip_lines: int, schema: SchemaDict | None, schema_overrides: SchemaDict | Sequence[PolarsDataType] | None, null_values: str | Sequence[str] | dict[str, str] | None, empty_string_is_null: bool, ignore_errors: bool, with_column_names: Callable[[list[str]], list[str]] | None, infer_schema: bool, infer_schema_length: int | None, infer_schema_files: int, n_rows: int | None, encoding: CsvEncoding | str, low_memory: bool, skip_rows_after_header: int, row_index_name: str | None, row_index_offset: int, try_parse_dates: bool, eol_char: str, new_columns: Sequence[str] | None, truncate_ragged_lines: bool | None, raise_if_empty: bool | None, decimal_comma: bool, glob: bool, storage_options: StorageOptionsDict | None, credential_provider: CredentialProviderFunction | Literal['auto'] | None, include_file_paths: str | None, extra_columns: Literal['ignore', 'raise'] | None, missing_columns: Literal['insert', 'raise'] | None, use_pyarrow: bool) -> DataFrame
 - `read_database`
   - **Polars**: (query: str | TextClause | Selectable, connection: ConnectionOrCursor | str, iter_batches: bool, batch_size: int | None, schema_overrides: SchemaDict | None, infer_schema_length: int | None, execute_options: dict[str, Any] | None) -> DataFrame | Iterator[DataFrame]
 - `read_database_uri`
   - **Polars**: (query: list[str] | str, uri: str, partition_on: str | None, partition_range: tuple[int, int] | None, partition_num: int | None, protocol: str | None, engine: DbReadEngine | None, schema_overrides: SchemaDict | None, execute_options: dict[str, Any] | None, pre_execution_query: str | list[str] | None) -> DataFrame
 - `read_delta`
-  - **Polars**: (source: str | Path | DeltaTable, version: int | str | datetime | None, columns: list[str] | None, rechunk: bool | None, storage_options: StorageOptionsDict | None, credential_provider: CredentialProviderFunction | Literal['auto'] | None, delta_table_options: dict[str, Any] | None, use_pyarrow: bool, pyarrow_options: dict[str, Any] | None) -> DataFrame
+  - **Polars**: (source: str | Path | DeltaTable, version: int | str | datetime | None, columns: list[str] | None, storage_options: StorageOptionsDict | None, credential_provider: CredentialProviderFunction | Literal['auto'] | None, delta_table_options: dict[str, Any] | None, use_pyarrow: bool, pyarrow_options: dict[str, Any] | None) -> DataFrame
 - `read_excel`
   - **Polars**: (source: FileSource | memoryview[int], sheet_id: int | Sequence[int] | None, sheet_name: str | list[str] | tuple[str, ...] | None, table_name: str | None, engine: ExcelSpreadsheetEngine, engine_options: dict[str, Any] | None, read_options: dict[str, Any] | None, has_header: bool, columns: Sequence[int] | Sequence[str] | str | None, schema_overrides: SchemaDict | None, infer_schema_length: int | None, include_file_paths: str | None, drop_empty_rows: bool, drop_empty_cols: bool, raise_if_empty: bool) -> DataFrame | dict[str, pl.DataFrame]
 - `read_ipc`
-  - **Polars**: (source: str | Path | IO[bytes] | bytes, columns: list[int] | list[str] | None, n_rows: int | None, use_pyarrow: bool, memory_map: bool, storage_options: StorageOptionsDict | None, row_index_name: str | None, row_index_offset: int, rechunk: bool) -> DataFrame
+  - **Polars**: (source: str | Path | IO[bytes] | bytes, columns: list[int] | list[str] | None, n_rows: int | None, use_pyarrow: bool, storage_options: StorageOptionsDict | None, row_index_name: str | None, row_index_offset: int) -> DataFrame
 - `read_ipc_schema`
   - **Polars**: (source: str | Path | IO[bytes] | bytes) -> dict[str, DataType]
 - `read_ipc_stream`
-  - **Polars**: (source: str | Path | IO[bytes] | bytes, columns: list[int] | list[str] | None, n_rows: int | None, use_pyarrow: bool, storage_options: StorageOptionsDict | None, row_index_name: str | None, row_index_offset: int, rechunk: bool) -> DataFrame
+  - **Polars**: (source: str | Path | IO[bytes] | bytes, columns: list[int] | list[str] | None, n_rows: int | None, use_pyarrow: bool, storage_options: StorageOptionsDict | None, row_index_name: str | None, row_index_offset: int) -> DataFrame
 - `read_json`
   - **Polars**: (source: str | Path | IOBase | bytes, schema: SchemaDefinition | None, schema_overrides: SchemaDefinition | None, infer_schema_length: int | None) -> DataFrame
 - `read_lines`
   - **Polars**: (source: str | Path | IO[str] | IO[bytes] | bytes | list[str] | list[Path] | list[IO[str]] | list[IO[bytes]], name: str, n_rows: int | None, row_index_name: str | None, row_index_offset: int, glob: bool, storage_options: StorageOptionsDict | None, credential_provider: CredentialProviderFunction | Literal['auto'] | None, include_file_paths: str | None) -> DataFrame
 - `read_ndjson`
-  - **Polars**: (source: str | Path | IO[str] | IO[bytes] | bytes | list[str] | list[Path] | list[IO[str]] | list[IO[bytes]], schema: SchemaDefinition | None, schema_overrides: SchemaDefinition | None, infer_schema_length: int | None, batch_size: int | None, n_rows: int | None, low_memory: bool, rechunk: bool, row_index_name: str | None, row_index_offset: int, ignore_errors: bool, storage_options: StorageOptionsDict | None, credential_provider: CredentialProviderFunction | Literal['auto'] | None, retries: int | None, file_cache_ttl: int | None, include_file_paths: str | None) -> DataFrame
+  - **Polars**: (source: str | Path | IO[str] | IO[bytes] | bytes | list[str] | list[Path] | list[IO[str]] | list[IO[bytes]], schema: SchemaDefinition | None, schema_overrides: SchemaDefinition | None, infer_schema_length: int | None, batch_size: int | None, n_rows: int | None, low_memory: bool, row_index_name: str | None, row_index_offset: int, ignore_errors: bool, storage_options: StorageOptionsDict | None, credential_provider: CredentialProviderFunction | Literal['auto'] | None, include_file_paths: str | None) -> DataFrame
 - `read_ods`
   - **Polars**: (source: FileSource, sheet_id: int | Sequence[int] | None, sheet_name: str | list[str] | tuple[str, ...] | None, has_header: bool, columns: Sequence[int] | Sequence[str] | None, schema_overrides: SchemaDict | None, infer_schema_length: int | None, include_file_paths: str | None, drop_empty_rows: bool, drop_empty_cols: bool, raise_if_empty: bool) -> DataFrame | dict[str, pl.DataFrame]
 - `read_parquet`
-  - **Polars**: (source: FileSource, columns: list[int] | list[str] | None, n_rows: int | None, row_index_name: str | None, row_index_offset: int, parallel: ParallelStrategy, use_statistics: bool, hive_partitioning: bool | None, glob: bool, schema: SchemaDict | None, hive_schema: SchemaDict | None, try_parse_hive_dates: bool, rechunk: bool, low_memory: bool, storage_options: StorageOptionsDict | None, credential_provider: CredentialProviderFunction | Literal['auto'] | None, retries: int | None, use_pyarrow: bool, pyarrow_options: dict[str, Any] | None, memory_map: bool, include_file_paths: str | None, missing_columns: Literal['insert', 'raise'], allow_missing_columns: bool | None) -> DataFrame
+  - **Polars**: (source: FileSource, columns: list[int] | list[str] | None, n_rows: int | None, row_index_name: str | None, row_index_offset: int, parallel: ParallelStrategy, use_statistics: bool, hive_partitioning: bool | None, glob: bool, schema: SchemaDict | None, hive_schema: SchemaDict | None, try_parse_hive_dates: bool, low_memory: bool, storage_options: StorageOptionsDict | None, credential_provider: CredentialProviderFunction | Literal['auto'] | None, use_pyarrow: bool, pyarrow_options: dict[str, Any] | None, memory_map: bool, include_file_paths: str | None, missing_columns: Literal['insert', 'raise'], decryption: ParquetDecryption | None, _expand_paths: bool) -> DataFrame
 - `read_parquet_metadata`
-  - **Polars**: (source: str | Path | IO[bytes] | bytes, storage_options: StorageOptionsDict | None, credential_provider: CredentialProviderFunction | Literal['auto'] | None, retries: int | None) -> dict[str, str]
+  - **Polars**: (source: str | Path | IO[bytes] | bytes, storage_options: StorageOptionsDict | None, credential_provider: CredentialProviderFunction | Literal['auto'] | None) -> dict[str, str]
 - `read_parquet_schema`
   - **Polars**: (source: str | Path | IO[bytes] | bytes) -> dict[str, DataType]
 - `reduce`
@@ -1474,21 +1689,29 @@ Each summary cell is relative to Polars.
 - `repeat`
   - **Polars**: (value: IntoExpr | None, n: int | Expr, dtype: PolarsDataType | None, eager: bool) -> Expr | Series
 - `rolling_corr`
-  - **Polars**: (a: str | Expr, b: str | Expr, window_size: int, min_samples: int | None, ddof: int) -> Expr
+  - **Polars**: (a: str | Expr, b: str | Expr, window_size: int, min_samples: int | None) -> Expr
 - `rolling_cov`
   - **Polars**: (a: str | Expr, b: str | Expr, window_size: int, min_samples: int | None, ddof: int) -> Expr
 - `row_index`
   - **Polars**: (name: str) -> Expr
+- `scan_arrow_c_stream`
+  - **Polars**: (source: Any) -> LazyFrame
+- `scan_database`
+  - **Polars**: (source: str, connection: str | Callable[[], Any] | Any, params: Sequence[Any] | Mapping[str, Any] | None, source_type: Literal['auto', 'table', 'query'], driver: str | None, dialect: str | None, connect_options: Mapping[str, Any] | None, execute_options: Mapping[str, Any] | None, credential_provider: Callable[[], Any] | None, schema: SchemaDict | None, schema_overrides: SchemaDict | None, partition_on: str | Expr | None, partition_num: int | None, partition_range: tuple[Any, Any] | None, partition_predicates: Sequence[str] | None, order_by: str | Sequence[str] | None, consistency: Literal['none', 'snapshot'], max_connections: int | None, batch_size: int | None, pushdown: bool) -> LazyFrame
 - `scan_delta`
-  - **Polars**: (source: str | Path | DeltaTable, version: int | str | datetime | None, storage_options: StorageOptionsDict | None, credential_provider: CredentialProviderFunction | Literal['auto'] | None, delta_table_options: dict[str, Any] | None, use_pyarrow: bool, pyarrow_options: dict[str, Any] | None, rechunk: bool | None) -> LazyFrame
+  - **Polars**: (source: str | Path | DeltaTable, version: int | str | datetime | None, storage_options: StorageOptionsDict | None, credential_provider: CredentialProviderFunction | Literal['auto'] | None, delta_table_options: dict[str, Any] | None, use_pyarrow: bool, pyarrow_options: dict[str, Any] | None) -> LazyFrame
+- `scan_external_reader`
+  - **Polars**: (reader_builder: FileReaderBuilder, sources: Union[str, pathlib._local.Path, typing.IO[bytes], bytes, list[str], list[pathlib._local.Path], list[typing.IO[bytes]], list[bytes]], schema: Mapping[str, typing.Union[ForwardRef('DataTypeClass'), ForwardRef('DataType')]], expand_paths: bool) -> LazyFrame
 - `scan_iceberg`
-  - **Polars**: (source: Table, snapshot_id: int | None, storage_options: StorageOptionsDict | None, catalog: IcebergCatalogConfig | None, reader_override: Literal['native', 'pyiceberg'] | None, use_metadata_statistics: bool, fast_deletion_count: bool | None, use_pyiceberg_filter: bool) -> LazyFrame
+  - **Polars**: (source: Table, snapshot_id: int | None, from_snapshot_id_exclusive: int | None, to_snapshot_id_inclusive: int | None, storage_options: StorageOptionsDict | None, catalog: IcebergCatalogConfig | str | None, reader_override: Literal['native', 'pyiceberg'] | None, use_metadata_statistics: bool, fast_deletion_count: bool | None, use_pyiceberg_filter: bool) -> LazyFrame
 - `scan_ipc`
-  - **Polars**: (source: str | Path | IO[bytes] | bytes | list[str] | list[Path] | list[IO[bytes]] | list[bytes], n_rows: int | None, cache: bool | None, rechunk: bool, row_index_name: str | None, row_index_offset: int, glob: bool, storage_options: StorageOptionsDict | None, credential_provider: CredentialProviderFunction | Literal['auto'] | None, memory_map: bool, retries: int | None, file_cache_ttl: int | None, hive_partitioning: bool | None, hive_schema: SchemaDict | None, try_parse_hive_dates: bool, include_file_paths: str | None,_record_batch_statistics: bool) -> LazyFrame
+  - **Polars**: (source: str | Path | IO[bytes] | bytes | list[str] | list[Path] | list[IO[bytes]] | list[bytes], n_rows: int | None, row_index_name: str | None, row_index_offset: int, glob: bool, storage_options: StorageOptionsDict | None, credential_provider: CredentialProviderFunction | Literal['auto'] | None, hive_partitioning: bool | None, hive_schema: SchemaDict | None, try_parse_hive_dates: bool, include_file_paths: str | None, _record_batch_statistics: bool) -> LazyFrame
+- `scan_lance`
+  - **Polars**: (source: Table, version: int | str | None, storage_options: StorageOptionsDict | None, credential_provider: CredentialProviderFunction | Literal['auto'] | None) -> LazyFrame
 - `scan_lines`
   - **Polars**: (source: str | Path | IO[str] | IO[bytes] | bytes | list[str] | list[Path] | list[IO[str]] | list[IO[bytes]], name: str, n_rows: int | None, row_index_name: str | None, row_index_offset: int, glob: bool, storage_options: StorageOptionsDict | None, credential_provider: CredentialProviderFunction | Literal['auto'] | None, include_file_paths: str | None) -> LazyFrame
 - `scan_ndjson`
-  - **Polars**: (source: str | Path | IO[str] | IO[bytes] | bytes | list[str] | list[Path] | list[IO[str]] | list[IO[bytes]], schema: SchemaDefinition | None, schema_overrides: SchemaDefinition | None, infer_schema_length: int | None, batch_size: int | None, n_rows: int | None, low_memory: bool, rechunk: bool, row_index_name: str | None, row_index_offset: int, ignore_errors: bool, storage_options: StorageOptionsDict | None, credential_provider: CredentialProviderFunction | Literal['auto'] | None, retries: int | None, file_cache_ttl: int | None, include_file_paths: str | None) -> LazyFrame
+  - **Polars**: (source: str | Path | IO[str] | IO[bytes] | bytes | list[str] | list[Path] | list[IO[str]] | list[IO[bytes]], schema: SchemaDefinition | None, schema_overrides: SchemaDefinition | None, infer_schema_length: int | None, batch_size: int | None, n_rows: int | None, low_memory: bool, row_index_name: str | None, row_index_offset: int, ignore_errors: bool, storage_options: StorageOptionsDict | None, credential_provider: CredentialProviderFunction | Literal['auto'] | None, include_file_paths: str | None) -> LazyFrame
 - `scan_pyarrow_dataset`
   - **Polars**: (source: Dataset, allow_pyarrow_filter: bool, batch_size: int | None) -> LazyFrame
 - `select`
@@ -1498,7 +1721,7 @@ Each summary cell is relative to Polars.
 - `set_random_seed`
   - **Polars**: (seed: int) -> None
 - `sql`
-  - **Polars**: (query: str, eager: bool) -> DataFrame | LazyFrame
+  - **Polars**: (query: str, eager: bool, params: Sequence[Any] | Mapping[str, Any] | None) -> DataFrame | LazyFrame
 - `sql_expr`
   - **Polars**: (sql: str | Sequence[str]) -> Expr | list[Expr]
 - `struct`
@@ -1516,14 +1739,14 @@ Each summary cell is relative to Polars.
 - `time_ranges`
   - **Polars**: (start: time | IntoExprColumn | None, end: time | IntoExprColumn | None, interval: str | timedelta, closed: ClosedInterval, eager: bool) -> Series | Expr
 - `union`
-  - **Polars**: (items: Iterable[PolarsType], how: ConcatMethod, strict: bool) -> PolarsType
+  - **Polars**: (items: Iterable[PolarsType], how: ConcatMethod, strict: bool | None) -> PolarsType
 - `zeros`
   - **Polars**: (n: int | Expr, dtype: PolarsDataType, eager: bool) -> Expr | Series
 
-### [!] Signature Mismatches (37)
+### [!] Signature Mismatches (38)
 
 - `Array`
-  - **Polars**: (`inner: PolarsDataType | PythonDataType`, `shape: int | tuple[int, ...] | None`, `width: int | None`) -> None
+  - **Polars**: (`inner: PolarsDataType | PythonDataType`, `shape: int | tuple[int, ...] | None`) -> None
   - **belugas**: (`inner: DataType`, `size: int`) -> None
 - `Datetime`
   - **Polars**: (`time_unit: TimeUnit`, `time_zone: str | tzinfo | None`) -> None
@@ -1546,6 +1769,9 @@ Each summary cell is relative to Polars.
 - `List`
   - **Polars**: (`inner: PolarsDataType | PythonDataType`) -> None
   - **belugas**: (`inner: DataType`) -> None
+- `Map`
+  - **Polars**: (`key: PolarsDataType | PythonDataType`, `value: PolarsDataType | PythonDataType`) -> None
+  - **belugas**: (`key: DataType`, `value: DataType`) -> None
 - `Struct`
   - **Polars**: (`fields: Sequence[Field] | SchemaDict`) -> None
   - **belugas**: (`fields: IntoDict[str, DataType]`) -> None
@@ -1619,10 +1845,10 @@ Each summary cell is relative to Polars.
   - **Polars**: (`*columns: str`) -> Expr
   - **belugas**: (`cols: TryIter[str]`, *more_cols: str) -> Expr
 - `scan_csv`
-  - **Polars**: (`source: str | Path | IO[str] | IO[bytes] | bytes | list[str] | list[Path] | list[IO[str]] | list[IO[bytes]] | list[bytes]`, `has_header: bool`, `separator: str`, `comment_prefix: str | None`, `quote_char: str | None`, `skip_rows: int`, `skip_lines: int`, `schema: SchemaDict | None`, `schema_overrides: SchemaDict | Sequence[PolarsDataType] | None`, `null_values: str | Sequence[str] | dict[str, str] | None`, `missing_utf8_is_empty_string: bool`, ignore_errors: bool, `cache: bool | None`, `with_column_names: Callable[[list[str]], list[str]] | None`, `infer_schema: bool`, `infer_schema_length: int | None`, `n_rows: int | None`, encoding: CsvEncoding, `low_memory: bool`, `rechunk: bool`, `skip_rows_after_header: int`, `row_index_name: str | None`, `row_index_offset: int`, `try_parse_dates: bool`, `eol_char: str`, `new_columns: Sequence[str] | None`, `raise_if_empty: bool`, `truncate_ragged_lines: bool`, `decimal_comma: bool`, `glob: bool`, `storage_options: StorageOptionsDict | None`, `credential_provider: CredentialProviderFunction | Literal['auto'] | None`, `retries: int | None`, `file_cache_ttl: int | None`, `include_file_paths: str | None`, `missing_columns: Literal['insert', 'raise'] | None`) -> LazyFrame
+  - **Polars**: (`source: str | Path | IO[str] | IO[bytes] | bytes | list[str] | list[Path] | list[IO[str]] | list[IO[bytes]] | list[bytes]`, `has_header: bool`, `separator: str`, `comment_prefix: str | None`, `quote_char: str | None`, `skip_rows: int`, `skip_lines: int`, `schema: SchemaDict | None`, `schema_overrides: SchemaDict | Sequence[PolarsDataType] | None`, `null_values: str | Sequence[str] | dict[str, str] | None`, `empty_string_is_null: bool`, ignore_errors: bool, `with_column_names: Callable[[list[str]], list[str]] | None`, `infer_schema: bool`, `infer_schema_length: int | None`, `infer_schema_files: int`, `n_rows: int | None`, encoding: CsvEncoding, `low_memory: bool`, `skip_rows_after_header: int`, `row_index_name: str | None`, `row_index_offset: int`, `try_parse_dates: bool`, `eol_char: str`, `new_columns: Sequence[str] | None`, `truncate_ragged_lines: bool | None`, `raise_if_empty: bool | None`, `decimal_comma: bool`, `glob: bool`, `storage_options: StorageOptionsDict | None`, `credential_provider: CredentialProviderFunction | Literal['auto'] | None`, `include_file_paths: str | None`, `extra_columns: Literal['ignore', 'raise'] | None`, `missing_columns: Literal['insert', 'raise'] | None`) -> LazyFrame
   - **belugas**: (`path_or_buffer: PathOrBuffer`, `header: bool | int | None`, `compression: CsvCompression | None`, `sep: str | None`, `delimiter: str | None`, `files_to_sniff: int | None`, `comment: str | None`, `thousands: str | None`, `dtype: IntoFields | None`, `na_values: str | list[str] | None`, `skiprows: int | None`, `quotechar: str | None`, `escapechar: str | None`, `encoding: CsvEncoding | None`, `parallel: bool | None`, `date_format: str | None`, `timestamp_format: str | None`, `sample_size: int | None`, `auto_detect: bool | int | None`, `all_varchar: bool | None`, `normalize_names: bool | None`, `null_padding: bool | None`, `names: list[str] | None`, `lineterminator: CSVLineTerminator | None`, `columns: ColumnsTypes | None`, `auto_type_candidates: list[StrIntoPyType] | None`, `max_line_size: int | None`, `ignore_errors: bool | None`, `store_rejects: bool | None`, `rejects_table: str | None`, `rejects_scan: str | None`, `rejects_limit: int | None`, `force_not_null: list[str] | None`, `buffer_size: int | None`, `decimal: str | None`, `allow_quoted_nulls: bool | None`, `filename: bool | str | None`, `hive_partitioning: bool | None`, `union_by_name: bool | None`, `hive_types: HiveTypes | None`, `hive_types_autocast: bool | None`, `strict_mode: bool | None`, `connection: Conn`) -> LazyFrame
 - `scan_parquet`
-  - **Polars**: (`source: FileSource`, `n_rows: int | None`, `row_index_name: str | None`, `row_index_offset: int`, `parallel: ParallelStrategy`, `use_statistics: bool`, `hive_partitioning: bool | None`, `glob: bool`, `hidden_file_prefix: str | Sequence[str] | None`, `schema: SchemaDict | None`, `hive_schema: SchemaDict | None`, `try_parse_hive_dates: bool`, `rechunk: bool`, `low_memory: bool`, `cache: bool`, `storage_options: StorageOptionsDict | None`, `credential_provider: CredentialProviderFunction | Literal['auto'] | None`, `retries: int | None`, `include_file_paths: str | None`, `missing_columns: Literal['insert', 'raise']`, `allow_missing_columns: bool | None`, `extra_columns: Literal['ignore', 'raise']`, `cast_options: ScanCastOptions | None`, `_column_mapping: ColumnMapping | None`, `_default_values: DefaultFieldValues | None`, `_deletion_files: DeletionFiles | None`, `_table_statistics: DataFrame | None`, `_row_count: tuple[int, int] | None`) -> LazyFrame
+  - **Polars**: (`source: FileSource`, `n_rows: int | None`, `row_index_name: str | None`, `row_index_offset: int`, `parallel: ParallelStrategy`, `use_statistics: bool`, `hive_partitioning: bool | None`, `glob: bool`, `hidden_file_prefix: str | Sequence[str] | None`, `schema: SchemaDict | None`, `hive_schema: SchemaDict | None`, `try_parse_hive_dates: bool`, `low_memory: bool`, `cache: bool`, `storage_options: StorageOptionsDict | None`, `credential_provider: CredentialProviderFunction | Literal['auto'] | None`, `include_file_paths: str | None`, `missing_columns: Literal['insert', 'raise']`, `extra_columns: Literal['ignore', 'raise']`, `cast_options: ScanCastOptions | None`, `decryption: ParquetDecryption | None`, `_expand_paths: bool`, `_column_mapping: ColumnMapping | None`, `_default_values: DefaultFieldValues | None`, `_deletion_files: DeletionFiles | None`, `_table_statistics: DataFrame | None`, `_table_statistics_tight: bool`, `_hive_partitions: DataFrame | None`, `_row_count: tuple[int, int] | None`, `_source_sizes: Sequence[int] | None`, `_resolve_heavy_sources: int | None`) -> LazyFrame
   - **belugas**: (`file_glob: ParquetSource`, `binary_as_string: bool`, `file_row_number: bool`, `filename: bool`, hive_partitioning: bool, `union_by_name: bool`, `compression: ParquetCompression | None`, `connection: Conn`) -> LazyFrame
 - `sum`
   - **Polars**: (`*names: str`) -> Expr
@@ -1634,13 +1860,12 @@ Each summary cell is relative to Polars.
   - **Polars**: (*predicates: IntoExprColumn | Iterable[IntoExprColumn] | bool, `**constraints: Any`) -> When
   - **belugas**: (`predicates: TryIter[IntoExpr]`, *more_predicates: IntoExpr) -> When
 
-### [+] Extra Methods (belugas-only) (15)
+### [+] Extra Methods (belugas-only) (14)
 
 - `BitString`
 - `DatetimeTZ`
 - `Geometry`
 - `Json`
-- `Map`
 - `Number`
 - `TimeTZ`
 - `UUID`
@@ -1654,7 +1879,8 @@ Each summary cell is relative to Polars.
 
 ## selectors
 
-### [x] Missing Methods (12)
+
+### [x] Missing Methods (13)
 
 - `alpha`
   - **Polars**: (ascii_only: bool, ignore_spaces: bool) -> Selector
@@ -1680,6 +1906,8 @@ Each summary cell is relative to Polars.
   - **Polars**: (strict: bool) -> Selector
 - `list`
   - **Polars**: (inner: None | Selector) -> Selector
+- `map`
+  - **Polars**: () -> Selector
 
 ### [!] Signature Mismatches (4)
 
@@ -1696,7 +1924,11 @@ Each summary cell is relative to Polars.
   - **Polars**: (`include_categorical: bool`) -> Selector
   - **belugas**: () -> Selector
 
+### [+] Extra Methods (belugas-only) (0)
+
+
 ## DataType
+
 
 ### [x] Missing Methods (5)
 
@@ -1728,6 +1960,7 @@ Each summary cell is relative to Polars.
 - `from_str`
 
 ## Schema
+
 
 ### [x] Missing Methods (19)
 
@@ -1767,3 +2000,8 @@ Each summary cell is relative to Polars.
 - `update`
 - `values`
   - **Polars**: ()
+
+### [!] Signature Mismatches (0)
+
+
+### [+] Extra Methods (belugas-only) (0)

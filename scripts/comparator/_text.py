@@ -12,9 +12,9 @@ from ._rules import Status
 
 
 class _BarColor(StrEnum):
-    RED = "#e74c3c"
-    ORANGE = "#f39c12"
-    GREEN = "#27ae60"
+    RED = "🟥"
+    ORANGE = "🟧"
+    GREEN = "🟩"
 
     @classmethod
     def on_pct(cls, percentage: float) -> str:
@@ -139,10 +139,7 @@ def render_summary_table(comps: Seq[ComparisonReport]) -> PyoIterator[str]:
 
     def _coverage_cell(pct: float) -> str:
         filled = int(pct / 100 * 10)
-        color = _BarColor.on_pct(pct)
-        filled_bar = f'<span style="color: {color};">{"█" * filled}</span>'
-        empty_bar = f'<span style="color: #bdc3c7;">{"░" * (10 - filled)}</span>'
-        return f"{filled_bar}{empty_bar} ({pct:.1f}%)"
+        return f"{_BarColor.on_pct(pct) * filled}{'⬜' * (10 - filled)} ({pct:.1f}%)"
 
     return (
         comps
