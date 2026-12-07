@@ -106,7 +106,7 @@ _SCHEMA = {
 }
 _DF = pl.DataFrame(_DATA, schema_overrides=_SCHEMA).pipe(duckdb.from_arrow)
 _DF_PQL = bl.LazyFrame(_DF)
-_LF_PL = _DF.pl(lazy=True)
+_LF_PL: pl.LazyFrame = _DF.pl(lazy=True)  # pyright: ignore[reportAny]
 LF_TEST = pl.DataFrame({
     "id": [1, 2, 3, 4, 5],
     "name": ["Alice", "Bob", "Charlie", "David", "Eve"],

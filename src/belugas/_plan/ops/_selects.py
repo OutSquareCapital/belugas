@@ -206,9 +206,7 @@ def select(
                     ast = exp.select(*select_exprs).from_(rel, copy=False)
                     return ast, new_schema
         case Null():
-            new_schema: Schema = Dict.from_ref({
-                Marker.TEMP: exp.DType.NULL.into_expr()
-            })
+            new_schema: Schema = Dict({Marker.TEMP: exp.DType.NULL.into_expr()})
             return (
                 exp.select(exp.null().as_(Marker.TEMP)).from_(
                     src_ast.subquery(Tables.SRC, copy=False), copy=False

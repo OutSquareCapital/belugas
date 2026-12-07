@@ -47,6 +47,7 @@ def _get_data() -> TestData:
 
 PL_DF = pl.DataFrame(_get_data())
 REL = duckdb.from_arrow(PL_DF)
+REL_DF: pl.DataFrame = REL.pl()  # pyright: ignore[reportAny]
 
 
 def test_protocols() -> None:
@@ -60,17 +61,17 @@ def test_protocols() -> None:
 
 
 def test_from_duckdb_relation() -> None:
-    assert_eq(bl.LazyFrame(REL).collect(), REL.pl())
+    assert_eq(bl.LazyFrame(REL).collect(), REL_DF)
 
 
 def test_from_arrow() -> None:
-    assert_eq(bl.from_arrow(PL_DF).collect(), REL.pl())
+    assert_eq(bl.from_arrow(PL_DF).collect(), REL_DF)
 
 
 def test_from_table_function() -> None:
     assert_eq(
         bl.from_table_function("duckdb_functions").collect(),
-        duckdb.table_function("duckdb_functions").pl(),
+        duckdb.table_function("duckdb_functions").pl(),  # pyright: ignore[reportAny]
     )
 
 
@@ -191,17 +192,14 @@ def test_from_seq_of_str_vals() -> None:
 
 def test_from_csv() -> None:
     bl_df = bl.scan_csv(CSV).collect()
-    pl_df = duckdb.from_csv_auto(CSV).pl()
-    assert_eq(bl_df, pl_df)
+    assert_eq(bl_df, duckdb.from_csv_auto(CSV).pl())  # pyright: ignore[reportAny]
 
 
 def test_from_json() -> None:
     bl_df = bl.scan_json(JSON).collect()
-    pl_df = duckdb.read_json(JSON).pl()
-    assert_eq(bl_df, pl_df)
+    assert_eq(bl_df, duckdb.read_json(JSON).pl())  # pyright: ignore[reportAny]
 
 
 def test_from_parquet() -> None:
     bl_df = bl.scan_parquet(PARQUET).collect()
-    pl_df = duckdb.read_parquet(str(PARQUET)).pl()
-    assert_eq(bl_df, pl_df)
+    assert_eq(bl_df, duckdb.read_parquet(str(PARQUET)).pl())  # pyright: ignore[reportAny])

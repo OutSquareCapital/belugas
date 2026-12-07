@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import collections.abc as collections_abc
-import datetime
+import datetime as dt
 import decimal
 import typing as ty
 from dataclasses import dataclass
@@ -136,10 +136,10 @@ class Builtins(KwordEnum):
 
 
 class DateTime(KwordEnum):
-    TIME = datetime.time.__name__
-    DATE = datetime.date.__name__
-    DATETIME = datetime.datetime.__name__
-    TIMEDELTA = datetime.timedelta.__name__
+    TIME = dt.time.__name__
+    DATE = dt.date.__name__
+    DATETIME = dt.datetime.__name__
+    TIMEDELTA = dt.timedelta.__name__
 
 
 class DuckDB(KwordEnum):

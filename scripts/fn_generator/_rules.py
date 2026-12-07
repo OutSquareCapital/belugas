@@ -24,7 +24,7 @@ SHADOWERS = (
 )
 """Names that should be renamed to avoid shadowing."""
 
-RENAME_RULES = Dict.from_ref({
+RENAME_RULES = Dict({
     "list": "implode",
     "json": "json_parse",
     "map": "to_map",

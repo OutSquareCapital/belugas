@@ -919,7 +919,7 @@ class NamedValues(NamedTuple):
         """
         (inner,) = raw
         name, values = inner
-        return cls(name, Vec.from_ref(values))
+        return cls(name, Vec(values))
 
 
 @dataclass(slots=True)
@@ -981,7 +981,7 @@ type DTypeMap[K] = Dict[K, DataType]
 """Mapping from raw representation to `DataType` instances for simple, non-parameterized types."""
 type BuilderMap[K, V] = Dict[K, DTypeBuilder[V]]
 """Mapping from raw representation to functions that can construct `DataType` instances from raw representations for complex, parameterized types."""
-PRECISION_MAP: Dict[EpochTimeUnit, exp.DataType] = Dict.from_ref({
+PRECISION_MAP: Dict[EpochTimeUnit, exp.DataType] = Dict({
     "s": exp.DType.TIMESTAMP_S.into_expr(),
     "ms": exp.DType.TIMESTAMP_MS.into_expr(),
     "us": exp.DType.TIMESTAMP.into_expr(),
@@ -989,7 +989,7 @@ PRECISION_MAP: Dict[EpochTimeUnit, exp.DataType] = Dict.from_ref({
 })
 
 
-NESTED_MAP: BuilderMap[exp.DType, exp.DataType] = Dict.from_ref({
+NESTED_MAP: BuilderMap[exp.DType, exp.DataType] = Dict({
     exp.DType.LIST: List.__from_raw__,
     exp.DType.ARRAY: Array.__from_raw__,
     exp.DType.STRUCT: Struct.__from_raw__,
@@ -1000,7 +1000,7 @@ NESTED_MAP: BuilderMap[exp.DType, exp.DataType] = Dict.from_ref({
 })
 
 
-DUCKDB_NESTED_MAP: BuilderMap[StrIntoPyType, DuckDBPyType] = Dict.from_ref({
+DUCKDB_NESTED_MAP: BuilderMap[StrIntoPyType, DuckDBPyType] = Dict({
     "list": List.from_duckdb,
     "struct": Struct.from_duckdb,
     "array": Array.from_duckdb,
@@ -1046,7 +1046,7 @@ class BelugasDType(PyEnum):
     NULL = Null()
 
 
-NON_NESTED_MAP: DTypeMap[exp.DType] = Dict.from_ref({
+NON_NESTED_MAP: DTypeMap[exp.DType] = Dict({
     exp.DType.BIGINT: BelugasDType.INT_64.value,
     exp.DType.BIT: BelugasDType.BIT_STRING.value,
     exp.DType.BIGNUM: BelugasDType.BIGNUM.value,
@@ -1085,7 +1085,7 @@ NON_NESTED_MAP: DTypeMap[exp.DType] = Dict.from_ref({
     exp.DType.VARIANT: BelugasDType.BIGNUM.value,
     exp.DType.NULL: BelugasDType.NULL.value,
 })
-DUCKDB_MAP: DTypeMap[DuckDBPyType] = Dict.from_ref({
+DUCKDB_MAP: DTypeMap[DuckDBPyType] = Dict({
     sqltypes.BIGINT: BelugasDType.INT_64.value,
     sqltypes.BIT: BelugasDType.BIT_STRING.value,
     sqltypes.BLOB: BelugasDType.BINARY.value,

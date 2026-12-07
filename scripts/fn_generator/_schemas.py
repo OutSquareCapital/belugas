@@ -112,4 +112,4 @@ class DuckCols:
     parameter_types: pl.Expr = field(default=pl.col("parameter_types"))
 
     def to_dict(self) -> Dict[str, pl.Expr]:
-        return Dict.from_ref(asdict(self))
+        return Dict(asdict(self))

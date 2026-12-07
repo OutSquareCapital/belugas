@@ -9,7 +9,7 @@ EMPTY_STR = pl.lit("")
 def format_kwords(
     txt: str, *, ignore_nulls: bool = False, **kwargs: pl.Expr
 ) -> pl.Expr:
-    kword_map = Dict.from_ref(kwargs)
+    kword_map = Dict(kwargs)
     if ignore_nulls:
         kword_map = _ignore_nulls(kword_map)
 

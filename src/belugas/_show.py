@@ -48,7 +48,7 @@ type ProcessedToken = tuple[int, TokenType, str]
 
 
 CONSOLE = Console()
-DUCK_PYGMENT_MAP = Dict.from_ref({
+DUCK_PYGMENT_MAP = Dict({
     duckdb.token_type.identifier: token.Name,
     duckdb.token_type.keyword: token.Keyword,
     duckdb.token_type.string_const: token.String,
@@ -162,7 +162,7 @@ class QueryTree:
         return CONSOLE.print(plan)
 
     def tokenize(self) -> Vec[tuple[int, duckdb.token_type]]:
-        return Vec.from_ref(duckdb.tokenize(self.sql(optimized=True)))
+        return Vec(duckdb.tokenize(self.sql(optimized=True)))
 
     def sql(
         self,

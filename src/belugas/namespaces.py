@@ -1267,8 +1267,8 @@ class ExprGeoSpatialNameSpace(GeoSpatialFns[Expr]):
     """Geospatial function namespace for SQL expressions."""
 
 
-def _sort_expr(expr: Expr, *, desc: bool, nulls_last: bool) -> exp.SortArray:
-    return exp.SortArray(
+def _sort_expr(expr: Expr, *, desc: bool, nulls_last: bool) -> exp.ArraySort:
+    return exp.ArraySort(
         this=expr.inner,
         asc=exp.Boolean(this=not desc),
         nulls_first=exp.Boolean(this=not nulls_last),

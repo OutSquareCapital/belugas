@@ -61,7 +61,7 @@ IGNORED_MEMBERS: IgnoredMembers = Dict({
 })
 
 IGNORED_PARAMS: IgnoredParams = Dict({
-    Pql.LAZY_FRAME: Dict.from_kwargs(
+    Pql.LAZY_FRAME: Dict(
         sort=_set("maintain_order", _Arg.MULTITHREADED),
         join=_set(_Arg.ALLOW_PARALLEL, _Arg.FORCE_PARALLEL),
         join_asof=_set(_Arg.ALLOW_PARALLEL, _Arg.FORCE_PARALLEL),
@@ -71,17 +71,15 @@ IGNORED_PARAMS: IgnoredParams = Dict({
         filter=_set(_Arg.MORE_PREDICATES),
         with_columns=_set(_Arg.MORE_EXPRS),
     ),
-    Pql.EXPR: Dict.from_kwargs(
-        sort_by=_set(_Arg.MULTITHREADED), quantile=_set(_Arg.INTERPOLATION)
-    ),
-    Pql.EXPR_STRUCT_NAME_SPACE: Dict.from_kwargs(with_fields=_set(_Arg.MORE_EXPRS)),
-    Pql.EXPR_LIST_NAME_SPACE: Dict.from_kwargs(eval=_set(_Arg.PARALLEL)),
-    Pql.EXPR_ARR_NAME_SPACE: Dict.from_kwargs(eval=_set(_Arg.PARALLEL)),
-    Pql.LAZY_GROUP_BY: Dict.from_kwargs(
+    Pql.EXPR: Dict(sort_by=_set(_Arg.MULTITHREADED), quantile=_set(_Arg.INTERPOLATION)),
+    Pql.EXPR_STRUCT_NAME_SPACE: Dict(with_fields=_set(_Arg.MORE_EXPRS)),
+    Pql.EXPR_LIST_NAME_SPACE: Dict(eval=_set(_Arg.PARALLEL)),
+    Pql.EXPR_ARR_NAME_SPACE: Dict(eval=_set(_Arg.PARALLEL)),
+    Pql.LAZY_GROUP_BY: Dict(
         agg=_set("more_aggs"),
         quantile=_set(_Arg.INTERPOLATION),
     ),
-    Pql.MODULE_FUNCTIONS: Dict.from_kwargs(
+    Pql.MODULE_FUNCTIONS: Dict(
         all_horizontal=_set(_Arg.MORE_EXPRS),
         any_horizontal=_set(_Arg.MORE_EXPRS),
         max_horizontal=_set(_Arg.MORE_EXPRS),

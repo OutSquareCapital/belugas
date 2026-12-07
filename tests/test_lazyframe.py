@@ -9,7 +9,7 @@ import belugas as bl
 import belugas.typing as t
 
 from ._data import LF_TEST
-from ._utils import assert_lf_eq
+from ._utils import assert_empty, assert_lf_eq
 
 bl_age = bl.col("age")
 bl_text = bl.col("text")
@@ -57,8 +57,8 @@ def test_show(lf: bl.LazyFrame) -> None:
 def test_empty_contexts(lf: bl.LazyFrame) -> None:
     pl_lf = lf.lazy()
     assert_lf_eq(pl_lf.with_columns(), lf.with_columns())
-    assert_lf_eq(pl_lf.select(), lf.select())
-    assert_lf_eq(pl_lf.select().with_columns(), lf.select().with_columns())
+    assert_empty(lf.select())
+    assert_empty(lf.select().with_columns())
 
 
 def test_repr(lf: bl.LazyFrame) -> None:

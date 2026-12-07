@@ -65,7 +65,7 @@ class LazyGroupBy:
         *more_aggs: IntoExpr,
         **named_aggs: IntoExpr,
     ) -> LazyFrame:
-        node = nodes.Agg(self._inner, aggs, more_aggs, Dict.from_ref(named_aggs))
+        node = nodes.Agg(self._inner, aggs, more_aggs, Dict(named_aggs))
         return _from_node(node)
 
 

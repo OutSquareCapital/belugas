@@ -19,7 +19,7 @@ GENERIC_SYMBOL_PATTERN = re.compile(r"^[A-Z][A-Z0-9_]*$")
 SELF_PATTERN = re.compile(r"\b(Self|Expr|LazyFrame)\b")
 
 
-_SINGLE_PARAM_ALIASES: Dict[str, str] = Dict.from_kwargs(
+_SINGLE_PARAM_ALIASES: Dict[str, str] = Dict(
     TryIter="Iterable[{arg}] | {arg}",
     TrySeq="Sequence[{arg}] | {arg}",
 )

@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from duckdb import DuckDBPyRelation
 from pyochain import Dict, Err, Iter, Null, Ok, Result, Seq, Set, Some, option
-from pyochain.abc import Fluent, PyoIterator
+from pyochain.mixins import Fluent
 from sqlglot import exp
 
 from belugas.typing import (
@@ -23,6 +23,8 @@ from . import nodes, scans
 from ._optimize import optimize_nodes
 
 if TYPE_CHECKING:
+    from pyochain.abc import PyoIterator
+
     from .._expr import Cols, Expr
     from ..typing import IntoExpr, Schema, TryIter
 

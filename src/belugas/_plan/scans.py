@@ -15,6 +15,7 @@ from ..typing import CSVOptions, JsonOptions, LitSeq, NestedSeq, ParquetOptions,
 
 if TYPE_CHECKING:
     from _typeshed import SupportsGetItem
+    from pyochain.abc import PyoIterable
     from sqlglot import exp
 
     from ..typing import (
@@ -76,17 +77,17 @@ def run_query(
 def from_dict(data: IntoDict[str, Any]) -> ScanResult:  # pyright: ignore[reportExplicitAny]
     data = Dict(data)
 
-    raw_vals = data.items().iter().map_star(_to_expr).collect(tuple)
-    rel = duckdb.values(raw_vals).select(*data.iter().map(_unnest))
-    return from_query(rel)
+    raw_vals = data.values().iter().map(duckdb.ConstantExpression).collect(tuple)
+    return from_query(_unnest_values(data.keys(), raw_vals))
 
 
 def from_numpy(data: AnyArray, orient: Orientation = "col") -> ScanResult:
 
     match data.ndim:
         case 1:
-            rel = duckdb.values(_to_expr(COL0, data)).select(_unnest(COL0))
-            return from_query(rel)
+            return from_query(
+                _unnest_values(Iter.once(COL0), (duckdb.ConstantExpression(data),))
+            )
         case _:
             arr = data.T if orient == "col" else data
 
@@ -99,14 +100,14 @@ def from_numpy(data: AnyArray, orient: Orientation = "col") -> ScanResult:
 
             def _named_array(names: Seq[str]) -> DuckDBPyRelation:
                 vals = (
-                    names
+                    Range(names.len())
                     .iter()
-                    .enumerate()
-                    .map_star(lambda j, name: _to_expr(name, arr_getter(j)))
+                    .map(arr_getter)
+                    .map(duckdb.ConstantExpression)
                     .collect(tuple)
                 )
 
-                return duckdb.values(vals).select(*names.iter().map(_unnest))
+                return _unnest_values(names, vals)
 
             axis, arr_getter = _array_strategy()
             names_nb: int = arr.shape[axis]  # pyright: ignore[reportAny]
@@ -162,16 +163,20 @@ def from_dicts(data: Sequence[Mapping[str, PythonLiteral]]) -> ScanResult:
 
 
 def from_seq_lit(data: LitSeq) -> ScanResult:
-    rel = duckdb.values(_to_expr(COL0, tuple(data))).select(_unnest(COL0))
-    return from_query(rel)
+    return from_query(
+        _unnest_values(Iter.once(COL0), (duckdb.ConstantExpression(tuple(data)),))
+    )
 
 
-def _unnest(k: str) -> duckdb.Expression:
-    return duckdb.FunctionExpression("unnest", duckdb.ColumnExpression(k)).alias(k)
+def _unnest_values(
+    names: PyoIterable[str], vals: tuple[duckdb.Expression, ...]
+) -> DuckDBPyRelation:
+    return duckdb.values(vals).select(*names.iter().enumerate().map_star(_unnest))
 
 
-def _to_expr(k: str, v: PythonLiteral) -> duckdb.Expression:
-    return duckdb.ConstantExpression(v).alias(k)
+def _unnest(idx: int, k: str) -> duckdb.Expression:
+    col = duckdb.ColumnExpression(f"col{idx}")
+    return duckdb.FunctionExpression("unnest", col).alias(k)
 
 
 def from_seq_col(data: NestedSeq) -> ScanResult:

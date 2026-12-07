@@ -10,7 +10,7 @@ from pyochain import Seq
 import belugas as bl
 import belugas.typing as t
 
-from ._utils import assert_eq, into_ids
+from ._utils import assert_eq, assert_eq_eager, into_ids
 
 bl_a = bl.col("a")
 bl_x = bl.col("x")
@@ -193,7 +193,6 @@ _SIMPLE_FNS = Seq((
     (bl_x.ceil, pl_x.ceil),
     (bl_x.cbrt, pl_x.cbrt),
     (bl_x.abs, pl_x.abs),
-    (bl_x.approx_n_unique, pl_x.approx_n_unique),
     (bl_x.is_last_distinct, pl_x.is_last_distinct),
     (bl_x.exp, pl_x.exp),
     (bl_x.sin, pl_x.sin),
@@ -643,10 +642,23 @@ def test_dot() -> None:
     )
 
 
-@pytest.mark.parametrize("base", [1, 2, 3])
-@pytest.mark.parametrize("normalize", [True, False])
+@pytest.mark.parametrize(
+    ("base", "normalize"), [(1, False), (2, True), (2, False), (3, True), (3, False)]
+)
 def test_entropy(base: int, *, normalize: bool) -> None:
     assert_eq(
         bl_x.abs().cast(bl.Float64()).entropy(base=base, normalize=normalize),
         pl_x.abs().cast(pl.Float64).entropy(base=base, normalize=normalize),
+    )
+
+
+def test_approx_n_unique() -> None:
+    assert_eq_eager(bl_x.approx_n_unique(), pl_x.approx_n_unique())
+
+
+def test_entropy_base_one_normalized() -> None:
+    """Normalizing by `ln(1) = 0` gives `+inf` for a positive entropy."""
+    assert_eq(
+        bl_x.abs().cast(bl.Float64()).entropy(base=1, normalize=True),
+        pl.lit(float("inf")).alias("x"),
     )

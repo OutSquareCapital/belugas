@@ -8,7 +8,7 @@ import pytest
 import belugas as bl
 
 from ._data import sample_bl, sample_lf
-from ._utils import Fns, FnsCat, assert_eq, assert_lf_eq
+from ._utils import Fns, FnsCat, assert_eq, assert_eq_eager, assert_lf_eq
 
 bl_x = bl.col("x")
 bl_age = bl.col("age")
@@ -74,10 +74,7 @@ _NULL_PROP_FNS = FnsCat(
 )
 
 _STD_VAR_FNS = FnsCat((bl.std, pl.std), (bl.var, pl.var))
-_N_UNIQUE_FNS = FnsCat(
-    (bl.approx_n_unique, pl.approx_n_unique),
-    (bl.n_unique, pl.n_unique),
-)
+_N_UNIQUE_FNS = FnsCat((bl.n_unique, pl.n_unique))
 
 
 @pytest.mark.parametrize("fns", _NULL_PROP_FNS, ids=_NULL_PROP_FNS.into_ids())
@@ -116,6 +113,10 @@ def test_arctan2() -> None:
 @pytest.mark.parametrize("fns", _N_UNIQUE_FNS, ids=_N_UNIQUE_FNS.into_ids())
 def test_n_unique_family(fns: Fns) -> None:
     assert_eq(*fns.call("x"))
+
+
+def test_approx_n_unique() -> None:
+    assert_eq_eager(bl.approx_n_unique("x"), pl.approx_n_unique("x"))
 
 
 @pytest.mark.parametrize("reverse", [False, True])

@@ -113,7 +113,7 @@ PREDS = COLS.iter().map(lambda c: bl.col(c).eq(1)).collect(Seq)
 UNPIVOT_ON = COLS.iter().skip(1).collect(Seq)
 COLS_UNIQUE = COLS.iter().take(10).collect(Seq)
 
-BENCHS = Dict[str, BenchFn].from_ref({
+BENCHS = Dict[str, BenchFn]({
     "with_columns": lambda: BASE.with_columns(MUL),
     "filter": lambda: BASE.filter(PREDS),
     "group_by": lambda: BASE.group_by("c0").agg(AGG),

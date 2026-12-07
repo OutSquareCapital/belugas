@@ -144,7 +144,7 @@ class LazyFrame(CoreHandler[nodes.Node]):
             Self: A new LazyFrame with the selected columns.
         """
         return self._cls(
-            nodes.Select(self._inner, exprs, more_exprs, Dict.from_ref(named_exprs))
+            nodes.Select(self._inner, exprs, more_exprs, Dict(named_exprs))
         )
 
     def with_columns(
@@ -164,9 +164,7 @@ class LazyFrame(CoreHandler[nodes.Node]):
             Self: A new LazyFrame with the added or replaced columns.
         """
         return self._cls(
-            nodes.WithColumns(
-                self._inner, exprs, more_exprs, Dict.from_ref(named_exprs)
-            )
+            nodes.WithColumns(self._inner, exprs, more_exprs, Dict(named_exprs))
         )
 
     def filter(
@@ -186,9 +184,7 @@ class LazyFrame(CoreHandler[nodes.Node]):
             Self: A new LazyFrame with the filtered rows.
         """
         return self._cls(
-            nodes.Filter(
-                self._inner, predicates, more_predicates, Dict.from_ref(constraints)
-            )
+            nodes.Filter(self._inner, predicates, more_predicates, Dict(constraints))
         )
 
     def group_by(
@@ -239,7 +235,7 @@ class LazyFrame(CoreHandler[nodes.Node]):
             Self: A new LazyFrame with the aggregated rows.
         """
         return self._cls(
-            nodes.GroupByAll(self._inner, exprs, more_exprs, Dict.from_ref(named_exprs))
+            nodes.GroupByAll(self._inner, exprs, more_exprs, Dict(named_exprs))
         )
 
     def sort(
@@ -912,7 +908,7 @@ class LazyFrame(CoreHandler[nodes.Node]):
         )
 
     def fetch_all(self) -> Vec[tuple[Any, ...]]:  # pyright: ignore[reportExplicitAny]
-        return Vec.from_ref(self._collect().relation.fetchall())
+        return Vec(self._collect().relation.fetchall())
 
     def show(
         self,

@@ -12,7 +12,7 @@ import belugas as bl
 from belugas import selectors as cs
 
 from ._data import sample_bl, sample_lf
-from ._utils import assert_eq, assert_lf_eq, into_ids
+from ._utils import assert_empty, assert_empty_select, assert_eq, assert_lf_eq, into_ids
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -46,12 +46,12 @@ def test_union() -> None:
 
 
 def test_intersection() -> None:
-    assert_eq(
+    assert_empty_select(
         cs.contains("x").intersection(cs.contains("a")),
         cs_pl.contains("x").__and__(cs_pl.contains("a")),
     )
 
-    assert_eq(
+    assert_empty_select(
         cs.contains("x").__and__(cs.contains("a")),
         cs_pl.contains("x").__and__(cs_pl.contains("a")),
     )
@@ -164,10 +164,7 @@ def test_named_selector(lf: bl.LazyFrame) -> None:
 
 
 def test_empty_selector() -> None:
-    assert_lf_eq(
-        sample_lf().select(pl.col("a")).select(cs_pl.contains("x")),
-        sample_bl().select(bl.col("a")).select(cs.contains("x")),
-    )
+    assert_empty(sample_bl().select(bl.col("a")).select(cs.contains("x")))
 
 
 _SELECTOR_FNS = Seq((
@@ -287,7 +284,7 @@ def test_all_minus_by_name() -> None:
 
 
 def test_integer_intersection_by_name() -> None:
-    assert_eq(
+    assert_empty_select(
         cs.starts_with("s").__and__(cs.by_name("x", "age")),
         cs_pl.starts_with("s").__and__(cs_pl.by_name("x", "age")),
     )

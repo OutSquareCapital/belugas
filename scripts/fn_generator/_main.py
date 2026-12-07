@@ -42,7 +42,7 @@ def _try_scan(source: Path, *, regenerate: bool) -> pl.LazyFrame:
     conn.install_extension("delta")
     conn.load_extension("delta")
     print(Text("Introspecting DuckDB functions...", style="yellow"))
-    df = conn.table_function("duckdb_functions").pl().cast(TableSchema)
+    df: pl.DataFrame = conn.table_function("duckdb_functions").pl().cast(TableSchema)  # pyright: ignore[reportAny]
     source.parent.mkdir(parents=True, exist_ok=True)
     df.write_parquet(source)
     return df.lazy()

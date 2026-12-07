@@ -40,8 +40,7 @@ def generate_themes(caller: Path) -> tuple[int, Path]:
 
     dest = _resolve_module_path(typing_module)
     content = (
-        Dict
-        .from_ref(STYLES)
+        Dict(STYLES)
         .values()
         .iter()
         .map_star(lambda _, style, __: f'"{style}"')

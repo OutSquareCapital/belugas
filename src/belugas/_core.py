@@ -5,7 +5,7 @@ from enum import StrEnum, auto
 from typing import TYPE_CHECKING, Self, override
 
 from pyochain import Iter, option
-from pyochain.abc import Pipe
+from pyochain.mixins import Pipe
 from sqlglot import exp
 
 from ._sqlglot_patch import DUCKDB_FUNCTIONS

@@ -13,9 +13,6 @@ type FuncRegistery = dict[str, Callable[..., exp.Expr]]
 type BindedFn = Callable[[list[exp.Expr]], exp.Expr]
 
 
-_DUCKDB_DATATYPE_SQL = DuckDBGenerator.TRANSFORMS[exp.DataType]
-
-
 def _patched_datatype_sql(self: DuckDBGenerator, expression: exp.DataType) -> str:
     """Render LIST dtypes with bracket syntax for DuckDB CAST compatibility.
 
@@ -51,8 +48,7 @@ def _patched_datatype_sql(self: DuckDBGenerator, expression: exp.DataType) -> st
     """
     if expression.is_type(exp.DType.LIST):
         return f"{self.expressions(expression, flat=True)}[]"
-
-    return _DUCKDB_DATATYPE_SQL(self, expression)
+    return self.datatype_sql(expression)
 
 
 def _regexp_extract(expr: type[exp.Expr]) -> BindedFn:
@@ -118,6 +114,7 @@ def _patched_from_global() -> FuncRegistery:
         "HEX": _build_hex,
         "TO_HEX": _build_hex,
         "LOG": _bind_dialect(parser.build_logarithm),
+        "MOD": _bind_dialect(parser.build_mod),
         "CONCAT": _bind_dialect(
             lambda args, dialect: exp.Concat(
                 expressions=args,
