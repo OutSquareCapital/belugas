@@ -156,6 +156,26 @@ def test_ne() -> None:
     assert_eq(bl_x.__ne__(2), pl_x.__ne__(2))
 
 
+type MissingFns = tuple[Callable[..., bl.Expr], Callable[..., pl.Expr]]
+_MISSING_FNS = Seq[MissingFns]((
+    (bl_n.eq_missing, pl_n.eq_missing),
+    (bl_n.ne_missing, pl_n.ne_missing),
+))
+
+
+@pytest.mark.parametrize("fns", _MISSING_FNS, ids=_MISSING_FNS.pipe(into_ids))
+@pytest.mark.parametrize(
+    ("bl_other", "pl_other"),
+    ((3, 3), (bl_x, pl_x), (None, None)),
+    ids=["lit", "col", "null"],
+)
+def test_missing_comparisons(
+    fns: MissingFns, bl_other: t.IntoExpr, pl_other: int | pl.Expr | None
+) -> None:
+    bl_fn, pl_fn = fns
+    assert_eq(bl_fn(bl_other), pl_fn(pl_other))
+
+
 def test_le() -> None:
     assert_eq(bl_x.__le__(2), pl_x.__le__(2))
 
