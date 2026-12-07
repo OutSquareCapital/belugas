@@ -1,4 +1,3 @@
-
 # belugas vs Polars API Comparison Report
 
 This report shows the API coverage of belugas compared to polars.
@@ -8,7 +7,7 @@ This report shows the API coverage of belugas compared to polars.
 Each summary cell is relative to Polars.
 
 | Class                 | Coverage                                                                                     | Belugas Total | Compared | Matched | Missing | Mismatched | Belugas Only |
-|-----------------------|----------------------------------------------------------------------------------------------|---------------|----------|---------|---------|------------|--------------|
+| --------------------- | -------------------------------------------------------------------------------------------- | ------------- | -------- | ------- | ------- | ---------- | ------------ |
 | LazyFrame             | <span style="color: #f39c12;">███</span><span style="color: #bdc3c7;">░░░░░░░</span> (32.9%) | 63            | 55       | 27      | 27      | 28         | 8            |
 | Expr                  | <span style="color: #f39c12;">███</span><span style="color: #bdc3c7;">░░░░░░░</span> (39.1%) | 330           | 129      | 84      | 86      | 45         | 201          |
 | LazyGroupBy           | <span style="color: #27ae60;">██████</span><span style="color: #bdc3c7;">░░░░</span> (62.5%) | 12            | 12       | 10      | 4       | 2          | 0            |

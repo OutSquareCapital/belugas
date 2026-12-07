@@ -1,4 +1,3 @@
-
 # Contributing to `belugas`
 
 Thank you for your interest in contributing to `belugas`!
@@ -28,8 +27,8 @@ Before submitting a PR, ensure that the code is properly formatted and type-chec
 To do so, run at the repo root:
 
 ```shell
-uv run ruff check . --fix --unsafe-fixes; 
-uv run ruff format . --preview; 
+uv run ruff check . --fix --unsafe-fixes;
+uv run ruff format . --preview;
 uv run basedpyright .
 ```
 

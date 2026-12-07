@@ -1,4 +1,3 @@
-
 # belugas
 
 <p align="center">
@@ -83,7 +82,7 @@ The two main pillars of `belugas` are:
 
 ### Query inspection
 
-### Inspect the generated SQL query with syntax highlighting and  pretty formatting
+### Inspect the generated SQL query with syntax highlighting and pretty formatting
 
 ```python
 import polars as pl
@@ -173,7 +172,7 @@ The conversion from python objects is also more limited and less ergonomic.
 
 #### Example
 
-To convert a simple python mapping *one key, one list* to a DuckDB relation, you must first wrap the value in an expression, and then would need to manually unnest and alias it to get the same output as `belugas`:
+To convert a simple python mapping _one key, one list_ to a DuckDB relation, you must first wrap the value in an expression, and then would need to manually unnest and alias it to get the same output as `belugas`:
 
 ```python
 import duckdb
