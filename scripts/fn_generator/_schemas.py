@@ -47,7 +47,7 @@ class TableSchema:
     """Only present for scalar and aggregate functions."""
     comment = pl.String()
     tags = pl.List(pl.Struct({"key": pl.String(), "value": pl.String()}))
-    return_type = DTYPES
+    return_type = pl.String
     parameters = pl.List(pl.String)
     parameter_types = pl.List(DTYPES)
     varargs = DTYPES

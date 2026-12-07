@@ -64,22 +64,16 @@ AGG_ORDER_SENSITIVE = Set({
     "sum",
     "weighted_avg",
 })
-# TODO: currently we handle SOME of those manually. need to check if available in duckdb, sqlglot, or implement this correctly
-WINDOW_FUNC = Set({
-    "fill",
-    "row_number",
-    "rank",
-    "cume_dist",
-    "percent_rank",
-    "lag",
-    "lead",
-    "first_value",
-    "last_value",
-    "nth_value",
-    "ntile",
-})
 SPECIAL_CASES = Set({
     # "raw" operators
+    "=",
+    "!=",
+    "<",
+    "<=",
+    ">",
+    ">=",
+    "IS DISTINCT FROM",
+    "IS NOT DISTINCT FROM",
     "+",
     "-",
     "/",
@@ -116,6 +110,7 @@ SPECIAL_CASES = Set({
     "multiply",
     "divide",
     "alias",  # conflicts with duckdb alias method
+    "if",  # Python keyword, conditional macro
     # Need arg swapping
     "log",  # Need to swap argument order to take self.inner as value and not as base
     "date_trunc",  # Need to swap argument order to take self.inner as timestamp and not as precision

@@ -70,10 +70,10 @@ def run_qry(lf: pl.LazyFrame) -> pl.LazyFrame:
             _expr_name(py.glot_name, dk.function_name),
         )
         .with_columns(dk.categories.pipe(_namespace_specs, py.raw_name))
-        .explode("namespace")
+        .explode("namespace", empty_as_null=True)
         .with_columns(_py_name(py.raw_name, py), py.namespace.pipe(_return_type))
         .with_row_index("sig_id")
-        .explode("parameters", "parameter_types")
+        .explode("parameters", "parameter_types", empty_as_null=True)
         .with_columns(
             pl.int_range(pl.len()).over("sig_id").alias("param_idx"),
             dk.parameters.pipe(_to_param_names),
@@ -84,7 +84,11 @@ def run_qry(lf: pl.LazyFrame) -> pl.LazyFrame:
         )
         .group_by(py.namespace, py.name, params.idx, maintain_order=True)
         .agg(
-            pl.all().exclude("parameter_types").drop_nulls().first(),
+            pl.all().exclude("parameter_types", "param_names").drop_nulls().first(),
+            params.names
+            .sort_by(params.lens.sig_param_count, descending=True, maintain_order=True)
+            .drop_nulls()
+            .first(),
             dk.parameter_types.pipe(_into_union),
             dk.parameter_types
             .pipe(_convert_duckdb_type_to_python)
@@ -162,7 +166,7 @@ def _expr_builder(glot_name: pl.Expr, function_type: pl.Expr) -> pl.Expr:
         pl
         .when(glot_name.is_not_null())
         .then(pl.lit("func"))
-        .when(function_type.eq(FuncTypes.AGGREGATE))
+        .when(function_type.is_in((FuncTypes.AGGREGATE, FuncTypes.WINDOW)))
         .then(pl.lit("anon_agg"))
         .otherwise(pl.lit("anon"))
         .alias("expr_builder")

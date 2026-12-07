@@ -70,13 +70,13 @@ class Fns(ExprHandler):
         """
         return self._cls(func("ACOSH", self.inner))
 
-    def age(self, timestamp: IntoExprColumn | datetime | None = None) -> Self:
+    def age(self, timestamp2: IntoExprColumn | datetime | None = None) -> Self:
         """Subtract arguments, resulting in the time difference between the two timestamps.
 
         **SQL name**: *age*
 
         Args:
-            timestamp (IntoExprColumn | datetime | None): `TIMESTAMP | TIMESTAMP WITH TIME ZONE` expression
+            timestamp2 (IntoExprColumn | datetime | None): `TIMESTAMP | TIMESTAMP WITH TIME ZONE` expression
 
         Examples:
             ```sql
@@ -86,7 +86,7 @@ class Fns(ExprHandler):
         Returns:
             Self
         """
-        return self._cls(anon("age", self.inner, timestamp))
+        return self._cls(anon("age", self.inner, timestamp2))
 
     def ago(self) -> Self:
         """SQL ago function.
@@ -211,7 +211,7 @@ class Fns(ExprHandler):
         """
         return self._cls(func("ARBITRARY", self.inner))
 
-    def arg_max(self, val: IntoExpr, col2: IntoExprColumn | int | None = None) -> Self:
+    def arg_max(self, val: IntoExpr, n: IntoExprColumn | int | None = None) -> Self:
         """Finds the row with the maximum val.
 
         Calculates the non-NULL arg expression at that row.
@@ -223,7 +223,7 @@ class Fns(ExprHandler):
 
         Args:
             val (IntoExpr): `ANY | BIGINT | BLOB | DATE | DOUBLE | HUGEINT | INTEGER | TIMESTAMP | TIMESTAMP WITH TIME ZONE | VARCHAR` expression
-            col2 (IntoExprColumn | int | None): `BIGINT` expression
+            n (IntoExprColumn | int | None): `BIGINT` expression
 
         Examples:
             ```sql
@@ -233,7 +233,7 @@ class Fns(ExprHandler):
         Returns:
             Self
         """
-        return self._cls(func("ARG_MAX", self.inner, val, col2))
+        return self._cls(func("ARG_MAX", self.inner, val, n))
 
     def arg_max_null(self, val: IntoExpr) -> Self:
         """Finds the row with the maximum val.
@@ -253,7 +253,7 @@ class Fns(ExprHandler):
         Returns:
             Self
         """
-        return self._cls(anon_agg("arg_max_null", self.inner, val))
+        return self._cls(func("ARG_MAX_NULL", self.inner, val))
 
     def arg_max_nulls_last(
         self, val: IntoExpr, n: IntoExprColumn | int | None = None
@@ -278,7 +278,7 @@ class Fns(ExprHandler):
         """
         return self._cls(anon_agg("arg_max_nulls_last", self.inner, val, n))
 
-    def arg_min(self, val: IntoExpr, col2: IntoExprColumn | int | None = None) -> Self:
+    def arg_min(self, val: IntoExpr, n: IntoExprColumn | int | None = None) -> Self:
         """Finds the row with the minimum val.
 
         Calculates the non-NULL arg expression at that row.
@@ -290,7 +290,7 @@ class Fns(ExprHandler):
 
         Args:
             val (IntoExpr): `ANY | BIGINT | BLOB | DATE | DOUBLE | HUGEINT | INTEGER | TIMESTAMP | TIMESTAMP WITH TIME ZONE | VARCHAR` expression
-            col2 (IntoExprColumn | int | None): `BIGINT` expression
+            n (IntoExprColumn | int | None): `BIGINT` expression
 
         Examples:
             ```sql
@@ -300,7 +300,7 @@ class Fns(ExprHandler):
         Returns:
             Self
         """
-        return self._cls(func("ARG_MIN", self.inner, val, col2))
+        return self._cls(func("ARG_MIN", self.inner, val, n))
 
     def arg_min_null(self, val: IntoExpr) -> Self:
         """Finds the row with the minimum val.
@@ -320,7 +320,7 @@ class Fns(ExprHandler):
         Returns:
             Self
         """
-        return self._cls(anon_agg("arg_min_null", self.inner, val))
+        return self._cls(func("ARG_MIN_NULL", self.inner, val))
 
     def arg_min_nulls_last(
         self, val: IntoExpr, n: IntoExprColumn | int | None = None
@@ -345,7 +345,7 @@ class Fns(ExprHandler):
         """
         return self._cls(anon_agg("arg_min_nulls_last", self.inner, val, n))
 
-    def argmax(self, val: IntoExpr, col2: IntoExprColumn | int | None = None) -> Self:
+    def argmax(self, val: IntoExpr, n: IntoExprColumn | int | None = None) -> Self:
         """Finds the row with the maximum val.
 
         Calculates the non-NULL arg expression at that row.
@@ -357,7 +357,7 @@ class Fns(ExprHandler):
 
         Args:
             val (IntoExpr): `ANY | BIGINT | BLOB | DATE | DOUBLE | HUGEINT | INTEGER | TIMESTAMP | TIMESTAMP WITH TIME ZONE | VARCHAR` expression
-            col2 (IntoExprColumn | int | None): `BIGINT` expression
+            n (IntoExprColumn | int | None): `BIGINT` expression
 
         Examples:
             ```sql
@@ -367,9 +367,9 @@ class Fns(ExprHandler):
         Returns:
             Self
         """
-        return self._cls(func("ARGMAX", self.inner, val, col2))
+        return self._cls(func("ARGMAX", self.inner, val, n))
 
-    def argmin(self, val: IntoExpr, col2: IntoExprColumn | int | None = None) -> Self:
+    def argmin(self, val: IntoExpr, n: IntoExprColumn | int | None = None) -> Self:
         """Finds the row with the minimum val.
 
         Calculates the non-NULL arg expression at that row.
@@ -381,7 +381,7 @@ class Fns(ExprHandler):
 
         Args:
             val (IntoExpr): `ANY | BIGINT | BLOB | DATE | DOUBLE | HUGEINT | INTEGER | TIMESTAMP | TIMESTAMP WITH TIME ZONE | VARCHAR` expression
-            col2 (IntoExprColumn | int | None): `BIGINT` expression
+            n (IntoExprColumn | int | None): `BIGINT` expression
 
         Examples:
             ```sql
@@ -391,7 +391,7 @@ class Fns(ExprHandler):
         Returns:
             Self
         """
-        return self._cls(func("ARGMIN", self.inner, val, col2))
+        return self._cls(func("ARGMIN", self.inner, val, n))
 
     def asin(self) -> Self:
         """Computes the arcsine of x.
@@ -422,6 +422,19 @@ class Fns(ExprHandler):
             Self
         """
         return self._cls(func("ASINH", self.inner))
+
+    def assert_true(self, message: IntoExpr | None = None) -> Self:
+        """SQL assert_true function.
+
+        **SQL name**: *assert_true*
+
+        Args:
+            message (IntoExpr | None): `ANY` expression
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("assert_true", self.inner, message))
 
     def atan(self) -> Self:
         """Computes the arctangent of x.
@@ -506,6 +519,24 @@ class Fns(ExprHandler):
             Self
         """
         return self._cls(func("BIN", self.inner))
+
+    def binom(self, k: IntoExprColumn | int) -> Self:
+        """Returns binom(n,k).
+
+        **SQL name**: *binom*
+
+        Args:
+            k (IntoExprColumn | int): `INTEGER` expression
+
+        Examples:
+            ```sql
+            binom(5,2)
+            ```
+
+        Returns:
+            Self
+        """  # ruff: ignore[signature-in-docstring]
+        return self._cls(anon("binom", self.inner, k))
 
     def bit_and(self) -> Self:
         """Returns the bitwise AND of all bits in a given expression.
@@ -624,16 +655,16 @@ class Fns(ExprHandler):
 
     def bitstring_agg(
         self,
-        col1: IntoExprColumn | int | None = None,
-        col2: IntoExprColumn | int | None = None,
+        min_arg: IntoExprColumn | int | None = None,
+        max_arg: IntoExprColumn | int | None = None,
     ) -> Self:
         """Returns a bitstring with bits set for each distinct value.
 
         **SQL name**: *bitstring_agg*
 
         Args:
-            col1 (IntoExprColumn | int | None): `BIGINT | HUGEINT | INTEGER | SMALLINT | TINYINT | UBIGINT | UHUGEINT | UINTEGER | USMALLINT | UTINYINT` expression
-            col2 (IntoExprColumn | int | None): `BIGINT | HUGEINT | INTEGER | SMALLINT | TINYINT | UBIGINT | UHUGEINT | UINTEGER | USMALLINT | UTINYINT` expression
+            min_arg (IntoExprColumn | int | None): `BIGINT | HUGEINT | INTEGER | SMALLINT | TINYINT | UBIGINT | UHUGEINT | UINTEGER | USMALLINT | UTINYINT` expression
+            max_arg (IntoExprColumn | int | None): `BIGINT | HUGEINT | INTEGER | SMALLINT | TINYINT | UBIGINT | UHUGEINT | UINTEGER | USMALLINT | UTINYINT` expression
 
         Examples:
             ```sql
@@ -643,7 +674,22 @@ class Fns(ExprHandler):
         Returns:
             Self
         """
-        return self._cls(anon_agg("bitstring_agg", self.inner, col1, col2))
+        return self._cls(anon_agg("bitstring_agg", self.inner, min_arg, max_arg))
+
+    def bitstring_byte_comparable(self) -> Self:
+        """Converts a BIT to a binary comparable sort key.
+
+        **SQL name**: *bitstring_byte_comparable*
+
+        Examples:
+            ```sql
+            bitstring_byte_comparable('1010'::BIT)
+            ```
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("bitstring_byte_comparable", self.inner))
 
     def can_cast_implicitly(self, target_type: IntoExpr) -> Self:
         """Whether or not we can implicitly cast from the source type to the other type.
@@ -799,18 +845,1446 @@ class Fns(ExprHandler):
         """
         return self._cls(anon("col_description", self.inner, column_number))
 
-    def combine(self, col1: IntoExpr) -> Self:
+    def collate_aa(self) -> Self:
+        """SQL collate_aa function.
+
+        **SQL name**: *collate_aa*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_aa", self.inner))
+
+    def collate_af(self) -> Self:
+        """SQL collate_af function.
+
+        **SQL name**: *collate_af*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_af", self.inner))
+
+    def collate_am(self) -> Self:
+        """SQL collate_am function.
+
+        **SQL name**: *collate_am*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_am", self.inner))
+
+    def collate_ar(self) -> Self:
+        """SQL collate_ar function.
+
+        **SQL name**: *collate_ar*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ar", self.inner))
+
+    def collate_ar_sa(self) -> Self:
+        """SQL collate_ar_sa function.
+
+        **SQL name**: *collate_ar_sa*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ar_sa", self.inner))
+
+    def collate_as(self) -> Self:
+        """SQL collate_as function.
+
+        **SQL name**: *collate_as*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_as", self.inner))
+
+    def collate_az(self) -> Self:
+        """SQL collate_az function.
+
+        **SQL name**: *collate_az*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_az", self.inner))
+
+    def collate_bal(self) -> Self:
+        """SQL collate_bal function.
+
+        **SQL name**: *collate_bal*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_bal", self.inner))
+
+    def collate_be(self) -> Self:
+        """SQL collate_be function.
+
+        **SQL name**: *collate_be*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_be", self.inner))
+
+    def collate_bg(self) -> Self:
+        """SQL collate_bg function.
+
+        **SQL name**: *collate_bg*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_bg", self.inner))
+
+    def collate_blo(self) -> Self:
+        """SQL collate_blo function.
+
+        **SQL name**: *collate_blo*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_blo", self.inner))
+
+    def collate_bn(self) -> Self:
+        """SQL collate_bn function.
+
+        **SQL name**: *collate_bn*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_bn", self.inner))
+
+    def collate_bo(self) -> Self:
+        """SQL collate_bo function.
+
+        **SQL name**: *collate_bo*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_bo", self.inner))
+
+    def collate_br(self) -> Self:
+        """SQL collate_br function.
+
+        **SQL name**: *collate_br*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_br", self.inner))
+
+    def collate_bs(self) -> Self:
+        """SQL collate_bs function.
+
+        **SQL name**: *collate_bs*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_bs", self.inner))
+
+    def collate_ca(self) -> Self:
+        """SQL collate_ca function.
+
+        **SQL name**: *collate_ca*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ca", self.inner))
+
+    def collate_ceb(self) -> Self:
+        """SQL collate_ceb function.
+
+        **SQL name**: *collate_ceb*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ceb", self.inner))
+
+    def collate_chr(self) -> Self:
+        """SQL collate_chr function.
+
+        **SQL name**: *collate_chr*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_chr", self.inner))
+
+    def collate_cs(self) -> Self:
+        """SQL collate_cs function.
+
+        **SQL name**: *collate_cs*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_cs", self.inner))
+
+    def collate_cu(self) -> Self:
+        """SQL collate_cu function.
+
+        **SQL name**: *collate_cu*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_cu", self.inner))
+
+    def collate_cy(self) -> Self:
+        """SQL collate_cy function.
+
+        **SQL name**: *collate_cy*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_cy", self.inner))
+
+    def collate_da(self) -> Self:
+        """SQL collate_da function.
+
+        **SQL name**: *collate_da*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_da", self.inner))
+
+    def collate_de(self) -> Self:
+        """SQL collate_de function.
+
+        **SQL name**: *collate_de*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_de", self.inner))
+
+    def collate_de_at(self) -> Self:
+        """SQL collate_de_at function.
+
+        **SQL name**: *collate_de_at*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_de_at", self.inner))
+
+    def collate_dsb(self) -> Self:
+        """SQL collate_dsb function.
+
+        **SQL name**: *collate_dsb*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_dsb", self.inner))
+
+    def collate_dz(self) -> Self:
+        """SQL collate_dz function.
+
+        **SQL name**: *collate_dz*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_dz", self.inner))
+
+    def collate_ee(self) -> Self:
+        """SQL collate_ee function.
+
+        **SQL name**: *collate_ee*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ee", self.inner))
+
+    def collate_el(self) -> Self:
+        """SQL collate_el function.
+
+        **SQL name**: *collate_el*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_el", self.inner))
+
+    def collate_en(self) -> Self:
+        """SQL collate_en function.
+
+        **SQL name**: *collate_en*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_en", self.inner))
+
+    def collate_en_us(self) -> Self:
+        """SQL collate_en_us function.
+
+        **SQL name**: *collate_en_us*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_en_us", self.inner))
+
+    def collate_eo(self) -> Self:
+        """SQL collate_eo function.
+
+        **SQL name**: *collate_eo*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_eo", self.inner))
+
+    def collate_es(self) -> Self:
+        """SQL collate_es function.
+
+        **SQL name**: *collate_es*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_es", self.inner))
+
+    def collate_et(self) -> Self:
+        """SQL collate_et function.
+
+        **SQL name**: *collate_et*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_et", self.inner))
+
+    def collate_fa(self) -> Self:
+        """SQL collate_fa function.
+
+        **SQL name**: *collate_fa*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_fa", self.inner))
+
+    def collate_fa_af(self) -> Self:
+        """SQL collate_fa_af function.
+
+        **SQL name**: *collate_fa_af*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_fa_af", self.inner))
+
+    def collate_ff(self) -> Self:
+        """SQL collate_ff function.
+
+        **SQL name**: *collate_ff*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ff", self.inner))
+
+    def collate_fi(self) -> Self:
+        """SQL collate_fi function.
+
+        **SQL name**: *collate_fi*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_fi", self.inner))
+
+    def collate_fil(self) -> Self:
+        """SQL collate_fil function.
+
+        **SQL name**: *collate_fil*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_fil", self.inner))
+
+    def collate_fo(self) -> Self:
+        """SQL collate_fo function.
+
+        **SQL name**: *collate_fo*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_fo", self.inner))
+
+    def collate_fr(self) -> Self:
+        """SQL collate_fr function.
+
+        **SQL name**: *collate_fr*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_fr", self.inner))
+
+    def collate_fr_ca(self) -> Self:
+        """SQL collate_fr_ca function.
+
+        **SQL name**: *collate_fr_ca*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_fr_ca", self.inner))
+
+    def collate_fy(self) -> Self:
+        """SQL collate_fy function.
+
+        **SQL name**: *collate_fy*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_fy", self.inner))
+
+    def collate_ga(self) -> Self:
+        """SQL collate_ga function.
+
+        **SQL name**: *collate_ga*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ga", self.inner))
+
+    def collate_gl(self) -> Self:
+        """SQL collate_gl function.
+
+        **SQL name**: *collate_gl*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_gl", self.inner))
+
+    def collate_gu(self) -> Self:
+        """SQL collate_gu function.
+
+        **SQL name**: *collate_gu*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_gu", self.inner))
+
+    def collate_ha(self) -> Self:
+        """SQL collate_ha function.
+
+        **SQL name**: *collate_ha*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ha", self.inner))
+
+    def collate_haw(self) -> Self:
+        """SQL collate_haw function.
+
+        **SQL name**: *collate_haw*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_haw", self.inner))
+
+    def collate_he(self) -> Self:
+        """SQL collate_he function.
+
+        **SQL name**: *collate_he*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_he", self.inner))
+
+    def collate_he_il(self) -> Self:
+        """SQL collate_he_il function.
+
+        **SQL name**: *collate_he_il*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_he_il", self.inner))
+
+    def collate_hi(self) -> Self:
+        """SQL collate_hi function.
+
+        **SQL name**: *collate_hi*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_hi", self.inner))
+
+    def collate_hr(self) -> Self:
+        """SQL collate_hr function.
+
+        **SQL name**: *collate_hr*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_hr", self.inner))
+
+    def collate_hsb(self) -> Self:
+        """SQL collate_hsb function.
+
+        **SQL name**: *collate_hsb*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_hsb", self.inner))
+
+    def collate_hu(self) -> Self:
+        """SQL collate_hu function.
+
+        **SQL name**: *collate_hu*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_hu", self.inner))
+
+    def collate_hy(self) -> Self:
+        """SQL collate_hy function.
+
+        **SQL name**: *collate_hy*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_hy", self.inner))
+
+    def collate_id(self) -> Self:
+        """SQL collate_id function.
+
+        **SQL name**: *collate_id*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_id", self.inner))
+
+    def collate_id_id(self) -> Self:
+        """SQL collate_id_id function.
+
+        **SQL name**: *collate_id_id*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_id_id", self.inner))
+
+    def collate_ig(self) -> Self:
+        """SQL collate_ig function.
+
+        **SQL name**: *collate_ig*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ig", self.inner))
+
+    def collate_is(self) -> Self:
+        """SQL collate_is function.
+
+        **SQL name**: *collate_is*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_is", self.inner))
+
+    def collate_it(self) -> Self:
+        """SQL collate_it function.
+
+        **SQL name**: *collate_it*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_it", self.inner))
+
+    def collate_ja(self) -> Self:
+        """SQL collate_ja function.
+
+        **SQL name**: *collate_ja*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ja", self.inner))
+
+    def collate_ka(self) -> Self:
+        """SQL collate_ka function.
+
+        **SQL name**: *collate_ka*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ka", self.inner))
+
+    def collate_kk(self) -> Self:
+        """SQL collate_kk function.
+
+        **SQL name**: *collate_kk*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_kk", self.inner))
+
+    def collate_kl(self) -> Self:
+        """SQL collate_kl function.
+
+        **SQL name**: *collate_kl*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_kl", self.inner))
+
+    def collate_km(self) -> Self:
+        """SQL collate_km function.
+
+        **SQL name**: *collate_km*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_km", self.inner))
+
+    def collate_kn(self) -> Self:
+        """SQL collate_kn function.
+
+        **SQL name**: *collate_kn*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_kn", self.inner))
+
+    def collate_ko(self) -> Self:
+        """SQL collate_ko function.
+
+        **SQL name**: *collate_ko*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ko", self.inner))
+
+    def collate_kok(self) -> Self:
+        """SQL collate_kok function.
+
+        **SQL name**: *collate_kok*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_kok", self.inner))
+
+    def collate_ku(self) -> Self:
+        """SQL collate_ku function.
+
+        **SQL name**: *collate_ku*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ku", self.inner))
+
+    def collate_ky(self) -> Self:
+        """SQL collate_ky function.
+
+        **SQL name**: *collate_ky*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ky", self.inner))
+
+    def collate_lb(self) -> Self:
+        """SQL collate_lb function.
+
+        **SQL name**: *collate_lb*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_lb", self.inner))
+
+    def collate_lij(self) -> Self:
+        """SQL collate_lij function.
+
+        **SQL name**: *collate_lij*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_lij", self.inner))
+
+    def collate_lkt(self) -> Self:
+        """SQL collate_lkt function.
+
+        **SQL name**: *collate_lkt*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_lkt", self.inner))
+
+    def collate_ln(self) -> Self:
+        """SQL collate_ln function.
+
+        **SQL name**: *collate_ln*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ln", self.inner))
+
+    def collate_lo(self) -> Self:
+        """SQL collate_lo function.
+
+        **SQL name**: *collate_lo*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_lo", self.inner))
+
+    def collate_lt(self) -> Self:
+        """SQL collate_lt function.
+
+        **SQL name**: *collate_lt*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_lt", self.inner))
+
+    def collate_lv(self) -> Self:
+        """SQL collate_lv function.
+
+        **SQL name**: *collate_lv*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_lv", self.inner))
+
+    def collate_mk(self) -> Self:
+        """SQL collate_mk function.
+
+        **SQL name**: *collate_mk*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_mk", self.inner))
+
+    def collate_ml(self) -> Self:
+        """SQL collate_ml function.
+
+        **SQL name**: *collate_ml*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ml", self.inner))
+
+    def collate_mn(self) -> Self:
+        """SQL collate_mn function.
+
+        **SQL name**: *collate_mn*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_mn", self.inner))
+
+    def collate_mr(self) -> Self:
+        """SQL collate_mr function.
+
+        **SQL name**: *collate_mr*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_mr", self.inner))
+
+    def collate_ms(self) -> Self:
+        """SQL collate_ms function.
+
+        **SQL name**: *collate_ms*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ms", self.inner))
+
+    def collate_mt(self) -> Self:
+        """SQL collate_mt function.
+
+        **SQL name**: *collate_mt*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_mt", self.inner))
+
+    def collate_my(self) -> Self:
+        """SQL collate_my function.
+
+        **SQL name**: *collate_my*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_my", self.inner))
+
+    def collate_nb(self) -> Self:
+        """SQL collate_nb function.
+
+        **SQL name**: *collate_nb*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_nb", self.inner))
+
+    def collate_nb_no(self) -> Self:
+        """SQL collate_nb_no function.
+
+        **SQL name**: *collate_nb_no*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_nb_no", self.inner))
+
+    def collate_ne(self) -> Self:
+        """SQL collate_ne function.
+
+        **SQL name**: *collate_ne*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ne", self.inner))
+
+    def collate_nl(self) -> Self:
+        """SQL collate_nl function.
+
+        **SQL name**: *collate_nl*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_nl", self.inner))
+
+    def collate_nn(self) -> Self:
+        """SQL collate_nn function.
+
+        **SQL name**: *collate_nn*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_nn", self.inner))
+
+    def collate_no(self) -> Self:
+        """SQL collate_no function.
+
+        **SQL name**: *collate_no*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_no", self.inner))
+
+    def collate_noaccent(self) -> Self:
+        """SQL collate_noaccent function.
+
+        **SQL name**: *collate_noaccent*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_noaccent", self.inner))
+
+    def collate_nso(self) -> Self:
+        """SQL collate_nso function.
+
+        **SQL name**: *collate_nso*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_nso", self.inner))
+
+    def collate_om(self) -> Self:
+        """SQL collate_om function.
+
+        **SQL name**: *collate_om*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_om", self.inner))
+
+    def collate_or(self) -> Self:
+        """SQL collate_or function.
+
+        **SQL name**: *collate_or*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_or", self.inner))
+
+    def collate_pa(self) -> Self:
+        """SQL collate_pa function.
+
+        **SQL name**: *collate_pa*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_pa", self.inner))
+
+    def collate_pa_in(self) -> Self:
+        """SQL collate_pa_in function.
+
+        **SQL name**: *collate_pa_in*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_pa_in", self.inner))
+
+    def collate_pl(self) -> Self:
+        """SQL collate_pl function.
+
+        **SQL name**: *collate_pl*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_pl", self.inner))
+
+    def collate_ps(self) -> Self:
+        """SQL collate_ps function.
+
+        **SQL name**: *collate_ps*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ps", self.inner))
+
+    def collate_pt(self) -> Self:
+        """SQL collate_pt function.
+
+        **SQL name**: *collate_pt*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_pt", self.inner))
+
+    def collate_ro(self) -> Self:
+        """SQL collate_ro function.
+
+        **SQL name**: *collate_ro*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ro", self.inner))
+
+    def collate_ru(self) -> Self:
+        """SQL collate_ru function.
+
+        **SQL name**: *collate_ru*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ru", self.inner))
+
+    def collate_sa(self) -> Self:
+        """SQL collate_sa function.
+
+        **SQL name**: *collate_sa*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_sa", self.inner))
+
+    def collate_se(self) -> Self:
+        """SQL collate_se function.
+
+        **SQL name**: *collate_se*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_se", self.inner))
+
+    def collate_sgs(self) -> Self:
+        """SQL collate_sgs function.
+
+        **SQL name**: *collate_sgs*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_sgs", self.inner))
+
+    def collate_si(self) -> Self:
+        """SQL collate_si function.
+
+        **SQL name**: *collate_si*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_si", self.inner))
+
+    def collate_sk(self) -> Self:
+        """SQL collate_sk function.
+
+        **SQL name**: *collate_sk*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_sk", self.inner))
+
+    def collate_sl(self) -> Self:
+        """SQL collate_sl function.
+
+        **SQL name**: *collate_sl*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_sl", self.inner))
+
+    def collate_smn(self) -> Self:
+        """SQL collate_smn function.
+
+        **SQL name**: *collate_smn*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_smn", self.inner))
+
+    def collate_sq(self) -> Self:
+        """SQL collate_sq function.
+
+        **SQL name**: *collate_sq*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_sq", self.inner))
+
+    def collate_sr(self) -> Self:
+        """SQL collate_sr function.
+
+        **SQL name**: *collate_sr*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_sr", self.inner))
+
+    def collate_sr_ba(self) -> Self:
+        """SQL collate_sr_ba function.
+
+        **SQL name**: *collate_sr_ba*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_sr_ba", self.inner))
+
+    def collate_sr_me(self) -> Self:
+        """SQL collate_sr_me function.
+
+        **SQL name**: *collate_sr_me*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_sr_me", self.inner))
+
+    def collate_sr_rs(self) -> Self:
+        """SQL collate_sr_rs function.
+
+        **SQL name**: *collate_sr_rs*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_sr_rs", self.inner))
+
+    def collate_ssy(self) -> Self:
+        """SQL collate_ssy function.
+
+        **SQL name**: *collate_ssy*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ssy", self.inner))
+
+    def collate_st(self) -> Self:
+        """SQL collate_st function.
+
+        **SQL name**: *collate_st*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_st", self.inner))
+
+    def collate_sv(self) -> Self:
+        """SQL collate_sv function.
+
+        **SQL name**: *collate_sv*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_sv", self.inner))
+
+    def collate_sw(self) -> Self:
+        """SQL collate_sw function.
+
+        **SQL name**: *collate_sw*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_sw", self.inner))
+
+    def collate_ta(self) -> Self:
+        """SQL collate_ta function.
+
+        **SQL name**: *collate_ta*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ta", self.inner))
+
+    def collate_te(self) -> Self:
+        """SQL collate_te function.
+
+        **SQL name**: *collate_te*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_te", self.inner))
+
+    def collate_th(self) -> Self:
+        """SQL collate_th function.
+
+        **SQL name**: *collate_th*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_th", self.inner))
+
+    def collate_tk(self) -> Self:
+        """SQL collate_tk function.
+
+        **SQL name**: *collate_tk*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_tk", self.inner))
+
+    def collate_tn(self) -> Self:
+        """SQL collate_tn function.
+
+        **SQL name**: *collate_tn*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_tn", self.inner))
+
+    def collate_to(self) -> Self:
+        """SQL collate_to function.
+
+        **SQL name**: *collate_to*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_to", self.inner))
+
+    def collate_tr(self) -> Self:
+        """SQL collate_tr function.
+
+        **SQL name**: *collate_tr*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_tr", self.inner))
+
+    def collate_ug(self) -> Self:
+        """SQL collate_ug function.
+
+        **SQL name**: *collate_ug*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ug", self.inner))
+
+    def collate_uk(self) -> Self:
+        """SQL collate_uk function.
+
+        **SQL name**: *collate_uk*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_uk", self.inner))
+
+    def collate_ur(self) -> Self:
+        """SQL collate_ur function.
+
+        **SQL name**: *collate_ur*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_ur", self.inner))
+
+    def collate_uz(self) -> Self:
+        """SQL collate_uz function.
+
+        **SQL name**: *collate_uz*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_uz", self.inner))
+
+    def collate_vi(self) -> Self:
+        """SQL collate_vi function.
+
+        **SQL name**: *collate_vi*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_vi", self.inner))
+
+    def collate_vo(self) -> Self:
+        """SQL collate_vo function.
+
+        **SQL name**: *collate_vo*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_vo", self.inner))
+
+    def collate_wae(self) -> Self:
+        """SQL collate_wae function.
+
+        **SQL name**: *collate_wae*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_wae", self.inner))
+
+    def collate_wo(self) -> Self:
+        """SQL collate_wo function.
+
+        **SQL name**: *collate_wo*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_wo", self.inner))
+
+    def collate_xh(self) -> Self:
+        """SQL collate_xh function.
+
+        **SQL name**: *collate_xh*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_xh", self.inner))
+
+    def collate_yi(self) -> Self:
+        """SQL collate_yi function.
+
+        **SQL name**: *collate_yi*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_yi", self.inner))
+
+    def collate_yo(self) -> Self:
+        """SQL collate_yo function.
+
+        **SQL name**: *collate_yo*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_yo", self.inner))
+
+    def collate_zh(self) -> Self:
+        """SQL collate_zh function.
+
+        **SQL name**: *collate_zh*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_zh", self.inner))
+
+    def collate_zh_cn(self) -> Self:
+        """SQL collate_zh_cn function.
+
+        **SQL name**: *collate_zh_cn*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_zh_cn", self.inner))
+
+    def collate_zh_hk(self) -> Self:
+        """SQL collate_zh_hk function.
+
+        **SQL name**: *collate_zh_hk*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_zh_hk", self.inner))
+
+    def collate_zh_mo(self) -> Self:
+        """SQL collate_zh_mo function.
+
+        **SQL name**: *collate_zh_mo*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_zh_mo", self.inner))
+
+    def collate_zh_sg(self) -> Self:
+        """SQL collate_zh_sg function.
+
+        **SQL name**: *collate_zh_sg*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_zh_sg", self.inner))
+
+    def collate_zh_tw(self) -> Self:
+        """SQL collate_zh_tw function.
+
+        **SQL name**: *collate_zh_tw*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_zh_tw", self.inner))
+
+    def collate_zu(self) -> Self:
+        """SQL collate_zu function.
+
+        **SQL name**: *collate_zu*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("collate_zu", self.inner))
+
+    def combine(self, state2: IntoExpr) -> Self:
         """SQL combine function.
 
         **SQL name**: *combine*
 
         Args:
-            col1 (IntoExpr): `ANY` expression
+            state2 (IntoExpr): `ANY` expression
 
         Returns:
             Self
         """
-        return self._cls(anon("combine", self.inner, col1))
+        return self._cls(anon("combine", self.inner, state2))
+
+    def combine_aggr(self, multiplicities: IntoExprColumn | int | None = None) -> Self:
+        """Combines exported aggregate states.
+
+        **SQL name**: *combine_aggr*
+
+        Args:
+            multiplicities (IntoExprColumn | int | None): `BIGINT` expression
+
+        Examples:
+            ```sql
+            combine_aggr(state_column)
+            ```
+
+        Returns:
+            Self
+        """
+        return self._cls(anon_agg("combine_aggr", self.inner, multiplicities))
 
     def constant_or_null(self, arg2: IntoExpr, *args: IntoExpr) -> Self:
         """If arg2 is NULL, return NULL.
@@ -833,18 +2307,18 @@ class Fns(ExprHandler):
         """
         return self._cls(anon("constant_or_null", self.inner, arg2, *args))
 
-    def contains(self, col1: IntoExpr) -> Self:
+    def contains(self, element: IntoExpr) -> Self:
         """SQL contains function.
 
         **SQL name**: *contains*
 
         Args:
-            col1 (IntoExpr): `ANY | K | T` expression
+            element (IntoExpr): `ANY | K | T` expression
 
         Returns:
             Self
         """
-        return self._cls(func("CONTAINS", self.inner, col1))
+        return self._cls(func("CONTAINS", self.inner, element))
 
     def corr(self, x: IntoExprColumn | float) -> Self:
         """Returns the correlation coefficient for non-NULL pairs in a group.
@@ -1031,7 +2505,45 @@ class Fns(ExprHandler):
         """
         return self._cls(anon("currval", self.inner))
 
-    def decode(self, varchar: IntoExprColumn | None = None) -> Self:
+    def decimal_average(self) -> Self:
+        """Computes the average of a DECIMAL column using exact integer arithmetic with banker's rounding.
+
+        Returns a DECIMAL with the same width and scale as the input.
+
+        **SQL name**: *decimal_average*
+
+        Examples:
+            ```sql
+            decimal_average(col::DECIMAL(18,2))
+            ```
+
+        Returns:
+            Self
+        """
+        return self._cls(anon_agg("decimal_average", self.inner))
+
+    def decimal_division(
+        self, y: IntoExprColumn | Decimal, scale: IntoExprColumn | int | None = None
+    ) -> Self:
+        """Divides two DECIMAL values using exact integer arithmetic and round-half-to-even, returning a DECIMAL result with scale determined by SQL Server semantics (result_scale = max(6, s1 + p2 + 1)).
+
+        **SQL name**: *decimal_division*
+
+        Args:
+            y (IntoExprColumn | Decimal): `DECIMAL` expression
+            scale (IntoExprColumn | int | None): `INTEGER` expression
+
+        Examples:
+            ```sql
+            decimal_division(10.00::DECIMAL(10,2), 3.00::DECIMAL(10,2))
+            ```
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("decimal_division", self.inner, y, scale))
+
+    def decode(self, error_option: IntoExprColumn | None = None) -> Self:
         r"""Converts `blob` to `VARCHAR`.
 
         Invalid UTF-8 is handled based on the error behavior argument.
@@ -1041,7 +2553,7 @@ class Fns(ExprHandler):
         **SQL name**: *decode*
 
         Args:
-            varchar (IntoExprColumn | None): `VARCHAR` expression
+            error_option (IntoExprColumn | None): `VARCHAR` expression
 
         Examples:
             ```sql
@@ -1053,7 +2565,7 @@ class Fns(ExprHandler):
         Returns:
             Self
         """
-        return self._cls(func("DECODE", self.inner, varchar))
+        return self._cls(func("DECODE", self.inner, error_option))
 
     def degrees(self) -> Self:
         """Converts radians to degrees.
@@ -1240,9 +2752,14 @@ class Fns(ExprHandler):
         return self._cls(anon("fdiv", self.inner, y))
 
     def fill(self) -> Self:
-        """SQL fill function.
+        """Fill in missing values using linear interpolation with ORDER BY as the X-axis.
 
         **SQL name**: *fill*
+
+        Examples:
+            ```sql
+            FILL(usage) OVER (PARTITION BY customer ORDER BY date)
+            ```
 
         Returns:
             Self
@@ -1280,9 +2797,16 @@ class Fns(ExprHandler):
         return self._cls(func("FIRST", self.inner))
 
     def first_value(self) -> Self:
-        """SQL first_value function.
+        """The first value of expr in the frame.
+
+        Can IGNORE or RESPECT NULLS.
 
         **SQL name**: *first_value*
+
+        Examples:
+            ```sql
+            FIRST_VALUE(athlete) OVER (PARTITION BY event ORDER BY points) AS gold
+            ```
 
         Returns:
             Self
@@ -1304,13 +2828,20 @@ class Fns(ExprHandler):
         """
         return self._cls(func("FLOOR", self.inner))
 
-    def fmod(self, y: IntoExpr) -> Self:
-        """SQL fmod function.
+    def fmod(self, y: IntoExprColumn | float) -> Self:
+        """Calculates the modulo value with the sign of y.
+
+        Always returns a floating point number.
 
         **SQL name**: *fmod*
 
         Args:
-            y (IntoExpr): `ANY` expression
+            y (IntoExprColumn | float): `DOUBLE | FLOAT` expression
+
+        Examples:
+            ```sql
+            fmod(-10, 3)
+            ```
 
         Returns:
             Self
@@ -1343,31 +2874,31 @@ class Fns(ExprHandler):
         """
         return self._cls(anon("format_type", self.inner, typemod))
 
-    def from_json(self, col1: IntoExprColumn) -> Self:
+    def from_json(self, structure: IntoExprColumn) -> Self:
         """SQL from_json function.
 
         **SQL name**: *from_json*
 
         Args:
-            col1 (IntoExprColumn): `VARCHAR` expression
+            structure (IntoExprColumn): `VARCHAR` expression
 
         Returns:
             Self
         """
-        return self._cls(anon("from_json", self.inner, col1))
+        return self._cls(func("FROM_JSON", self.inner, structure))
 
-    def from_json_strict(self, col1: IntoExprColumn) -> Self:
+    def from_json_strict(self, structure: IntoExprColumn) -> Self:
         """SQL from_json_strict function.
 
         **SQL name**: *from_json_strict*
 
         Args:
-            col1 (IntoExprColumn): `VARCHAR` expression
+            structure (IntoExprColumn): `VARCHAR` expression
 
         Returns:
             Self
         """
-        return self._cls(anon("from_json_strict", self.inner, col1))
+        return self._cls(anon("from_json_strict", self.inner, structure))
 
     def fsum(self) -> Self:
         """Calculates the sum using a more accurate floating point summation (Kahan Sum).
@@ -1569,13 +3100,13 @@ class Fns(ExprHandler):
         """
         return self._cls(func("HEX", self.inner))
 
-    def histogram(self, col1: IntoExpr | None = None) -> Self:
+    def histogram(self, bins: IntoExpr | None = None) -> Self:
         """Returns a LIST of STRUCTs with the fields bucket and count.
 
         **SQL name**: *histogram*
 
         Args:
-            col1 (IntoExpr | None): `ANY[]` expression
+            bins (IntoExpr | None): `T[]` expression
 
         Examples:
             ```sql
@@ -1585,7 +3116,7 @@ class Fns(ExprHandler):
         Returns:
             Self
         """
-        return self._cls(anon_agg("histogram", self.inner, col1))
+        return self._cls(anon_agg("histogram", self.inner, bins))
 
     def histogram_exact(self, bins: IntoExpr) -> Self:
         """Returns a LIST of STRUCTs with the fields bucket and count matching the buckets exactly.
@@ -1593,7 +3124,7 @@ class Fns(ExprHandler):
         **SQL name**: *histogram_exact*
 
         Args:
-            bins (IntoExpr): `ANY[]` expression
+            bins (IntoExpr): `T[]` expression
 
         Examples:
             ```sql
@@ -1640,6 +3171,46 @@ class Fns(ExprHandler):
             Self
         """
         return self._cls(anon("in_search_path", self.inner, schema_name))
+
+    def index_key(self, name: IntoExprColumn, *args: IntoExpr) -> Self:
+        """Generate index keys for a named index on a table (specified by a path struct with required 'table' and optional 'catalog'/'schema' fields) from key column arguments.
+
+        Currently only supports ART indexes.
+
+        **SQL name**: *index_key*
+
+        Args:
+            name (IntoExprColumn): `VARCHAR` expression
+            *args (IntoExpr): `ANY` expression
+
+        Examples:
+            ```sql
+            index_key({'schema': 'main', 'table': 'tbl3'}, 'tbl3_idx', key1, key2, key3)
+            ```
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("index_key", self.inner, name, *args))
+
+    def invoke(self, arg1: IntoExpr, *args: IntoExpr) -> Self:
+        """Invokes a lambda function with the given arguments.
+
+        **SQL name**: *invoke*
+
+        Args:
+            arg1 (IntoExpr): `ANY` expression
+            *args (IntoExpr): `ANY` expression
+
+        Examples:
+            ```sql
+            invoke(x -> x + 1, 5)
+            ```
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("invoke", self.inner, arg1, *args))
 
     def is_finite(self) -> Self:
         """Returns true if the floating point value is finite, false otherwise.
@@ -1739,19 +3310,26 @@ class Fns(ExprHandler):
         """
         return self._cls(func("KURTOSIS", self.inner))
 
-    def lag(self, col1: IntoExprColumn | int, col2: IntoExpr) -> Self:
-        """SQL lag function.
+    def lag(self, offset: IntoExprColumn | int, default: IntoExpr) -> Self:
+        """The value of expr n rows after the current row, or the default.
+
+        Can IGNORE or RESPECT NULLS.
 
         **SQL name**: *lag*
 
         Args:
-            col1 (IntoExprColumn | int): `BIGINT` expression
-            col2 (IntoExpr): `T` expression
+            offset (IntoExprColumn | int): `BIGINT` expression
+            default (IntoExpr): `ANY` expression
+
+        Examples:
+            ```sql
+            LAG(athlete, 1, NULL) OVER (PARTITION BY event ORDER BY points) AS defeated_by
+            ```
 
         Returns:
             Self
         """
-        return self._cls(func("LAG", self.inner, col1, col2))
+        return self._cls(func("LAG", self.inner, offset, default))
 
     def last(self) -> Self:
         """Returns the last value of a column.
@@ -1771,9 +3349,16 @@ class Fns(ExprHandler):
         return self._cls(func("LAST", self.inner))
 
     def last_value(self) -> Self:
-        """SQL last_value function.
+        """The last value of expr in the frame.
+
+        Can IGNORE or RESPECT NULLS.
 
         **SQL name**: *last_value*
+
+        Examples:
+            ```sql
+            LAST_VALUE(athlete) OVER (PARTITION BY event ORDER BY points) AS bottom
+            ```
 
         Returns:
             Self
@@ -1801,19 +3386,26 @@ class Fns(ExprHandler):
         """
         return self._cls(anon("lcm", self.inner, y))
 
-    def lead(self, col1: IntoExprColumn | int, col2: IntoExpr) -> Self:
-        """SQL lead function.
+    def lead(self, offset: IntoExprColumn | int, default: IntoExpr) -> Self:
+        """The value of expr n rows after the current row, or the default.
+
+        Can IGNORE or RESPECT NULLS.
 
         **SQL name**: *lead*
 
         Args:
-            col1 (IntoExprColumn | int): `BIGINT` expression
-            col2 (IntoExpr): `T` expression
+            offset (IntoExprColumn | int): `BIGINT` expression
+            default (IntoExpr): `ANY` expression
+
+        Examples:
+            ```sql
+            LEAD(athlete, 1, NULL) OVER (PARTITION BY event ORDER BY points) AS victorious_over
+            ```
 
         Returns:
             Self
         """
-        return self._cls(func("LEAD", self.inner, col1, col2))
+        return self._cls(func("LEAD", self.inner, offset, default))
 
     def least_common_multiple(self, y: IntoExprColumn | int) -> Self:
         """Computes the least common multiple of x and y.
@@ -1953,6 +3545,27 @@ class Fns(ExprHandler):
         """
         return self._cls(func("LOG2", self.inner))
 
+    def lttb(self, y: IntoExprColumn | float, n: IntoExprColumn | int) -> Self:
+        """Downsamples the (x, y) points to (at most) n representative points using the Largest Triangle Three Buckets algorithm.
+
+        Returns a LIST of STRUCT(x, y); the points must be ordered by x (use lttb(x, y, n ORDER BY x)).
+
+        **SQL name**: *lttb*
+
+        Args:
+            y (IntoExprColumn | float): `DOUBLE | FLOAT` expression
+            n (IntoExprColumn | int): `BIGINT` expression
+
+        Examples:
+            ```sql
+            lttb(x, y, 500 ORDER BY x)
+            ```
+
+        Returns:
+            Self
+        """
+        return self._cls(anon_agg("lttb", self.inner, y, n))
+
     def mad(self) -> Self:
         """Returns the median absolute deviation for the values within x.
 
@@ -1990,13 +3603,13 @@ class Fns(ExprHandler):
         """
         return self._cls(anon("make_type", self.inner, *args))
 
-    def max(self, col1: IntoExprColumn | int | None = None) -> Self:
+    def max(self, n: IntoExprColumn | int | None = None) -> Self:
         """Returns the maximum value present in arg.
 
         **SQL name**: *max*
 
         Args:
-            col1 (IntoExprColumn | int | None): `BIGINT` expression
+            n (IntoExprColumn | int | None): `BIGINT` expression
 
         Examples:
             ```sql
@@ -2006,7 +3619,7 @@ class Fns(ExprHandler):
         Returns:
             Self
         """
-        return self._cls(func("MAX", self.inner, col1))
+        return self._cls(func("MAX", self.inner, n))
 
     def md5(self) -> Self:
         r"""Returns the MD5 hash of the `blob` as a `VARCHAR`.
@@ -2097,13 +3710,13 @@ class Fns(ExprHandler):
         """
         return self._cls(func("MEDIAN", self.inner))
 
-    def min(self, col1: IntoExprColumn | int | None = None) -> Self:
+    def min(self, n: IntoExprColumn | int | None = None) -> Self:
         """Returns the minimum value present in arg.
 
         **SQL name**: *min*
 
         Args:
-            col1 (IntoExprColumn | int | None): `BIGINT` expression
+            n (IntoExprColumn | int | None): `BIGINT` expression
 
         Examples:
             ```sql
@@ -2113,20 +3726,20 @@ class Fns(ExprHandler):
         Returns:
             Self
         """
-        return self._cls(func("MIN", self.inner, col1))
+        return self._cls(func("MIN", self.inner, n))
 
-    def mod(self, col1: IntoExprColumn | Decimal | float) -> Self:
+    def mod(self, right: IntoExprColumn | Decimal | float) -> Self:
         """SQL mod function.
 
         **SQL name**: *mod*
 
         Args:
-            col1 (IntoExprColumn | Decimal | float | int): `BIGINT | DECIMAL | DOUBLE | FLOAT | HUGEINT | INTEGER | SMALLINT | TINYINT | UBIGINT | UHUGEINT | UINTEGER | USMALLINT | UTINYINT` expression
+            right (IntoExprColumn | Decimal | float | int): `BIGINT | DECIMAL | DOUBLE | FLOAT | HUGEINT | INTEGER | SMALLINT | TINYINT | UBIGINT | UHUGEINT | UINTEGER | USMALLINT | UTINYINT` expression
 
         Returns:
             Self
         """
-        return self._cls(func("MOD", self.inner, col1))
+        return self._cls(func("MOD", self.inner, right))
 
     def mode(self) -> Self:
         """Returns the most frequent value for the values within x.
@@ -2173,23 +3786,35 @@ class Fns(ExprHandler):
         """
         return self._cls(anon("nextval", self.inner))
 
-    def nth_value(self, col1: IntoExprColumn | int) -> Self:
-        """SQL nth_value function.
+    def nth_value(self, n: IntoExprColumn | int) -> Self:
+        """The nth value of expr in the frame.
+
+        Can IGNORE or RESPECT NULLS.
 
         **SQL name**: *nth_value*
 
         Args:
-            col1 (IntoExprColumn | int): `BIGINT` expression
+            n (IntoExprColumn | int): `BIGINT` expression
+
+        Examples:
+            ```sql
+            NTH_VALUE(athlete, 2) OVER (PARTITION BY event ORDER BY points) AS silver
+            ```
 
         Returns:
             Self
         """
-        return self._cls(func("NTH_VALUE", self.inner, col1))
+        return self._cls(func("NTH_VALUE", self.inner, n))
 
     def ntile(self) -> Self:
-        """SQL ntile function.
+        """The row bucket in a window partition for a given bucket count.
 
         **SQL name**: *ntile*
+
+        Examples:
+            ```sql
+            NTILE(12) OVER (PARTITION BY client ORDER BY month)
+            ```
 
         Returns:
             Self
@@ -2323,7 +3948,9 @@ class Fns(ExprHandler):
         """
         return self._cls(anon_agg("product", self.inner))
 
-    def quantile_cont(self, pos: IntoExprColumn | SeqLiteral[float] | float) -> Self:
+    def quantile_cont(
+        self, quantile: IntoExprColumn | SeqLiteral[float] | float
+    ) -> Self:
         """Returns the interpolated quantile number between 0 and 1 .
 
         If pos is a LIST of FLOATs, then the result is a LIST of the corresponding interpolated quantiles.
@@ -2331,7 +3958,7 @@ class Fns(ExprHandler):
         **SQL name**: *quantile_cont*
 
         Args:
-            pos (IntoExprColumn | SeqLiteral[float] | float): `DOUBLE | DOUBLE[]` expression
+            quantile (IntoExprColumn | SeqLiteral[float] | float): `DOUBLE | DOUBLE[]` expression
 
         Examples:
             ```sql
@@ -2341,10 +3968,10 @@ class Fns(ExprHandler):
         Returns:
             Self
         """
-        return self._cls(func("QUANTILE_CONT", self.inner, pos))
+        return self._cls(func("QUANTILE_CONT", self.inner, quantile))
 
     def quantile_disc(
-        self, pos: IntoExprColumn | SeqLiteral[float] | float | None = None
+        self, quantile: IntoExprColumn | SeqLiteral[float] | float | None = None
     ) -> Self:
         """Returns the exact quantile number between 0 and 1 .
 
@@ -2353,7 +3980,7 @@ class Fns(ExprHandler):
         **SQL name**: *quantile_disc*
 
         Args:
-            pos (IntoExprColumn | SeqLiteral[float] | float | None): `DOUBLE | DOUBLE[]` expression
+            quantile (IntoExprColumn | SeqLiteral[float] | float | None): `DOUBLE | DOUBLE[]` expression
 
         Examples:
             ```sql
@@ -2363,7 +3990,7 @@ class Fns(ExprHandler):
         Returns:
             Self
         """
-        return self._cls(func("QUANTILE_DISC", self.inner, pos))
+        return self._cls(func("QUANTILE_DISC", self.inner, quantile))
 
     def radians(self) -> Self:
         """Converts degrees to radians.
@@ -2591,7 +4218,7 @@ class Fns(ExprHandler):
     def reservoir_quantile(
         self,
         quantile: IntoExprColumn | SeqLiteral[float] | float,
-        sample_size: IntoExprColumn | int | None = None,
+        sample_size: IntoExprColumn | int,
     ) -> Self:
         """Gives the approximate quantile using reservoir sampling, the sample size is optional and uses 8192 as a default size.
 
@@ -2599,7 +4226,7 @@ class Fns(ExprHandler):
 
         Args:
             quantile (IntoExprColumn | SeqLiteral[float] | float): `DOUBLE | DOUBLE[]` expression
-            sample_size (IntoExprColumn | int | None): `INTEGER` expression
+            sample_size (IntoExprColumn | int): `INTEGER` expression
 
         Examples:
             ```sql
@@ -2613,18 +4240,26 @@ class Fns(ExprHandler):
             anon_agg("reservoir_quantile", self.inner, quantile, sample_size)
         )
 
-    def round_even(self, n: IntoExpr) -> Self:
-        """SQL round_even function.
+    def round_even(self, precision: IntoExprColumn | int) -> Self:
+        """Rounds x to s decimal places, rounding halfway cases to the nearest even digit.
 
         **SQL name**: *round_even*
 
+        See Also:
+            roundbankers
+
         Args:
-            n (IntoExpr): `ANY` expression
+            precision (IntoExprColumn | int): `INTEGER` expression
+
+        Examples:
+            ```sql
+            round_even(24.5, 0)
+            ```
 
         Returns:
             Self
         """
-        return self._cls(anon("round_even", self.inner, n))
+        return self._cls(anon("round_even", self.inner, precision))
 
     def round_from_zero(self, precision: IntoExprColumn | int | None = None) -> Self:
         """Rounds x to s decimal places.
@@ -2644,18 +4279,26 @@ class Fns(ExprHandler):
         """
         return self._cls(func("ROUND", self.inner, precision))
 
-    def roundbankers(self, n: IntoExpr) -> Self:
-        """SQL roundbankers function.
+    def roundbankers(self, precision: IntoExprColumn | int) -> Self:
+        """Rounds x to s decimal places, rounding halfway cases to the nearest even digit.
 
         **SQL name**: *roundbankers*
 
+        See Also:
+            round_even
+
         Args:
-            n (IntoExpr): `ANY` expression
+            precision (IntoExprColumn | int): `INTEGER` expression
+
+        Examples:
+            ```sql
+            roundbankers(24.5, 0)
+            ```
 
         Returns:
             Self
         """
-        return self._cls(anon("roundbankers", self.inner, n))
+        return self._cls(anon("roundbankers", self.inner, precision))
 
     def row(self, *args: IntoExpr) -> Self:
         """Create an unnamed STRUCT (tuple) containing the argument values.
@@ -2735,6 +4378,33 @@ class Fns(ExprHandler):
             Self
         """
         return self._cls(anon("setseed", self.inner))
+
+    def setval(
+        self,
+        value: IntoExprColumn | int,
+        is_called: IntoExprColumn | bool | None = None,
+    ) -> Self:
+        """Set the value of the sequence to the specified value.
+
+        If is_called is true, the sequence is called.
+
+        If is_called is false, the sequence is not called.
+
+        **SQL name**: *setval*
+
+        Args:
+            value (IntoExprColumn | int): `BIGINT` expression
+            is_called (IntoExprColumn | bool | None): `BOOLEAN` expression
+
+        Examples:
+            ```sql
+            setval('my_sequence_name', 100, true)
+            ```
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("setval", self.inner, value, is_called))
 
     def sha1(self) -> Self:
         r"""Returns a `VARCHAR` with the SHA-1 hash of the `blob`.
@@ -3067,6 +4737,48 @@ class Fns(ExprHandler):
         """
         return self._cls(func("TANH", self.inner))
 
+    def to_aggregate_state(
+        self,
+        name: IntoExprColumn,
+        signature: IntoExpr,
+        constant_parameters: IntoExpr | None = None,
+        order_by: IntoExpr | None = None,
+    ) -> Self:
+        """Converts a value into the aggregate state of the aggregate function with the given name and signature.
+
+        The type of the value must exactly match the state layout of the aggregate function.
+
+        An optional fourth argument supplies constant parameter values (e.g.
+
+        string_agg's separator) as a list with one entry per argument, using NULL for arguments that are not bound to a constant.
+
+        **SQL name**: *to_aggregate_state*
+
+        Args:
+            name (IntoExprColumn): `VARCHAR` expression
+            signature (IntoExpr): `ANY[]` expression
+            constant_parameters (IntoExpr | None): `ANY` expression
+            order_by (IntoExpr | None): `ANY` expression
+
+        Examples:
+            ```sql
+            to_aggregate_state({'count': 1, 'value': 42.0}, 'avg', ['DOUBLE'])
+            ```
+
+        Returns:
+            Self
+        """
+        return self._cls(
+            anon(
+                "to_aggregate_state",
+                self.inner,
+                name,
+                signature,
+                constant_parameters,
+                order_by,
+            )
+        )
+
     def to_binary(self) -> Self:
         """Converts the `value` to binary representation.
 
@@ -3134,13 +4846,13 @@ class Fns(ExprHandler):
         """
         return self._cls(func("MAP", self.inner, values))
 
-    def trunc(self, col1: IntoExprColumn | int | None = None) -> Self:
+    def trunc(self, precision: IntoExprColumn | int | None = None) -> Self:
         """Truncates the number.
 
         **SQL name**: *trunc*
 
         Args:
-            col1 (IntoExprColumn | int | None): `INTEGER` expression
+            precision (IntoExprColumn | int | None): `INTEGER` expression
 
         Examples:
             ```sql
@@ -3150,7 +4862,7 @@ class Fns(ExprHandler):
         Returns:
             Self
         """
-        return self._cls(func("TRUNC", self.inner, col1))
+        return self._cls(func("TRUNC", self.inner, precision))
 
     def try_strptime(self, format_arg: IntoExprColumn | SeqLiteral[str]) -> Self:
         """Converts the `string` text to timestamp according to the format string.
@@ -3318,6 +5030,21 @@ class Fns(ExprHandler):
         """
         return self._cls(func("VARIANCE", self.inner))
 
+    def variant_array_length(
+        self, path: IntoExprColumn | SeqLiteral[str] | None = None
+    ) -> Self:
+        """SQL variant_array_length function.
+
+        **SQL name**: *variant_array_length*
+
+        Args:
+            path (IntoExprColumn | SeqLiteral[str] | None): `VARCHAR | VARCHAR[]` expression
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("variant_array_length", self.inner, path))
+
     def variant_bytes_to_variant(self) -> Self:
         """SQL variant_bytes_to_variant function.
 
@@ -3328,18 +5055,115 @@ class Fns(ExprHandler):
         """
         return self._cls(anon("variant_bytes_to_variant", self.inner))
 
-    def variant_extract(self, col1: IntoExprColumn | int) -> Self:
+    def variant_comparator(self) -> Self:
+        """Returns a binary sort key that orders `input_variant` according to the logical ordering of VARIANT values (used internally for comparison and ordering).
+
+        **SQL name**: *variant_comparator*
+
+        Examples:
+            ```sql
+            variant_comparator({'a': 1, 'b': 2}::VARIANT)
+            ```
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("variant_comparator", self.inner))
+
+    def variant_contains(self, variant_needle: IntoExprColumn) -> Self:
+        """SQL variant_contains function.
+
+        **SQL name**: *variant_contains*
+
+        Args:
+            variant_needle (IntoExprColumn): `VARIANT` expression
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("variant_contains", self.inner, variant_needle))
+
+    def variant_exists(self, path: IntoExprColumn | SeqLiteral[str]) -> Self:
+        """SQL variant_exists function.
+
+        **SQL name**: *variant_exists*
+
+        Args:
+            path (IntoExprColumn | SeqLiteral[str]): `VARCHAR | VARCHAR[]` expression
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("variant_exists", self.inner, path))
+
+    def variant_extract(self, field: IntoExprColumn | int) -> Self:
         """SQL variant_extract function.
 
         **SQL name**: *variant_extract*
 
         Args:
-            col1 (IntoExprColumn | int): `UINTEGER | VARCHAR` expression
+            field (IntoExprColumn | int): `UINTEGER | VARCHAR` expression
 
         Returns:
             Self
         """
-        return self._cls(anon("variant_extract", self.inner, col1))
+        return self._cls(anon("variant_extract", self.inner, field))
+
+    def variant_extract_string(self, path: IntoExprColumn | SeqLiteral[str]) -> Self:
+        """SQL variant_extract_string function.
+
+        **SQL name**: *variant_extract_string*
+
+        Args:
+            path (IntoExprColumn | SeqLiteral[str]): `VARCHAR | VARCHAR[]` expression
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("variant_extract_string", self.inner, path))
+
+    def variant_group_array(self) -> Self:
+        """SQL variant_group_array function.
+
+        **SQL name**: *variant_group_array*
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("variant_group_array", self.inner))
+
+    def variant_group_object(self, value: IntoExprColumn) -> Self:
+        """Returns a VARIANT object containing all key, value pairs in the aggregation.
+
+        **SQL name**: *variant_group_object*
+
+        Args:
+            value (IntoExprColumn): `VARIANT` expression
+
+        Examples:
+            ```sql
+            variant_group_object(key, value)
+            ```
+
+        Returns:
+            Self
+        """
+        return self._cls(anon_agg("variant_group_object", self.inner, value))
+
+    def variant_keys(
+        self, path: IntoExprColumn | SeqLiteral[str] | None = None
+    ) -> Self:
+        """SQL variant_keys function.
+
+        **SQL name**: *variant_keys*
+
+        Args:
+            path (IntoExprColumn | SeqLiteral[str] | None): `VARCHAR | VARCHAR[]` expression
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("variant_keys", self.inner, path))
 
     def variant_normalize(self) -> Self:
         """Normalizes the `input_variant` to a canonical representation.
@@ -3365,6 +5189,21 @@ class Fns(ExprHandler):
             Self
         """
         return self._cls(anon("variant_to_parquet_variant", self.inner))
+
+    def variant_type(
+        self, path: IntoExprColumn | SeqLiteral[str] | None = None
+    ) -> Self:
+        """SQL variant_type function.
+
+        **SQL name**: *variant_type*
+
+        Args:
+            path (IntoExprColumn | SeqLiteral[str] | None): `VARCHAR | VARCHAR[]` expression
+
+        Returns:
+            Self
+        """
+        return self._cls(anon("variant_type", self.inner, path))
 
     def variant_typeof(self) -> Self:
         """Returns the internal type of the `input_variant`.
@@ -3908,7 +5747,9 @@ class ListFns[T: Fns](NameSpaceHandler[T]):
         return self._cls(func("FLATTEN", self.inner))
 
     def grade_up(
-        self, col1: IntoExprColumn | None = None, col2: IntoExprColumn | None = None
+        self,
+        sort_order: IntoExprColumn | None = None,
+        null_order: IntoExprColumn | None = None,
     ) -> T:
         """Works like list_sort, but the results are the indexes that correspond to the position in the original list instead of the actual values.
 
@@ -3918,8 +5759,8 @@ class ListFns[T: Fns](NameSpaceHandler[T]):
             array_grade_up, list_grade_up
 
         Args:
-            col1 (IntoExprColumn | None): `VARCHAR` expression
-            col2 (IntoExprColumn | None): `VARCHAR` expression
+            sort_order (IntoExprColumn | None): `VARCHAR` expression
+            null_order (IntoExprColumn | None): `VARCHAR` expression
 
         Examples:
             ```sql
@@ -3929,7 +5770,7 @@ class ListFns[T: Fns](NameSpaceHandler[T]):
         Returns:
             T
         """
-        return self._cls(anon("grade_up", self.inner, col1, col2))
+        return self._cls(anon("grade_up", self.inner, sort_order, null_order))
 
     def has(self, element: IntoExpr) -> T:
         """Returns true if the list contains the element.
@@ -4399,7 +6240,7 @@ class ListFns[T: Fns](NameSpaceHandler[T]):
         """
         return self._cls(anon("list_reverse", self.inner))
 
-    def reverse_sort(self, col1: IntoExprColumn | None = None) -> T:
+    def reverse_sort(self, null_order: IntoExprColumn | None = None) -> T:
         """Sorts the elements of the list in reverse order.
 
         **SQL name**: *list_reverse_sort*
@@ -4408,7 +6249,7 @@ class ListFns[T: Fns](NameSpaceHandler[T]):
             array_reverse_sort
 
         Args:
-            col1 (IntoExprColumn | None): `VARCHAR` expression
+            null_order (IntoExprColumn | None): `VARCHAR` expression
 
         Examples:
             ```sql
@@ -4418,7 +6259,7 @@ class ListFns[T: Fns](NameSpaceHandler[T]):
         Returns:
             T
         """
-        return self._cls(func("LIST_REVERSE_SORT", self.inner, col1))
+        return self._cls(func("LIST_REVERSE_SORT", self.inner, null_order))
 
     def select(self, index_list: IntoExprColumn | SeqLiteral[int]) -> T:
         """Returns a list based on the elements selected by the `index_list`.
@@ -4720,13 +6561,13 @@ class StructFns[T: Fns](NameSpaceHandler[T]):
         """
         return self._cls(func("STRUCT_EXTRACT", self.inner, entry))
 
-    def extract_at(self, entry: IntoExprColumn | int) -> T:
+    def extract_at(self, index: IntoExprColumn | int) -> T:
         """Extract the entry from the STRUCT by position (starts at 1!).
 
         **SQL name**: *struct_extract_at*
 
         Args:
-            entry (IntoExprColumn | int): `BIGINT` expression
+            index (IntoExprColumn | int): `BIGINT` expression
 
         Examples:
             ```sql
@@ -4736,7 +6577,7 @@ class StructFns[T: Fns](NameSpaceHandler[T]):
         Returns:
             T
         """
-        return self._cls(anon("struct_extract_at", self.inner, entry))
+        return self._cls(anon("struct_extract_at", self.inner, index))
 
     def has(self, entry: IntoExpr) -> T:
         """Check if an unnamed STRUCT contains the value.
@@ -4929,7 +6770,7 @@ class RegexFns[T: Fns](NameSpaceHandler[T]):
 
         Args:
             regex (IntoExprColumn): `VARCHAR` expression
-            group (IntoExprColumn | int | None): `INTEGER` expression
+            group (IntoExprColumn | int | None): `INTEGER | VARCHAR` expression
             options (IntoExprColumn | None): `VARCHAR` expression
 
         Examples:
@@ -4997,7 +6838,7 @@ class RegexFns[T: Fns](NameSpaceHandler[T]):
         return self._cls(func("REGEXP_EXTRACT", self.inner, regex, name_list, options))
 
     def full_match(
-        self, regex: IntoExprColumn, col2: IntoExprColumn | None = None
+        self, regex: IntoExprColumn, options: IntoExprColumn | None = None
     ) -> T:
         """Returns `true` if the entire `string` matches the `regex`.
 
@@ -5007,7 +6848,7 @@ class RegexFns[T: Fns](NameSpaceHandler[T]):
 
         Args:
             regex (IntoExprColumn): `VARCHAR` expression
-            col2 (IntoExprColumn | None): `VARCHAR` expression
+            options (IntoExprColumn | None): `VARCHAR` expression
 
         Examples:
             ```sql
@@ -5017,7 +6858,7 @@ class RegexFns[T: Fns](NameSpaceHandler[T]):
         Returns:
             T
         """
-        return self._cls(func("REGEXP_FULL_MATCH", self.inner, regex, col2))
+        return self._cls(func("REGEXP_FULL_MATCH", self.inner, regex, options))
 
     def matches(
         self, regex: IntoExprColumn, options: IntoExprColumn | None = None
@@ -5568,6 +7409,28 @@ class StringFns[T: Fns](NameSpaceHandler[T]):
         """
         return self._cls(func("HEX", self.inner))
 
+    def hive_partition_component(self, value: IntoExpr) -> T:
+        """Returns the hive partition directory for a partition column and its value, e.g.
+
+        name=value.
+
+        The name and the value are escaped like url_encode does, a NULL value becomes __HIVE_DEFAULT_PARTITION__.
+
+        **SQL name**: *hive_partition_component*
+
+        Args:
+            value (IntoExpr): `ANY` expression
+
+        Examples:
+            ```sql
+            hive_partition_component('year', 2024)
+            ```
+
+        Returns:
+            T
+        """
+        return self._cls(anon("hive_partition_component", self.inner, value))
+
     def ilike_escape(
         self, like_specifier: IntoExprColumn, escape_character: IntoExprColumn
     ) -> T:
@@ -6049,6 +7912,36 @@ class StringFns[T: Fns](NameSpaceHandler[T]):
         """
         return self._cls(func("ORD", self.inner))
 
+    def overlay(
+        self,
+        replacement: IntoExprColumn,
+        start: IntoExprColumn | int,
+        count: IntoExprColumn | int | None = None,
+    ) -> T:
+        """Replaces a substring of `string` starting at character `start` with `replacement`.
+
+        If `count` is not specified, it defaults to the length of `replacement`.
+
+        Note that a `start` value of `1` refers to the first character of the `string`.
+
+        **SQL name**: *overlay*
+
+        Args:
+            replacement (IntoExprColumn): `VARCHAR` expression
+            start (IntoExprColumn | int): `BIGINT` expression
+            count (IntoExprColumn | int | None): `BIGINT` expression
+
+        Examples:
+            ```sql
+            overlay('hello' placing 'xyz' from 2 for 3)
+            overlay('hello' placing 'xyz' from 2)
+            ```
+
+        Returns:
+            T
+        """
+        return self._cls(func("OVERLAY", self.inner, replacement, start, count))
+
     def parse_dirname(self, separator: IntoExprColumn | None = None) -> T:
         """Returns the top-level directory name from the given `path`.
 
@@ -6151,6 +8044,26 @@ class StringFns[T: Fns](NameSpaceHandler[T]):
         """
         return self._cls(anon("parse_path", self.inner, separator))
 
+    def path_join(self, *args: IntoExprColumn) -> T:
+        """Joins path components using the platform separator, normalizing duplicate separators and dot segments.
+
+        Absolute RHS components must be compatible (same scheme/parent) or raise an error.
+
+        **SQL name**: *path_join*
+
+        Args:
+            *args (IntoExprColumn): `VARCHAR` expression
+
+        Examples:
+            ```sql
+            path_join('dir', 'subdir', 'file')
+            ```
+
+        Returns:
+            T
+        """
+        return self._cls(anon("path_join", self.inner, *args))
+
     def position(self, search_string: IntoExprColumn) -> T:
         """Returns location of first occurrence of `search_string` in `string`, counting from 1.
 
@@ -6208,7 +8121,7 @@ class StringFns[T: Fns](NameSpaceHandler[T]):
         Returns:
             T
         """
-        return self._cls(anon("printf", self.inner, *args))
+        return self._cls(func("PRINTF", self.inner, *args))
 
     def repeat(self, count: IntoExprColumn | int) -> T:
         """Repeats the `string` `count` number of times.
@@ -6441,7 +8354,7 @@ class StringFns[T: Fns](NameSpaceHandler[T]):
         **SQL name**: *strftime*
 
         Args:
-            format_arg (IntoExprColumn | date | datetime): `DATE | TIMESTAMP | TIMESTAMP WITH TIME ZONE | TIMESTAMP_NS | VARCHAR` expression
+            format_arg (IntoExprColumn | date | datetime): `DATE | TIMESTAMP | TIMESTAMP WITH TIME ZONE | TIMESTAMP_NS | TIMESTAMPTZ_NS | VARCHAR` expression
 
         Examples:
             ```sql
@@ -6655,9 +8568,7 @@ class StringFns[T: Fns](NameSpaceHandler[T]):
         return self._cls(func("STRING_TO_ARRAY", self.inner, separator))
 
     def to_base(
-        self,
-        radix: IntoExprColumn | int,
-        min_length: IntoExprColumn | int | None = None,
+        self, radix: IntoExprColumn | int, min_length: IntoExprColumn | int
     ) -> T:
         """Converts `number` to a string in the given base `radix`, optionally padding with leading zeros to `min_length`.
 
@@ -6665,7 +8576,7 @@ class StringFns[T: Fns](NameSpaceHandler[T]):
 
         Args:
             radix (IntoExprColumn | int): `INTEGER` expression
-            min_length (IntoExprColumn | int | None): `INTEGER` expression
+            min_length (IntoExprColumn | int): `INTEGER` expression
 
         Examples:
             ```sql
@@ -7036,8 +8947,8 @@ class DateTimeFns[T: Fns](NameSpaceHandler[T]):
         **SQL name**: *datediff*
 
         Args:
-            startdate (IntoExprColumn | date | datetime | time): `DATE | TIME | TIMESTAMP | TIMESTAMP WITH TIME ZONE` expression
-            enddate (IntoExprColumn | date | datetime | time): `DATE | TIME | TIMESTAMP | TIMESTAMP WITH TIME ZONE` expression
+            startdate (IntoExprColumn | date | datetime | time): `DATE | TIME | TIMESTAMP | TIMESTAMP WITH TIME ZONE | TIMESTAMPTZ_NS` expression
+            enddate (IntoExprColumn | date | datetime | time): `DATE | TIME | TIMESTAMP | TIMESTAMP WITH TIME ZONE | TIMESTAMPTZ_NS` expression
 
         Examples:
             ```sql
@@ -7316,30 +9227,39 @@ class DateTimeFns[T: Fns](NameSpaceHandler[T]):
 
     def make_timestamptz(
         self,
-        col1: IntoExprColumn | int | None = None,
-        col2: IntoExprColumn | int | None = None,
-        col3: IntoExprColumn | int | None = None,
-        col4: IntoExprColumn | int | None = None,
-        col5: IntoExprColumn | float | None = None,
-        col6: IntoExprColumn | None = None,
+        month: IntoExprColumn | int | None = None,
+        day: IntoExprColumn | int | None = None,
+        hour: IntoExprColumn | int | None = None,
+        minute: IntoExprColumn | int | None = None,
+        seconds: IntoExprColumn | float | None = None,
+        timezone: IntoExprColumn | None = None,
     ) -> T:
         """SQL make_timestamptz function.
 
         **SQL name**: *make_timestamptz*
 
         Args:
-            col1 (IntoExprColumn | int | None): `BIGINT` expression
-            col2 (IntoExprColumn | int | None): `BIGINT` expression
-            col3 (IntoExprColumn | int | None): `BIGINT` expression
-            col4 (IntoExprColumn | int | None): `BIGINT` expression
-            col5 (IntoExprColumn | float | None): `DOUBLE` expression
-            col6 (IntoExprColumn | None): `VARCHAR` expression
+            month (IntoExprColumn | int | None): `BIGINT` expression
+            day (IntoExprColumn | int | None): `BIGINT` expression
+            hour (IntoExprColumn | int | None): `BIGINT` expression
+            minute (IntoExprColumn | int | None): `BIGINT` expression
+            seconds (IntoExprColumn | float | None): `DOUBLE` expression
+            timezone (IntoExprColumn | None): `VARCHAR` expression
 
         Returns:
             T
         """
         return self._cls(
-            anon("make_timestamptz", self.inner, col1, col2, col3, col4, col5, col6)
+            anon(
+                "make_timestamptz",
+                self.inner,
+                month,
+                day,
+                hour,
+                minute,
+                seconds,
+                timezone,
+            )
         )
 
     def microsecond(self) -> T:
@@ -7462,13 +9382,13 @@ class DateTimeFns[T: Fns](NameSpaceHandler[T]):
         """
         return self._cls(anon("normalized_interval", self.inner))
 
-    def part(self, col1: IntoExprColumn | date | datetime | time | timedelta) -> T:
+    def part(self, ts: IntoExprColumn | date | datetime | time | timedelta) -> T:
         """Get subfield (equivalent to extract).
 
         **SQL name**: *datepart*
 
         Args:
-            col1 (IntoExprColumn | date | datetime | time | timedelta): `DATE | INTERVAL | TIME | TIME_NS | TIME WITH TIME ZONE | TIMESTAMP | TIMESTAMP WITH TIME ZONE` expression
+            ts (IntoExprColumn | date | datetime | time | timedelta): `DATE | INTERVAL | TIME | TIME_NS | TIME WITH TIME ZONE | TIMESTAMP | TIMESTAMP WITH TIME ZONE | TIMESTAMP_NS | TIMESTAMPTZ_NS` expression
 
         Examples:
             ```sql
@@ -7478,7 +9398,7 @@ class DateTimeFns[T: Fns](NameSpaceHandler[T]):
         Returns:
             T
         """
-        return self._cls(anon("datepart", self.inner, col1))
+        return self._cls(anon("datepart", self.inner, ts))
 
     def quarter(self) -> T:
         """Extract the quarter component from a date or timestamp.
@@ -7535,8 +9455,8 @@ class DateTimeFns[T: Fns](NameSpaceHandler[T]):
 
     def time_bucket(
         self,
-        timestamp: IntoExprColumn | date | datetime,
-        origin: IntoExprColumn | date | datetime | timedelta | None = None,
+        timestamp: IntoExprColumn | date | datetime | time,
+        origin: IntoExprColumn | date | datetime | time | timedelta | None = None,
     ) -> T:
         """Truncate TIMESTAMPTZ by the specified interval bucket_width.
 
@@ -7547,8 +9467,8 @@ class DateTimeFns[T: Fns](NameSpaceHandler[T]):
         **SQL name**: *time_bucket*
 
         Args:
-            timestamp (IntoExprColumn | date | datetime): `DATE | TIMESTAMP | TIMESTAMP WITH TIME ZONE` expression
-            origin (IntoExprColumn | date | datetime | timedelta | None): `DATE | INTERVAL | TIMESTAMP | TIMESTAMP WITH TIME ZONE | VARCHAR` expression
+            timestamp (IntoExprColumn | date | datetime | time): `DATE | TIME | TIMESTAMP | TIMESTAMP WITH TIME ZONE | TIMESTAMPTZ_NS` expression
+            origin (IntoExprColumn | date | datetime | time | timedelta | None): `DATE | INTERVAL | TIME | TIMESTAMP | TIMESTAMP WITH TIME ZONE | VARCHAR` expression
 
         Examples:
             ```sql
@@ -7575,13 +9495,13 @@ class DateTimeFns[T: Fns](NameSpaceHandler[T]):
         """
         return self._cls(anon("timetz_byte_comparable", self.inner))
 
-    def timezone(self, col1: IntoExprColumn | datetime | None = None) -> T:
+    def timezone(self, time_tz: IntoExprColumn | date | datetime | None = None) -> T:
         """Extract the timezone component from a date or timestamp.
 
         **SQL name**: *timezone*
 
         Args:
-            col1 (IntoExprColumn | datetime | None): `TIME WITH TIME ZONE | TIMESTAMP | TIMESTAMP WITH TIME ZONE` expression
+            time_tz (IntoExprColumn | date | datetime | None): `DATE | TIME WITH TIME ZONE | TIMESTAMP | TIMESTAMP WITH TIME ZONE | TIMESTAMP_NS | TIMESTAMPTZ_NS` expression
 
         Examples:
             ```sql
@@ -7591,7 +9511,7 @@ class DateTimeFns[T: Fns](NameSpaceHandler[T]):
         Returns:
             T
         """
-        return self._cls(anon("timezone", self.inner, col1))
+        return self._cls(anon("timezone", self.inner, time_tz))
 
     def timezone_hour(self) -> T:
         """Extract the timezone_hour component from a date or timestamp.
@@ -7861,7 +9781,7 @@ class DateTimeFns[T: Fns](NameSpaceHandler[T]):
         Returns:
             T
         """
-        return self._cls(anon("weekday", self.inner))
+        return self._cls(func("WEEKDAY", self.inner))
 
     def weekofyear(self) -> T:
         """Extract the weekofyear component from a date or timestamp.
@@ -8126,7 +10046,7 @@ class ArrayFns[T: Fns](NameSpaceHandler[T]):
         """
         return self._cls(anon("array_cosine_similarity", self.inner, array2))
 
-    def cross_product(self, array: IntoExprColumn | float) -> T:
+    def cross_product(self, array2: IntoExprColumn | float) -> T:
         """Computes the cross product of two arrays of size 3.
 
         The array elements can not be `NULL`.
@@ -8134,7 +10054,7 @@ class ArrayFns[T: Fns](NameSpaceHandler[T]):
         **SQL name**: *array_cross_product*
 
         Args:
-            array (IntoExprColumn | float): `DOUBLE[3] | FLOAT[3]` expression
+            array2 (IntoExprColumn | float): `DOUBLE[3] | FLOAT[3]` expression
 
         Examples:
             ```sql
@@ -8144,7 +10064,7 @@ class ArrayFns[T: Fns](NameSpaceHandler[T]):
         Returns:
             T
         """
-        return self._cls(anon("array_cross_product", self.inner, array))
+        return self._cls(anon("array_cross_product", self.inner, array2))
 
     def distance(self, array2: IntoExprColumn | float) -> T:
         """Computes the distance between two arrays of the same size.
@@ -8213,21 +10133,23 @@ class ArrayFns[T: Fns](NameSpaceHandler[T]):
         """
         return self._cls(anon("array_dot_product", self.inner, array2))
 
-    def extract(self, col1: IntoExprColumn | int) -> T:
+    def extract(self, index: IntoExprColumn | int) -> T:
         """Extracts a single character from a `string` using a (1-based) `index`.
 
         **SQL name**: *array_extract*
 
         Args:
-            col1 (IntoExprColumn | int): `BIGINT | VARCHAR` expression
+            index (IntoExprColumn | int): `BIGINT | VARCHAR` expression
 
         Returns:
             T
         """
-        return self._cls(anon("array_extract", self.inner, col1))
+        return self._cls(anon("array_extract", self.inner, index))
 
     def grade_up(
-        self, col1: IntoExprColumn | None = None, col2: IntoExprColumn | None = None
+        self,
+        sort_order: IntoExprColumn | None = None,
+        null_order: IntoExprColumn | None = None,
     ) -> T:
         """Works like list_sort, but the results are the indexes that correspond to the position in the original list instead of the actual values.
 
@@ -8237,8 +10159,8 @@ class ArrayFns[T: Fns](NameSpaceHandler[T]):
             grade_up, list_grade_up
 
         Args:
-            col1 (IntoExprColumn | None): `VARCHAR` expression
-            col2 (IntoExprColumn | None): `VARCHAR` expression
+            sort_order (IntoExprColumn | None): `VARCHAR` expression
+            null_order (IntoExprColumn | None): `VARCHAR` expression
 
         Examples:
             ```sql
@@ -8248,7 +10170,7 @@ class ArrayFns[T: Fns](NameSpaceHandler[T]):
         Returns:
             T
         """
-        return self._cls(anon("array_grade_up", self.inner, col1, col2))
+        return self._cls(anon("array_grade_up", self.inner, sort_order, null_order))
 
     def has(self, element: IntoExpr) -> T:
         """Returns true if the list contains the element.
@@ -8629,7 +10551,7 @@ class ArrayFns[T: Fns](NameSpaceHandler[T]):
         """
         return self._cls(func("ARRAY_REVERSE", self.inner))
 
-    def reverse_sort(self, col1: IntoExprColumn | None = None) -> T:
+    def reverse_sort(self, null_order: IntoExprColumn | None = None) -> T:
         """Sorts the elements of the list in reverse order.
 
         **SQL name**: *array_reverse_sort*
@@ -8638,7 +10560,7 @@ class ArrayFns[T: Fns](NameSpaceHandler[T]):
             list_reverse_sort
 
         Args:
-            col1 (IntoExprColumn | None): `VARCHAR` expression
+            null_order (IntoExprColumn | None): `VARCHAR` expression
 
         Examples:
             ```sql
@@ -8648,7 +10570,7 @@ class ArrayFns[T: Fns](NameSpaceHandler[T]):
         Returns:
             T
         """
-        return self._cls(func("ARRAY_REVERSE_SORT", self.inner, col1))
+        return self._cls(func("ARRAY_REVERSE_SORT", self.inner, null_order))
 
     def select(self, index_list: IntoExprColumn | SeqLiteral[int]) -> T:
         """Returns a list based on the elements selected by the `index_list`.
@@ -8846,31 +10768,73 @@ class JsonFns[T: Fns](NameSpaceHandler[T]):
         """
         return self._cls(func("JSON_ARRAY", self.inner, *args))
 
-    def array_length(self, col1: IntoExprColumn | SeqLiteral[str] | None = None) -> T:
+    def array_length(self, path: IntoExprColumn | SeqLiteral[str] | None = None) -> T:
         """SQL json_array_length function.
 
         **SQL name**: *json_array_length*
 
         Args:
-            col1 (IntoExprColumn | SeqLiteral[str] | None): `VARCHAR | VARCHAR[]` expression
+            path (IntoExprColumn | SeqLiteral[str] | None): `VARCHAR | VARCHAR[]` expression
 
         Returns:
             T
         """
-        return self._cls(anon("json_array_length", self.inner, col1))
+        return self._cls(anon("json_array_length", self.inner, path))
 
-    def contains(self, col1: IntoExprColumn) -> T:
+    def contains(self, needle: IntoExprColumn) -> T:
         """SQL json_contains function.
 
         **SQL name**: *json_contains*
 
         Args:
-            col1 (IntoExprColumn): `JSON | VARCHAR` expression
+            needle (IntoExprColumn): `JSON | VARCHAR` expression
 
         Returns:
             T
         """
-        return self._cls(anon("json_contains", self.inner, col1))
+        return self._cls(anon("json_contains", self.inner, needle))
+
+    def copy_strftime_if_date(self, format_arg: IntoExpr) -> T:
+        """SQL json_copy_strftime_if_date function.
+
+        **SQL name**: *json_copy_strftime_if_date*
+
+        Args:
+            format_arg (IntoExpr): `ANY` expression
+
+        Returns:
+            T
+        """
+        return self._cls(anon("json_copy_strftime_if_date", self.inner, format_arg))
+
+    def copy_strftime_if_timestamp(self, format_arg: IntoExpr) -> T:
+        """SQL json_copy_strftime_if_timestamp function.
+
+        **SQL name**: *json_copy_strftime_if_timestamp*
+
+        Args:
+            format_arg (IntoExpr): `ANY` expression
+
+        Returns:
+            T
+        """
+        return self._cls(
+            anon("json_copy_strftime_if_timestamp", self.inner, format_arg)
+        )
+
+    def deep_merge(self, json2: IntoExprColumn, *args: IntoExprColumn) -> T:
+        """SQL json_deep_merge function.
+
+        **SQL name**: *json_deep_merge*
+
+        Args:
+            json2 (IntoExprColumn): `JSON` expression
+            *args (IntoExprColumn): `JSON` expression
+
+        Returns:
+            T
+        """
+        return self._cls(anon("json_deep_merge", self.inner, json2, *args))
 
     def deserialize_sql(self) -> T:
         """SQL json_deserialize_sql function.
@@ -8882,70 +10846,70 @@ class JsonFns[T: Fns](NameSpaceHandler[T]):
         """
         return self._cls(anon("json_deserialize_sql", self.inner))
 
-    def exists(self, col1: IntoExprColumn | SeqLiteral[str]) -> T:
+    def exists(self, path: IntoExprColumn | SeqLiteral[str]) -> T:
         """SQL json_exists function.
 
         **SQL name**: *json_exists*
 
         Args:
-            col1 (IntoExprColumn | SeqLiteral[str]): `VARCHAR | VARCHAR[]` expression
+            path (IntoExprColumn | SeqLiteral[str]): `VARCHAR | VARCHAR[]` expression
 
         Returns:
             T
         """
-        return self._cls(anon("json_exists", self.inner, col1))
+        return self._cls(anon("json_exists", self.inner, path))
 
-    def extract(self, col1: IntoExprColumn | SeqLiteral[str] | int) -> T:
+    def extract(self, index: IntoExprColumn | SeqLiteral[str] | int) -> T:
         """SQL json_extract function.
 
         **SQL name**: *json_extract*
 
         Args:
-            col1 (IntoExprColumn | SeqLiteral[str] | int): `BIGINT | VARCHAR | VARCHAR[]` expression
+            index (IntoExprColumn | SeqLiteral[str] | int): `BIGINT | VARCHAR | VARCHAR[]` expression
 
         Returns:
             T
         """
-        return self._cls(func("JSON_EXTRACT", self.inner, col1))
+        return self._cls(func("JSON_EXTRACT", self.inner, index))
 
-    def extract_path(self, col1: IntoExprColumn | SeqLiteral[str] | int) -> T:
+    def extract_path(self, index: IntoExprColumn | SeqLiteral[str] | int) -> T:
         """SQL json_extract_path function.
 
         **SQL name**: *json_extract_path*
 
         Args:
-            col1 (IntoExprColumn | SeqLiteral[str] | int): `BIGINT | VARCHAR | VARCHAR[]` expression
+            index (IntoExprColumn | SeqLiteral[str] | int): `BIGINT | VARCHAR | VARCHAR[]` expression
 
         Returns:
             T
         """
-        return self._cls(func("JSON_EXTRACT_PATH", self.inner, col1))
+        return self._cls(func("JSON_EXTRACT_PATH", self.inner, index))
 
-    def extract_path_text(self, col1: IntoExprColumn | SeqLiteral[str] | int) -> T:
+    def extract_path_text(self, index: IntoExprColumn | SeqLiteral[str] | int) -> T:
         """SQL json_extract_path_text function.
 
         **SQL name**: *json_extract_path_text*
 
         Args:
-            col1 (IntoExprColumn | SeqLiteral[str] | int): `BIGINT | VARCHAR | VARCHAR[]` expression
+            index (IntoExprColumn | SeqLiteral[str] | int): `BIGINT | VARCHAR | VARCHAR[]` expression
 
         Returns:
             T
         """
-        return self._cls(func("JSON_EXTRACT_PATH_TEXT", self.inner, col1))
+        return self._cls(func("JSON_EXTRACT_PATH_TEXT", self.inner, index))
 
-    def extract_string(self, col1: IntoExprColumn | SeqLiteral[str] | int) -> T:
+    def extract_string(self, index: IntoExprColumn | SeqLiteral[str] | int) -> T:
         """SQL json_extract_string function.
 
         **SQL name**: *json_extract_string*
 
         Args:
-            col1 (IntoExprColumn | SeqLiteral[str] | int): `BIGINT | VARCHAR | VARCHAR[]` expression
+            index (IntoExprColumn | SeqLiteral[str] | int): `BIGINT | VARCHAR | VARCHAR[]` expression
 
         Returns:
             T
         """
-        return self._cls(func("JSON_EXTRACT_STRING", self.inner, col1))
+        return self._cls(func("JSON_EXTRACT_STRING", self.inner, index))
 
     def group_array(self) -> T:
         """SQL json_group_array function.
@@ -8980,32 +10944,69 @@ class JsonFns[T: Fns](NameSpaceHandler[T]):
         """
         return self._cls(anon("json_group_structure", self.inner))
 
-    def keys(self, col1: IntoExprColumn | SeqLiteral[str] | None = None) -> T:
+    def insert(self, path: IntoExprColumn, value: IntoExprColumn) -> T:
+        """SQL json_insert function.
+
+        **SQL name**: *json_insert*
+
+        Args:
+            path (IntoExprColumn): `VARCHAR` expression
+            value (IntoExprColumn): `JSON` expression
+
+        Returns:
+            T
+        """
+        return self._cls(anon("json_insert", self.inner, path, value))
+
+    def keys(self, path: IntoExprColumn | SeqLiteral[str] | None = None) -> T:
         """SQL json_keys function.
 
         **SQL name**: *json_keys*
 
         Args:
-            col1 (IntoExprColumn | SeqLiteral[str] | None): `VARCHAR | VARCHAR[]` expression
+            path (IntoExprColumn | SeqLiteral[str] | None): `VARCHAR | VARCHAR[]` expression
 
         Returns:
             T
         """
-        return self._cls(func("JSON_KEYS", self.inner, col1))
+        return self._cls(func("JSON_KEYS", self.inner, path))
 
-    def merge_patch(self, col1: IntoExprColumn, *args: IntoExprColumn) -> T:
+    def merge_patch(self, json2: IntoExprColumn, *args: IntoExprColumn) -> T:
         """SQL json_merge_patch function.
 
         **SQL name**: *json_merge_patch*
 
         Args:
-            col1 (IntoExprColumn): `JSON` expression
+            json2 (IntoExprColumn): `JSON` expression
             *args (IntoExprColumn): `JSON` expression
 
         Returns:
             T
         """
-        return self._cls(anon("json_merge_patch", self.inner, col1, *args))
+        return self._cls(anon("json_merge_patch", self.inner, json2, *args))
+
+    def merge_patch_diff(self, new: IntoExprColumn) -> T:
+        """SQL json_merge_patch_diff function.
+
+        **SQL name**: *json_merge_patch_diff*
+
+        Args:
+            new (IntoExprColumn): `JSON` expression
+
+        Returns:
+            T
+        """
+        return self._cls(anon("json_merge_patch_diff", self.inner, new))
+
+    def normalize(self) -> T:
+        """SQL json_normalize function.
+
+        **SQL name**: *json_normalize*
+
+        Returns:
+            T
+        """
+        return self._cls(anon("json_normalize", self.inner))
 
     def object(self, *args: IntoExpr) -> T:
         """SQL json_object function.
@@ -9053,51 +11054,121 @@ class JsonFns[T: Fns](NameSpaceHandler[T]):
         """
         return self._cls(anon("json_quote", self.inner, *args))
 
+    def remove(self, path: IntoExprColumn) -> T:
+        """SQL json_remove function.
+
+        **SQL name**: *json_remove*
+
+        Args:
+            path (IntoExprColumn): `VARCHAR` expression
+
+        Returns:
+            T
+        """
+        return self._cls(func("JSON_REMOVE", self.inner, path))
+
+    def replace(self, path: IntoExprColumn, value: IntoExprColumn) -> T:
+        """SQL json_replace function.
+
+        **SQL name**: *json_replace*
+
+        Args:
+            path (IntoExprColumn): `VARCHAR` expression
+            value (IntoExprColumn): `JSON` expression
+
+        Returns:
+            T
+        """
+        return self._cls(anon("json_replace", self.inner, path, value))
+
     def serialize_plan(
         self,
-        col1: IntoExprColumn | bool | None = None,
-        col2: IntoExprColumn | bool | None = None,
-        col3: IntoExprColumn | bool | None = None,
-        col4: IntoExprColumn | bool | None = None,
+        skip_null: IntoExprColumn | bool,
+        skip_empty: IntoExprColumn | bool,
+        skip_default: IntoExprColumn | bool,
+        format_arg: IntoExprColumn | bool,
+        optimize: IntoExprColumn | bool,
     ) -> T:
         """SQL json_serialize_plan function.
 
         **SQL name**: *json_serialize_plan*
 
         Args:
-            col1 (IntoExprColumn | bool | None): `BOOLEAN` expression
-            col2 (IntoExprColumn | bool | None): `BOOLEAN` expression
-            col3 (IntoExprColumn | bool | None): `BOOLEAN` expression
-            col4 (IntoExprColumn | bool | None): `BOOLEAN` expression
+            skip_null (IntoExprColumn | bool): `BOOLEAN` expression
+            skip_empty (IntoExprColumn | bool): `BOOLEAN` expression
+            skip_default (IntoExprColumn | bool): `BOOLEAN` expression
+            format_arg (IntoExprColumn | bool): `BOOLEAN` expression
+            optimize (IntoExprColumn | bool): `BOOLEAN` expression
 
         Returns:
             T
         """
         return self._cls(
-            anon("json_serialize_plan", self.inner, col1, col2, col3, col4)
+            anon(
+                "json_serialize_plan",
+                self.inner,
+                skip_null,
+                skip_empty,
+                skip_default,
+                format_arg,
+                optimize,
+            )
         )
 
     def serialize_sql(
         self,
-        col1: IntoExprColumn | bool | None = None,
-        col2: IntoExprColumn | bool | None = None,
-        col3: IntoExprColumn | bool | None = None,
-        col4: IntoExprColumn | bool | None = None,
+        skip_null: IntoExprColumn | bool,
+        skip_empty: IntoExprColumn | bool,
+        skip_default: IntoExprColumn | bool,
+        format_arg: IntoExprColumn | bool,
     ) -> T:
         """SQL json_serialize_sql function.
 
         **SQL name**: *json_serialize_sql*
 
         Args:
-            col1 (IntoExprColumn | bool | None): `BOOLEAN` expression
-            col2 (IntoExprColumn | bool | None): `BOOLEAN` expression
-            col3 (IntoExprColumn | bool | None): `BOOLEAN` expression
-            col4 (IntoExprColumn | bool | None): `BOOLEAN` expression
+            skip_null (IntoExprColumn | bool): `BOOLEAN` expression
+            skip_empty (IntoExprColumn | bool): `BOOLEAN` expression
+            skip_default (IntoExprColumn | bool): `BOOLEAN` expression
+            format_arg (IntoExprColumn | bool): `BOOLEAN` expression
 
         Returns:
             T
         """
-        return self._cls(anon("json_serialize_sql", self.inner, col1, col2, col3, col4))
+        return self._cls(
+            anon(
+                "json_serialize_sql",
+                self.inner,
+                skip_null,
+                skip_empty,
+                skip_default,
+                format_arg,
+            )
+        )
+
+    def set(self, path: IntoExprColumn, value: IntoExprColumn) -> T:
+        """SQL json_set function.
+
+        **SQL name**: *json_set*
+
+        Args:
+            path (IntoExprColumn): `VARCHAR` expression
+            value (IntoExprColumn): `JSON` expression
+
+        Returns:
+            T
+        """
+        return self._cls(func("JSON_SET", self.inner, path, value))
+
+    def strip_nulls(self) -> T:
+        """SQL json_strip_nulls function.
+
+        **SQL name**: *json_strip_nulls*
+
+        Returns:
+            T
+        """
+        return self._cls(func("JSON_STRIP_NULLS", self.inner))
 
     def structure(self) -> T:
         """SQL json_structure function.
@@ -9109,44 +11180,44 @@ class JsonFns[T: Fns](NameSpaceHandler[T]):
         """
         return self._cls(anon("json_structure", self.inner))
 
-    def transform(self, col1: IntoExprColumn) -> T:
+    def transform(self, structure: IntoExprColumn) -> T:
         """SQL json_transform function.
 
         **SQL name**: *json_transform*
 
         Args:
-            col1 (IntoExprColumn): `VARCHAR` expression
+            structure (IntoExprColumn): `VARCHAR` expression
 
         Returns:
             T
         """
-        return self._cls(anon("json_transform", self.inner, col1))
+        return self._cls(anon("json_transform", self.inner, structure))
 
-    def transform_strict(self, col1: IntoExprColumn) -> T:
+    def transform_strict(self, structure: IntoExprColumn) -> T:
         """SQL json_transform_strict function.
 
         **SQL name**: *json_transform_strict*
 
         Args:
-            col1 (IntoExprColumn): `VARCHAR` expression
+            structure (IntoExprColumn): `VARCHAR` expression
 
         Returns:
             T
         """
-        return self._cls(anon("json_transform_strict", self.inner, col1))
+        return self._cls(anon("json_transform_strict", self.inner, structure))
 
-    def type(self, col1: IntoExprColumn | SeqLiteral[str] | None = None) -> T:
+    def type(self, path: IntoExprColumn | SeqLiteral[str] | None = None) -> T:
         """SQL json_type function.
 
         **SQL name**: *json_type*
 
         Args:
-            col1 (IntoExprColumn | SeqLiteral[str] | None): `VARCHAR | VARCHAR[]` expression
+            path (IntoExprColumn | SeqLiteral[str] | None): `VARCHAR | VARCHAR[]` expression
 
         Returns:
             T
         """
-        return self._cls(func("JSON_TYPE", self.inner, col1))
+        return self._cls(func("JSON_TYPE", self.inner, path))
 
     def valid(self) -> T:
         """SQL json_valid function.
@@ -9158,18 +11229,18 @@ class JsonFns[T: Fns](NameSpaceHandler[T]):
         """
         return self._cls(anon("json_valid", self.inner))
 
-    def value(self, col1: IntoExprColumn | SeqLiteral[str] | int) -> T:
+    def value(self, index: IntoExprColumn | SeqLiteral[str] | int) -> T:
         """SQL json_value function.
 
         **SQL name**: *json_value*
 
         Args:
-            col1 (IntoExprColumn | SeqLiteral[str] | int): `BIGINT | VARCHAR | VARCHAR[]` expression
+            index (IntoExprColumn | SeqLiteral[str] | int): `BIGINT | VARCHAR | VARCHAR[]` expression
 
         Returns:
             T
         """
-        return self._cls(anon("json_value", self.inner, col1))
+        return self._cls(anon("json_value", self.inner, index))
 
 
 @dataclass(slots=True, repr=False)
@@ -9336,6 +11407,16 @@ class MapFns[T: Fns](NameSpaceHandler[T]):
             T
         """
         return self._cls(anon("map_to_pg_oid", self.inner))
+
+    def type_id_to_pg_oid(self) -> T:
+        """SQL map_type_id_to_pg_oid function.
+
+        **SQL name**: *map_type_id_to_pg_oid*
+
+        Returns:
+            T
+        """
+        return self._cls(anon("map_type_id_to_pg_oid", self.inner))
 
     def values(self) -> T:
         """Returns the values of a map as a list.
@@ -9600,40 +11681,79 @@ class GeoSpatialFns[T: Fns](NameSpaceHandler[T]):
         return self._cls(anon("st_asbinary", self.inner))
 
     def asgeojson(self) -> T:
-        """Returns the geometry as a GeoJSON fragmen.
+        """SQL st_asgeojson function.
 
-        This does not return a complete GeoJSON document, only the geometry fragment.
+        **SQL name**: *st_asgeojson*
 
-        To construct a complete GeoJSON document or feature, look into using the DuckDB JSON extension in conjunction with this function.
+        Returns:
+            T
+        """
+        return self._cls(anon("st_asgeojson", self.inner))
 
-        This function supports geometries with Z values, but not M values.
+    def asgrid(
+        self,
+        x_origin: IntoExprColumn | float,
+        y_origin: IntoExprColumn | float,
+        x_size: IntoExprColumn | bool | float,
+        y_size: IntoExprColumn | float | None = None,
+        all_touch: IntoExprColumn | bool | None = None,
+    ) -> T:
+        """Returns the points at the centers of the uniform grid cells that cover the input geometry.
 
-        M values are ignored.
+        Function returns an array of `GEOMETRY_CELL` struct objects, each one contain the following fields.
 
-        **SQL name**: *ST_AsGeoJSON*
+
+        | Field      | Type    | Description                                .
+
+        |------------|---------|--------------------------------------------.
+
+        | sub_geom   | INTEGER | Index of the sub-geometry within the input geometry .
+
+        | col        | INTEGER | Column index of the grid cell              .
+
+        | row        | INTEGER | Row index of the grid cell                 .
+
+        | x          | DOUBLE  | X coordinate of the center of the grid cell .
+
+        | y          | DOUBLE  | Y coordinate of the center of the grid cell .
+
+
+        The `x_origin` and `y_origin` parameters specify the origin of the grid.
+
+        In other words, they define the coordinates of the grid's bottom-left corner.
+
+        The `x_size` and `y_size` parameters specify the width and height of each grid cell.
+
+
+        In case the origin is not specified, the grid is assumed to start at the bottom-left corne.
+
+        of the bounding box of the input geometry.
+
+
+        If `all_touch` is `true`, the result includes every cell that intersects the input geometry.
+
+        otherwise, the result includes only cells whose center point is strictly contained in the input geometry.
+
+        **SQL name**: *ST_AsGrid*
+
+        Args:
+            x_origin (IntoExprColumn | float): `DOUBLE` expression
+            y_origin (IntoExprColumn | float): `DOUBLE` expression
+            x_size (IntoExprColumn | bool | float): `BOOLEAN | DOUBLE` expression
+            y_size (IntoExprColumn | float | None): `DOUBLE` expression
+            all_touch (IntoExprColumn | bool | None): `BOOLEAN` expression
 
         Examples:
             ```sql
-            SELECT ST_AsGeoJSON('POLYGON((0 0, 0 1, 1 1, 1 0, 0 0))'::GEOMETRY);
-            ----
-            {"type":"Polygon","coordinates":[[[0.0, 0.0], [0.0, 1.0], [1.0, 1.0], [1.0, 0.0], [0.0, 0.0]]]}
-
-            -- Convert a geometry into a full GeoJSON feature (requires the JSON extension to be loaded)
-            SELECT CAST({
-            type: 'Feature',
-            geometry: ST_AsGeoJSON(ST_Point(1, 2)),
-            properties: {
-            name: 'my_point'
-            }
-            } AS JSON);
-            ----
-            {"type":"Feature","geometry":{"type":"Point","coordinates":[1.0, 2.0]},"properties":{"name":"my_point"}}
+            SELECT ST_AsGrid(ST_GeomFromText('POLYGON((0 0, 1 0, 1 1, 0 1, 0 0))'), 0, 0, 0.1, 0.1, false);
             ```
 
         Returns:
             T
         """
-        return self._cls(anon("ST_AsGeoJSON", self.inner))
+        return self._cls(
+            anon("ST_AsGrid", self.inner, x_origin, y_origin, x_size, y_size, all_touch)
+        )
 
     def ashexwkb(self) -> T:
         """Returns the geometry as a HEXWKB string.
@@ -10012,6 +12132,115 @@ class GeoSpatialFns[T: Fns](NameSpaceHandler[T]):
             T
         """
         return self._cls(anon("ST_ClosestPoint", self.inner, geom2))
+
+    def clusterdbscan(
+        self, eps: IntoExprColumn | float, minpoints: IntoExprColumn | int
+    ) -> T:
+        """Window function that returns a cluster id for each input geometry, using the 2D DBSCAN (Density-Based Spatial Clustering of Applications with Noise) algorithm.
+
+        A geometry is added to a cluster if it is either.
+
+        - A core geometry, that is within `eps` distance of at least `minpoints` geometries in the partition (including itself).
+
+        - A border geometry, that is within `eps` distance of a core geometry.
+
+
+        Clusters are numbered from 0 within each partition, in the order of their first core geometry.
+
+        A border geometry within `eps` distance of core geometries from multiple clusters is assigned to the cluster of its first such core geometry, so the result is deterministic for a given row order (e.g.
+
+        when using `ORDER BY` in the `OVER` clause).
+
+
+        Geometries that are not part of any cluster (noise), as well as `NULL` and empty geometries, are assigned `NULL`.
+
+
+        Distances are planar, in the units of the input coordinates.
+
+        `eps` and `minpoints` must be constant.
+
+        The window frame is ignored, all geometries in the partition are clustered.
+
+        **SQL name**: *ST_ClusterDBSCAN*
+
+        Args:
+            eps (IntoExprColumn | float): `DOUBLE` expression
+            minpoints (IntoExprColumn | int): `INTEGER` expression
+
+        Examples:
+            ```sql
+            SELECT id, ST_ClusterDBSCAN(geom, 1.5, 2) OVER () AS cluster
+            FROM (VALUES
+            (1, ST_Point(0, 0)),
+            (2, ST_Point(1, 0)),
+            (3, ST_Point(5, 5)),
+            (4, ST_Point(5, 6)),
+            (5, ST_Point(10, 10))
+            ) AS t(id, geom)
+            ORDER BY id;
+            -- 1    0
+            -- 2    0
+            -- 3    1
+            -- 4    1
+            -- 5    NULL
+            ```
+
+        Returns:
+            T
+        """
+        return self._cls(anon_agg("ST_ClusterDBSCAN", self.inner, eps, minpoints))
+
+    def clusterkmeans(self, k: IntoExprColumn | int) -> T:
+        """Window function that returns a cluster id for each input geometry, using the K-means algorithm to divide the geometries of the partition into `k` clusters.
+
+        The geometries are clustered by their centroid.
+
+        The M value of a point (if any) is used as its weight, and must be larger than 0.
+
+
+        Clusters are numbered from 0 within each partition, in the order of their first geometry.
+
+        There can be fewer clusters than requested, if there are fewer distinct geometries.
+
+        `NULL` and empty geometries are assigned `NULL`.
+
+
+        The initial cluster centers are chosen with k-means++, which is pseudo-random but uses a fixed seed, so the result is deterministic for a given row order (e.g.
+
+        when using `ORDER BY` in the `OVER` clause).
+
+
+        Distances are planar, in the units of the input coordinates.
+
+        `k` must be constant.
+
+        The window frame is ignored, all geometries in the partition are clustered.
+
+        **SQL name**: *ST_ClusterKMeans*
+
+        Args:
+            k (IntoExprColumn | int): `INTEGER` expression
+
+        Examples:
+            ```sql
+            SELECT id, ST_ClusterKMeans(geom, 2) OVER () AS cluster
+            FROM (VALUES
+            (1, ST_Point(0, 0)),
+            (2, ST_Point(1, 0)),
+            (3, ST_Point(10, 10)),
+            (4, ST_Point(11, 10))
+            ) AS t(id, geom)
+            ORDER BY id;
+            -- 1    0
+            -- 2    0
+            -- 3    1
+            -- 4    1
+            ```
+
+        Returns:
+            T
+        """
+        return self._cls(anon_agg("ST_ClusterKMeans", self.inner, k))
 
     def collect(self) -> T:
         """Collects a list of geometries into a collection geometry.
@@ -10813,21 +13042,14 @@ class GeoSpatialFns[T: Fns](NameSpaceHandler[T]):
         return self._cls(anon("ST_GeometryType", self.inner))
 
     def geomfromgeojson(self) -> T:
-        """Deserializes a GEOMETRY from a GeoJSON fragment.
+        """SQL st_geomfromgeojson function.
 
-        **SQL name**: *ST_GeomFromGeoJSON*
-
-        Examples:
-            ```sql
-            SELECT ST_GeomFromGeoJSON('{"type": "Point", "coordinates": [1.0, 2.0]}');
-            ----
-            POINT (1 2)
-            ```
+        **SQL name**: *st_geomfromgeojson*
 
         Returns:
             T
         """
-        return self._cls(anon("ST_GeomFromGeoJSON", self.inner))
+        return self._cls(anon("st_geomfromgeojson", self.inner))
 
     def geomfromhexewkb(self) -> T:
         """Deserialize a GEOMETRY from a HEX(E)WKB encoded strin.
@@ -11480,15 +13702,23 @@ class GeoSpatialFns[T: Fns](NameSpaceHandler[T]):
         """
         return self._cls(anon("ST_MakePolygon", self.inner, holes))
 
-    def makevalid(self) -> T:
+    def makevalid(
+        self,
+        method: IntoExprColumn | None = None,
+        keepcollapsed: IntoExprColumn | bool | None = None,
+    ) -> T:
         """Returns a valid representation of the geometry.
 
         **SQL name**: *ST_MakeValid*
 
+        Args:
+            method (IntoExprColumn | None): `VARCHAR` expression
+            keepcollapsed (IntoExprColumn | bool | None): `BOOLEAN` expression
+
         Returns:
             T
         """
-        return self._cls(anon("ST_MakeValid", self.inner))
+        return self._cls(anon("ST_MakeValid", self.inner, method, keepcollapsed))
 
     def maximuminscribedcircle(
         self, tolerance: IntoExprColumn | float | None = None
@@ -12125,6 +14355,21 @@ class GeoSpatialFns[T: Fns](NameSpaceHandler[T]):
         """
         return self._cls(anon("ST_StartPoint", self.inner))
 
+    def subdivide(self, max_vertices: IntoExprColumn | int) -> T:
+        """Recursively splits a geometry into sub-geometries until the number of vertices of each are below the threshold given by max_vertices.
+
+        Accepts any type of input except for a GeometryCollection.Degenerate inputs can lead to results having more than max_vertices vertices due to a recursion depth limit.
+
+        **SQL name**: *ST_Subdivide*
+
+        Args:
+            max_vertices (IntoExprColumn | int): `UINTEGER` expression
+
+        Returns:
+            T
+        """
+        return self._cls(anon("ST_Subdivide", self.inner, max_vertices))
+
     def symdifference(self, geom2: IntoExprColumn) -> T:
         """Returns the symmetric difference of two geometries.
 
@@ -12361,6 +14606,24 @@ class GeoSpatialFns[T: Fns](NameSpaceHandler[T]):
         """
         return self._cls(anon_agg("ST_Union_Agg", self.inner))
 
+    def vertex_extract(self, coordinate: IntoExprColumn) -> T:
+        """Extracts the specified coordinate (X, Y, Z, M) from a point geometry.
+
+        **SQL name**: *vertex_extract*
+
+        Args:
+            coordinate (IntoExprColumn): `VARCHAR` expression
+
+        Examples:
+            ```sql
+            vertex_extract('POINT(1 2 3)', 'Z')
+            ```
+
+        Returns:
+            T
+        """
+        return self._cls(anon("vertex_extract", self.inner, coordinate))
+
     def voronoidiagram(self) -> T:
         """Returns the Voronoi diagram of the supplied MultiPoint geometry.
 
@@ -12412,7 +14675,7 @@ class GeoSpatialFns[T: Fns](NameSpaceHandler[T]):
         Returns:
             T
         """
-        return self._cls(anon("ST_X", self.inner))
+        return self._cls(func("ST_X", self.inner))
 
     def xmax(self) -> T:
         """Returns the maximum X coordinate of a geometry.
@@ -12457,7 +14720,7 @@ class GeoSpatialFns[T: Fns](NameSpaceHandler[T]):
         Returns:
             T
         """
-        return self._cls(anon("ST_Y", self.inner))
+        return self._cls(func("ST_Y", self.inner))
 
     def ymax(self) -> T:
         """Returns the maximum Y coordinate of a geometry.

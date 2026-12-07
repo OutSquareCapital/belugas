@@ -21,7 +21,7 @@ def run_pipeline(caller: Path, source: Path, *, regenerate: bool) -> str:
     return (
         _try_scan(source, regenerate=regenerate)
         .pipe(run_qry)
-        .collect()
+        .collect(engine="in-memory")
         .map_rows(lambda x: FunctionInfo(*x), return_dtype=pl.Object)  # pyright: ignore[reportAny]
         .pipe(lambda df: Iter[FunctionInfo](df.to_series()))
         .collect(Seq)

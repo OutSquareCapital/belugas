@@ -51,9 +51,11 @@ class DuckDbTypes(StrEnum):
     MAP = "MAP"
     MAP_NULL_NULL = 'MAP("NULL", "NULL")'
     MAP_K_V = "MAP(K, V)"
+    MAP_VARCHAR_VARCHAR = "MAP(VARCHAR, VARCHAR)"
     SMALLINT = "SMALLINT"
     STRUCT = "STRUCT"
     STRUCT_EMPTY = "STRUCT()"
+    TUPLE = "TUPLE"
     GENERIC = Typing.T
     POINTER = "POINTER"
     TABLE = "TABLE"
@@ -63,6 +65,9 @@ class DuckDbTypes(StrEnum):
     TIMESTAMP = "TIMESTAMP"
     TIMESTAMP_WITH_TIME_ZONE = "TIMESTAMP WITH TIME ZONE"
     TIMESTAMP_NS = "TIMESTAMP_NS"
+    TIMESTAMP_S = "TIMESTAMP_S"
+    TIMESTAMP_MS = "TIMESTAMP_MS"
+    TIMESTAMPTZ_NS = "TIMESTAMPTZ_NS"
     TINYINT = "TINYINT"
     UBIGINT = "UBIGINT"
     UHUGEINT = "UHUGEINT"
@@ -92,6 +97,7 @@ class DuckDbTypes(StrEnum):
     STRUCT_KV_ARRAY = 'STRUCT("key" K, "value" V)[]'
     STRUCT_ARRAY = "STRUCT[]"
     STRUCT_K_V_ARRAY = "STRUCT(K, V)[]"
+    TUPLE_K_V_ARRAY = "TUPLE(K, V)[]"
     TIME_TZ_ARRAY = "TIME WITH TIME ZONE[]"
     TIMESTAMP_TZ_ARRAY = "TIMESTAMP WITH TIME ZONE[]"
     TIMESTAMP_ARRAY = "TIMESTAMP[]"
@@ -145,6 +151,8 @@ class FuncTypes(StrEnum):
     AGGREGATE = auto()
     MACRO = auto()
     SCALAR = auto()
+    WINDOW = auto()
+    """Ranking/offset functions, reported as `aggregate` before DuckDB 2.0."""
 
     @classmethod
     def unwanted(cls) -> set[FuncTypes]:

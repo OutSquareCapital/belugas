@@ -354,6 +354,14 @@ class Expr(Fns):
     def __ne__(self, other: IntoExpr) -> Self:  # pyright: ignore[reportIncompatibleMethodOverride]
         return self._binop(exp.NEQ, other)
 
+    def ne_missing(self, other: IntoExpr) -> Self:
+        """Not equal, with `None` treated as a regular value (`IS DISTINCT FROM`).
+
+        Returns:
+            Self
+        """
+        return self._binop(exp.NullSafeNEQ, other)
+
     def neg(self) -> Self:
         return self.__neg__()
 
@@ -843,6 +851,14 @@ class Expr(Fns):
     @override
     def __eq__(self, other: IntoExpr) -> Self:  # pyright: ignore[reportIncompatibleMethodOverride]
         return self._binop(exp.EQ, other)
+
+    def eq_missing(self, other: IntoExpr) -> Self:
+        """Equal, with `None` treated as a regular value (`IS NOT DISTINCT FROM`).
+
+        Returns:
+            Self
+        """
+        return self._binop(exp.NullSafeEQ, other)
 
     def is_close(
         self,
