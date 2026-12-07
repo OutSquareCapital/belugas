@@ -25,31 +25,6 @@ def data() -> TestData:
     return _get_data()
 
 
-def _get_data() -> TestData:
-    return {
-        "id": [1, 2, 3, 4, 5],
-        "name": ["Alice", "Bob", "Charlie", "David", "Eve"],
-        "sex": ["F", "M", "M", "M", "F"],
-        "age": [25, 30, 35, 28, 22],
-        "salary": [50000.0, 60000.0, 75000.0, 55000.0, 45000.0],
-        "department": [
-            "Engineering",
-            "Sales",
-            "Engineering",
-            "Sales",
-            "Engineering",
-        ],
-        "is_active": [True, True, False, True, True],
-        "value": [10.0, None, 30.0, None, 50.0],
-        "category": ["A", "B", None, "A", "B"],
-    }
-
-
-PL_DF = pl.DataFrame(_get_data())
-REL = duckdb.from_arrow(PL_DF)
-REL_DF: pl.DataFrame = REL.pl()  # pyright: ignore[reportAny]
-
-
 def test_protocols() -> None:
     df = pl.DataFrame([[1, 2], [3, 4]])
 
@@ -157,6 +132,31 @@ def test_from_seq_of_dicts() -> None:
     assert_eq(bl.LazyFrame(dicts).collect(), pl.DataFrame(dicts))
     assert_eq(bl.from_records(dicts).collect(), pl.from_records(dicts))
     assert_eq(bl.from_dicts(dicts).collect(), pl.from_dicts(dicts))
+
+
+def _get_data() -> TestData:
+    return {
+        "id": [1, 2, 3, 4, 5],
+        "name": ["Alice", "Bob", "Charlie", "David", "Eve"],
+        "sex": ["F", "M", "M", "M", "F"],
+        "age": [25, 30, 35, 28, 22],
+        "salary": [50000.0, 60000.0, 75000.0, 55000.0, 45000.0],
+        "department": [
+            "Engineering",
+            "Sales",
+            "Engineering",
+            "Sales",
+            "Engineering",
+        ],
+        "is_active": [True, True, False, True, True],
+        "value": [10.0, None, 30.0, None, 50.0],
+        "category": ["A", "B", None, "A", "B"],
+    }
+
+
+PL_DF = pl.DataFrame(_get_data())
+REL = duckdb.from_arrow(PL_DF)
+REL_DF: pl.DataFrame = REL.pl()  # pyright: ignore[reportAny]
 
 
 def test_from_seq_of_seqs() -> None:

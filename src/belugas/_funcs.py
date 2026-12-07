@@ -169,6 +169,15 @@ def any(names: TryIter[str], *more_names: str, ignore_nulls: bool = True) -> Exp
     return _agg_expr(Expr.any, names, more_names)
 
 
+def len() -> Expr:
+    """Return the number of rows.
+
+    Returns:
+        Expr
+    """
+    return lit(1).count().alias(Marker.LEN)
+
+
 def lit(value: PythonLiteral) -> Expr:
     """Create a literal expression.
 
@@ -179,15 +188,6 @@ def lit(value: PythonLiteral) -> Expr:
         Expr: An expression representing the literal value.
     """
     return Expr(exp.convert(value))
-
-
-def len() -> Expr:
-    """Return the number of rows.
-
-    Returns:
-        Expr
-    """
-    return lit(1).count().alias(Marker.LEN)
 
 
 def coalesce(exprs: TryIter[IntoExpr], *more_exprs: IntoExpr) -> Expr:
@@ -212,8 +212,12 @@ def arctan2(y: IntoExprColumn | float, x: IntoExprColumn | float) -> Expr:
 _HORIZONTAL_ERR = "At least one expression is required."
 
 
-def _into_col(value: IntoExpr) -> Expr:
-    return Expr.new(value, as_col=True)
+def min_horizontal(exprs: TryIter[IntoExpr], *more_exprs: IntoExpr) -> Expr:
+    return _horizontal_fn(exprs, more_exprs, Expr.least)
+
+
+def max_horizontal(exprs: TryIter[IntoExpr], *more_exprs: IntoExpr) -> Expr:
+    return _horizontal_fn(exprs, more_exprs, Expr.greatest)
 
 
 def _horizontal_fn(
@@ -230,27 +234,14 @@ def _horizontal_fn(
     )
 
 
-def _horizontal_reduce(
-    exprs: TryIter[IntoExpr],
-    more_exprs: Iterable[IntoExpr],
-    fn: Callable[[Expr, IntoExpr], Expr],
-) -> Expr:
-    all_exprs = try_iter(exprs).chain(more_exprs).map(_into_col).collect(Seq)
-    return all_exprs.iter().reduce(fn).alias(all_exprs.first().inner.output_name)
-
-
-def min_horizontal(exprs: TryIter[IntoExpr], *more_exprs: IntoExpr) -> Expr:
-    return _horizontal_fn(exprs, more_exprs, Expr.least)
-
-
-def max_horizontal(exprs: TryIter[IntoExpr], *more_exprs: IntoExpr) -> Expr:
-    return _horizontal_fn(exprs, more_exprs, Expr.greatest)
-
-
 def sum_horizontal(exprs: TryIter[IntoExpr], *more_exprs: IntoExpr) -> Expr:
     return _horizontal_reduce(
         exprs, more_exprs, lambda lhs, rhs: lhs.add(_into_col(rhs).coalesce(0))
     )
+
+
+def _into_col(value: IntoExpr) -> Expr:
+    return Expr.new(value, as_col=True)
 
 
 def all_horizontal(exprs: TryIter[IntoExpr], *more_exprs: IntoExpr) -> Expr:
@@ -259,6 +250,15 @@ def all_horizontal(exprs: TryIter[IntoExpr], *more_exprs: IntoExpr) -> Expr:
 
 def any_horizontal(exprs: TryIter[IntoExpr], *more_exprs: IntoExpr) -> Expr:
     return _horizontal_reduce(exprs, more_exprs, Expr.or_)
+
+
+def _horizontal_reduce(
+    exprs: TryIter[IntoExpr],
+    more_exprs: Iterable[IntoExpr],
+    fn: Callable[[Expr, IntoExpr], Expr],
+) -> Expr:
+    all_exprs = try_iter(exprs).chain(more_exprs).map(_into_col).collect(Seq)
+    return all_exprs.iter().reduce(fn).alias(all_exprs.first().inner.output_name)
 
 
 def mean_horizontal(exprs: TryIter[IntoExpr], *more_exprs: IntoExpr) -> Expr:

@@ -51,25 +51,6 @@ def _patched_datatype_sql(self: DuckDBGenerator, expression: exp.DataType) -> st
     return self.datatype_sql(expression)
 
 
-def _regexp_extract(expr: type[exp.Expr]) -> BindedFn:
-    return _bind_dialect(build_regexp_extract(expr))
-
-
-def _extract_json_with_path(expr: type[exp.Expr]) -> BindedFn:
-    return _bind_dialect(parser.build_extract_json_with_path(expr))
-
-
-def _bind_dialect(
-    builder: Callable[[list[exp.Expr], Dialect], exp.Expr],
-) -> BindedFn:
-    dialect = DuckDB()
-
-    def f(args: list[exp.Expr]) -> exp.Expr:
-        return builder(args, dialect)
-
-    return f
-
-
 def _object_insert(source: exp.Expr, field: exp.Expr) -> exp.ObjectInsert:
     match field:
         case exp.PropertyEQ(this=exp.Expr() as key, expression=exp.Expr() as value):
@@ -90,9 +71,6 @@ def _struct_insert(args: list[exp.Expr]) -> exp.Expr:
             return Iter(fields).fold(source, _object_insert)
         case _:
             return exp.Struct(expressions=args)
-
-
-_build_hex = _bind_dialect(parser.build_hex)
 
 
 def _patched_from_global() -> FuncRegistery:
@@ -153,6 +131,14 @@ def _patched_from_duckdb() -> FuncRegistery:
     }
 
 
+def _extract_json_with_path(expr: type[exp.Expr]) -> BindedFn:
+    return _bind_dialect(parser.build_extract_json_with_path(expr))
+
+
+def _regexp_extract(expr: type[exp.Expr]) -> BindedFn:
+    return _bind_dialect(build_regexp_extract(expr))
+
+
 def _missing_from_glot() -> FuncRegistery:
     return {
         "ARBITRARY": exp.First.from_arg_list,
@@ -181,6 +167,18 @@ def _missing_from_glot() -> FuncRegistery:
     }
 
 
+def _bind_dialect(
+    builder: Callable[[list[exp.Expr], Dialect], exp.Expr],
+) -> BindedFn:
+    dialect = DuckDB()
+
+    def f(args: list[exp.Expr]) -> exp.Expr:
+        return builder(args, dialect)
+
+    return f
+
+
+_build_hex = _bind_dialect(parser.build_hex)
 DUCKDB_FUNCTIONS: FuncRegistery = DuckDBParser.FUNCTIONS | {  # pyright: ignore[reportUnknownMemberType, reportUnknownVariableType]$
     **_patched_from_global(),
     **_patched_from_duckdb(),

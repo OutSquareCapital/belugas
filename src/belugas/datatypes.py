@@ -86,32 +86,6 @@ class DataType(ABC):
                 return cls.from_python(dtype)
 
     @classmethod
-    def from_duckdb(cls, dtype: DuckDBPyType) -> DataType:
-        """Convert a `duckdb::DuckDBPyType` to the correspond `DataType`.
-
-        Warning:
-            When called on subclasses of `DataType`, this method may make unsafe assumptions on the provided `DuckDBPyType`.
-
-            This is done for performance reasons, but can result in unexpected behavior.
-
-            As such, unless you are certain of the exact `DuckDBPyType` being passed, prefer using `DataType::from_duckdb` instead of `List::from_duckdb`, `Enum::from_duckdb`, etc..
-
-        Args:
-            dtype (DuckDBPyType): The `duckdb::DuckDBPyType` to convert.
-
-        Returns:
-            DataType
-        """
-        return DUCKDB_MAP.get_item(dtype).unwrap_or_else(
-            lambda: (
-                DUCKDB_NESTED_MAP
-                .get_item(dtype.id)
-                .map(lambda constructor: constructor(dtype))
-                .expect(f"Unsupported DuckDB data type: {dtype}")
-            )
-        )
-
-    @classmethod
     def from_str(cls, dtype: StrIntoPyType | str) -> DataType:
         """Convert a `str` representation of a data type to a `belugas::DataType`.
 
@@ -149,6 +123,32 @@ class DataType(ABC):
             DataType
         """
         return cls.from_duckdb(DuckDBPyType(dtype))
+
+    @classmethod
+    def from_duckdb(cls, dtype: DuckDBPyType) -> DataType:
+        """Convert a `duckdb::DuckDBPyType` to the correspond `DataType`.
+
+        Warning:
+            When called on subclasses of `DataType`, this method may make unsafe assumptions on the provided `DuckDBPyType`.
+
+            This is done for performance reasons, but can result in unexpected behavior.
+
+            As such, unless you are certain of the exact `DuckDBPyType` being passed, prefer using `DataType::from_duckdb` instead of `List::from_duckdb`, `Enum::from_duckdb`, etc..
+
+        Args:
+            dtype (DuckDBPyType): The `duckdb::DuckDBPyType` to convert.
+
+        Returns:
+            DataType
+        """
+        return DUCKDB_MAP.get_item(dtype).unwrap_or_else(
+            lambda: (
+                DUCKDB_NESTED_MAP
+                .get_item(dtype.id)
+                .map(lambda constructor: constructor(dtype))
+                .expect(f"Unsupported DuckDB data type: {dtype}")
+            )
+        )
 
     @classmethod
     def from_sql(cls, dtype: exp.DataType) -> DataType:

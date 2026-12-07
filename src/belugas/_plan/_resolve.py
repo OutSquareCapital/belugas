@@ -35,87 +35,8 @@ class CompiledPlan(NamedTuple):
     sources: Dict[str, DuckDBPyRelation]
 
 
-def compile_plan(node: nodes.Node, *, optimize: bool = True) -> CompiledPlan:
-    root = optimize_nodes(node) if optimize else node
-    return _compile_scan(root)
-
-
-def _compile_scan(node: nodes.Node) -> CompiledPlan:
-    """Compile a scan node into a CompiledPlan containing the SQL AST, output schema, and source relations.
-
-    We recursively descend the logical plan tree.
-
-    Conceptually:
-
-        ```text
-        `_compile_scan(node)`
-        | // Call _compile_scan on the inner node until we find a scan node
-        ---->   `_compile_scan(node.inner)`
-                |// Re-match on LogicalNode, so it will again call _compile_scan on its inner node
-                |// Found the root scan node
-                ---->`_compile_scan(node.inner)`
-                    |
-                // Call `_compile_tree` on the way back up, combining sources from child nodes
-                `return CompiledPlan(ast, schema, sources)`
-                |
-            // Combine the compiled source with the current node to produce a new CompiledPlan
-            `return _compile_tree(ast, schema, node)`
-            |
-        // Return the final compiled plan for the root node.
-        `return CompiledPlan(ast, schema, sources)`
-        ```
-
-    Returns:
-        CompiledPlan: A named tuple containing the compiled SQL AST, output schema, and source relations.
-    """
-    match node:
-        case nodes.LogicalNode():
-            compiled_src = _compile_scan(node.inner)
-            compiled_node = compiled_src.ast.pipe(
-                _compile_tree, compiled_src.schema, node
-            ).unwrap()
-            sources = compiled_src.sources.union(compiled_node.sources)
-            return CompiledPlan(compiled_node.ast, compiled_node.schema, sources)
-        case nodes.BaseScan():
-            source = _resolve_scan(node).set_alias()  # pyright: ignore[reportArgumentType]
-            ast = exp.select(exp.Star()).from_(exp.to_table(source.identity))
-            return CompiledPlan(
-                ast, source.schema, Dict([(source.identity, source.relation)])
-            )
-
-
 class CompilationError(Exception):
     pass
-
-
-def _resolve_scan(node: nodes.Scan) -> scans.ScanResult:
-    match node:
-        case nodes.ScanInMemory():
-            match node.data:
-                case None:
-                    return scans.from_dict({Marker.TEMP: ()})
-                case DuckDBPyRelation():
-                    return scans.from_query(node.data)
-                case Mapping():
-                    return scans.from_dict(node.data)
-                case NPArrayLike():
-                    return scans.from_numpy(node.data, orient=node.orient)
-                case IntoPlDataFrame() | IntoPlLazyFrame():
-                    return scans.from_polars(node.data)
-                case IntoArrowStream() | IntoArrowArray():
-                    return scans.from_arrow(node.data)
-                case Sequence():
-                    return scans.from_records(node.data, orient=node.orient)
-        case nodes.ScanTable():
-            return scans.from_table(node.table)
-        case nodes.ScanTableFunction():
-            return scans.from_table_function(node.function)
-        case nodes.ScanCSV():
-            return scans.from_csv(node.path, node.connection, node.options)
-        case nodes.ScanParquet():
-            return scans.from_parquet(node.path, node.connection, node.options)
-        case nodes.ScanJson():
-            return scans.from_json(node.path, node.connection, node.options)
 
 
 def _compile_tree(  # ruff: ignore[too-many-statements]
@@ -312,6 +233,85 @@ def _compile_tree(  # ruff: ignore[too-many-statements]
         case _:
             msg = f"Unsupported node type: {type(node)}"
             return Err(CompilationError(msg))
+
+
+def compile_plan(node: nodes.Node, *, optimize: bool = True) -> CompiledPlan:
+    root = optimize_nodes(node) if optimize else node
+    return _compile_scan(root)
+
+
+def _compile_scan(node: nodes.Node) -> CompiledPlan:
+    """Compile a scan node into a CompiledPlan containing the SQL AST, output schema, and source relations.
+
+    We recursively descend the logical plan tree.
+
+    Conceptually:
+
+        ```text
+        `_compile_scan(node)`
+        | // Call _compile_scan on the inner node until we find a scan node
+        ---->   `_compile_scan(node.inner)`
+                |// Re-match on LogicalNode, so it will again call _compile_scan on its inner node
+                |// Found the root scan node
+                ---->`_compile_scan(node.inner)`
+                    |
+                // Call `_compile_tree` on the way back up, combining sources from child nodes
+                `return CompiledPlan(ast, schema, sources)`
+                |
+            // Combine the compiled source with the current node to produce a new CompiledPlan
+            `return _compile_tree(ast, schema, node)`
+            |
+        // Return the final compiled plan for the root node.
+        `return CompiledPlan(ast, schema, sources)`
+        ```
+
+    Returns:
+        CompiledPlan: A named tuple containing the compiled SQL AST, output schema, and source relations.
+    """
+    match node:
+        case nodes.LogicalNode():
+            compiled_src = _compile_scan(node.inner)
+            compiled_node = compiled_src.ast.pipe(
+                _compile_tree, compiled_src.schema, node
+            ).unwrap()
+            sources = compiled_src.sources.union(compiled_node.sources)
+            return CompiledPlan(compiled_node.ast, compiled_node.schema, sources)
+        case nodes.BaseScan():
+            source = _resolve_scan(node).set_alias()  # pyright: ignore[reportArgumentType]
+            ast = exp.select(exp.Star()).from_(exp.to_table(source.identity))
+            return CompiledPlan(
+                ast, source.schema, Dict([(source.identity, source.relation)])
+            )
+
+
+def _resolve_scan(node: nodes.Scan) -> scans.ScanResult:
+    match node:
+        case nodes.ScanInMemory():
+            match node.data:
+                case None:
+                    return scans.from_dict({Marker.TEMP: ()})
+                case DuckDBPyRelation():
+                    return scans.from_query(node.data)
+                case Mapping():
+                    return scans.from_dict(node.data)
+                case NPArrayLike():
+                    return scans.from_numpy(node.data, orient=node.orient)
+                case IntoPlDataFrame() | IntoPlLazyFrame():
+                    return scans.from_polars(node.data)
+                case IntoArrowStream() | IntoArrowArray():
+                    return scans.from_arrow(node.data)
+                case Sequence():
+                    return scans.from_records(node.data, orient=node.orient)
+        case nodes.ScanTable():
+            return scans.from_table(node.table)
+        case nodes.ScanTableFunction():
+            return scans.from_table_function(node.function)
+        case nodes.ScanCSV():
+            return scans.from_csv(node.path, node.connection, node.options)
+        case nodes.ScanParquet():
+            return scans.from_parquet(node.path, node.connection, node.options)
+        case nodes.ScanJson():
+            return scans.from_json(node.path, node.connection, node.options)
 
 
 def _apply_filter_clause(src_ast: exp.Select, predicate: exp.Condition) -> exp.Select:

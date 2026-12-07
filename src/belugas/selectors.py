@@ -34,6 +34,14 @@ class Selector(Expr):  # pyright: ignore[reportUninitializedInstanceVariable]
         return self.aliaser.resolver
 
     @overload
+    def __or__(self, other: Self) -> Self: ...
+    @overload
+    def __or__(self, other: IntoExpr) -> Expr: ...
+    @override
+    def __or__(self, other: IntoExpr) -> Self | Expr:
+        return self.union(other)
+
+    @overload
     def union(self, other: Self) -> Self: ...
     @overload
     def union(self, other: IntoExpr) -> Expr: ...
@@ -45,12 +53,12 @@ class Selector(Expr):  # pyright: ignore[reportUninitializedInstanceVariable]
                 return super().__or__(other)
 
     @overload
-    def __or__(self, other: Self) -> Self: ...
+    def __and__(self, other: Self) -> Self: ...
     @overload
-    def __or__(self, other: IntoExpr) -> Expr: ...
+    def __and__(self, other: IntoExpr) -> Expr: ...
     @override
-    def __or__(self, other: IntoExpr) -> Self | Expr:
-        return self.union(other)
+    def __and__(self, other: IntoExpr) -> Self | Expr:
+        return self.intersection(other)
 
     @overload
     def intersection(self, other: Self) -> Self: ...
@@ -64,12 +72,12 @@ class Selector(Expr):  # pyright: ignore[reportUninitializedInstanceVariable]
                 return super().__and__(other)
 
     @overload
-    def __and__(self, other: Self) -> Self: ...
+    def __sub__(self, other: Self) -> Self: ...
     @overload
-    def __and__(self, other: IntoExpr) -> Expr: ...
+    def __sub__(self, other: IntoExpr) -> Expr: ...
     @override
-    def __and__(self, other: IntoExpr) -> Self | Expr:
-        return self.intersection(other)
+    def __sub__(self, other: IntoExpr) -> Self | Expr:
+        return self.difference(other)
 
     @overload
     def difference(self, other: Self) -> Self: ...
@@ -81,14 +89,6 @@ class Selector(Expr):  # pyright: ignore[reportUninitializedInstanceVariable]
                 return self._resolver.difference(other._resolver).into_selector()
             case _:
                 return super().__sub__(other)
-
-    @overload
-    def __sub__(self, other: Self) -> Self: ...
-    @overload
-    def __sub__(self, other: IntoExpr) -> Expr: ...
-    @override
-    def __sub__(self, other: IntoExpr) -> Self | Expr:
-        return self.difference(other)
 
     @override
     def __invert__(self) -> Selector:

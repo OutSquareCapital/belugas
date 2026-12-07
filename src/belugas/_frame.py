@@ -65,32 +65,6 @@ class LazyFrame(CoreHandler[nodes.Node]):
                 node = nodes.ScanInMemory(option(connection), data, orient)
                 self._inner = node
 
-    @override
-    def _cls(self, value: nodes.Node) -> Self:
-        cls = self.__class__
-        out = cls.__new__(cls)
-        out._inner = value
-        return out
-
-    def _collect(self) -> scans.ScanResult:
-        compiled = compile_plan(self._inner)
-
-        return compiled.ast.pipe(scans.run_query, compiled.sources)
-
-    def _iter_slct(self, func: Callable[[Expr], Expr]) -> Self:
-        return self._cls(nodes.SelectAll(self._inner, func))
-
-    @overload
-    def _into_pl(self, *, lazy: Literal[True]) -> pl.LazyFrame: ...
-    @overload
-    def _into_pl(self, *, lazy: Literal[False]) -> pl.DataFrame: ...
-    def _into_pl(self, *, lazy: bool) -> pl.LazyFrame | pl.DataFrame:
-        res = self._collect()
-        df: pl.DataFrame | pl.LazyFrame = res.relation.pl(lazy=lazy)  # pyright: ignore[reportAny]
-        if Marker.TEMP in res.schema:
-            return df.drop(Marker.TEMP)
-        return df
-
     def lazy(self) -> pl.LazyFrame:
         """Get a Polars LazyFrame.
 
@@ -126,6 +100,17 @@ class LazyFrame(CoreHandler[nodes.Node]):
             pl.DataFrame: A Polars DataFrame representing the query result.
         """
         return self._into_pl(lazy=False)
+
+    @overload
+    def _into_pl(self, *, lazy: Literal[True]) -> pl.LazyFrame: ...
+    @overload
+    def _into_pl(self, *, lazy: Literal[False]) -> pl.DataFrame: ...
+    def _into_pl(self, *, lazy: bool) -> pl.LazyFrame | pl.DataFrame:
+        res = self._collect()
+        df: pl.DataFrame | pl.LazyFrame = res.relation.pl(lazy=lazy)  # pyright: ignore[reportAny]
+        if Marker.TEMP in res.schema:
+            return df.drop(Marker.TEMP)
+        return df
 
     def select(
         self,
@@ -238,81 +223,6 @@ class LazyFrame(CoreHandler[nodes.Node]):
             nodes.GroupByAll(self._inner, exprs, more_exprs, Dict(named_exprs))
         )
 
-    def sort(
-        self,
-        by: TryIter[IntoExpr],
-        *more_by: IntoExpr,
-        descending: DescConds = False,
-        nulls_last: TrySeq[bool] = None,
-    ) -> Self:
-        """Sort by columns.
-
-        Args:
-            by (TryIter[IntoExpr]): Columns to sort by.
-            *more_by (IntoExpr): Additional columns to sort by.
-            descending (TrySeq[bool]): Whether to sort in descending order.
-            nulls_last (TrySeq[bool]): Whether to place nulls last.
-
-        Returns:
-            Self: A new LazyFrame with the sorted rows.
-        """
-        return self._cls(nodes.Sort(self._inner, by, more_by, descending, nulls_last))
-
-    def limit(self, n: int) -> Self:
-        """Limit the number of rows.
-
-        Args:
-            n (int): The number of rows to limit.
-
-        Returns:
-            Self: A new LazyFrame with the limited rows.
-        """
-        return self._cls(nodes.Limit(self._inner, n))
-
-    def head(self, n: int = 5) -> Self:
-        """Get the first n rows.
-
-        Args:
-            n (int): The number of rows to retrieve.
-
-        Returns:
-            Self: A new LazyFrame with the first n rows.
-        """
-        return self.limit(n)
-
-    def slice(self, offset: int, length: int | None = None) -> Self:
-        """Get a slice of rows.
-
-        Args:
-            offset (int): The starting index of the slice.
-            length (int | None): The number of rows to include in the slice.
-
-        Returns:
-            Self: A new LazyFrame with the sliced rows.
-        """
-        return self._cls(nodes.Slice(self._inner, option(length), offset))
-
-    def tail(self, n: int = 5) -> Self:
-        """Get the last n rows.
-
-        Args:
-            n (int): The number of rows to retrieve.
-
-        Returns:
-            Self: A new LazyFrame with the last n rows.
-
-        Raises:
-            ValueError: If n is negative.
-        """
-        match n:
-            case val if val < 0:
-                msg = "`n` must be greater than or equal to 0"
-                raise ValueError(msg)
-            case 0:
-                return self.limit(0)
-            case _:
-                return self.slice(-n)
-
     def drop(
         self, columns: TryIter[IntoExprColumn] = None, *more_columns: IntoExprColumn
     ) -> Self:
@@ -411,6 +321,17 @@ class LazyFrame(CoreHandler[nodes.Node]):
         """
         return self.head(1)
 
+    def head(self, n: int = 5) -> Self:
+        """Get the first n rows.
+
+        Args:
+            n (int): The number of rows to retrieve.
+
+        Returns:
+            Self: A new LazyFrame with the first n rows.
+        """
+        return self.limit(n)
+
     def last(self) -> Self:
         """Get the last row.
 
@@ -418,6 +339,50 @@ class LazyFrame(CoreHandler[nodes.Node]):
             Self: A new LazyFrame with the last row.
         """
         return self.tail(1)
+
+    def tail(self, n: int = 5) -> Self:
+        """Get the last n rows.
+
+        Args:
+            n (int): The number of rows to retrieve.
+
+        Returns:
+            Self: A new LazyFrame with the last n rows.
+
+        Raises:
+            ValueError: If n is negative.
+        """
+        match n:
+            case val if val < 0:
+                msg = "`n` must be greater than or equal to 0"
+                raise ValueError(msg)
+            case 0:
+                return self.limit(0)
+            case _:
+                return self.slice(-n)
+
+    def limit(self, n: int) -> Self:
+        """Limit the number of rows.
+
+        Args:
+            n (int): The number of rows to limit.
+
+        Returns:
+            Self: A new LazyFrame with the limited rows.
+        """
+        return self._cls(nodes.Limit(self._inner, n))
+
+    def slice(self, offset: int, length: int | None = None) -> Self:
+        """Get a slice of rows.
+
+        Args:
+            offset (int): The starting index of the slice.
+            length (int | None): The number of rows to include in the slice.
+
+        Returns:
+            Self: A new LazyFrame with the sliced rows.
+        """
+        return self._cls(nodes.Slice(self._inner, option(length), offset))
 
     def count(self) -> Self:
         """Return the count of each column."""
@@ -546,6 +511,9 @@ class LazyFrame(CoreHandler[nodes.Node]):
             Self: A new LazyFrame with shifted values.
         """
         return self._iter_slct(lambda c: c.shift(n).coalesce(fill_value))
+
+    def _iter_slct(self, func: Callable[[Expr], Expr]) -> Self:
+        return self._cls(nodes.SelectAll(self._inner, func))
 
     def clone(self) -> Self:
         """Create a copy of the LazyFrame.
@@ -777,18 +745,6 @@ class LazyFrame(CoreHandler[nodes.Node]):
             nodes.Unpivot(self._inner, on, index, variable_name, value_name, order_by)
         )
 
-    def with_row_index(self, name: str = "index", *, order_by: TryIter[str]) -> Self:
-        """Insert row index based on order_by.
-
-        Args:
-            name (str): The name of the new index column.
-            order_by (TrySeq[str]): Columns to order by for row numbering.
-
-        Returns:
-            Self: A new LazyFrame with the row index added.
-        """
-        return self._cls(nodes.WithRowIndex(self._inner, name, order_by))
-
     def top_k(
         self, k: int, by: TryIter[IntoExpr], *, reverse: DescConds = False
     ) -> Self:
@@ -808,6 +764,26 @@ class LazyFrame(CoreHandler[nodes.Node]):
     ) -> Self:
         """Return bottom k rows by column(s)."""
         return self.sort(by, descending=reverse).head(k)
+
+    def sort(
+        self,
+        by: TryIter[IntoExpr],
+        *more_by: IntoExpr,
+        descending: DescConds = False,
+        nulls_last: TrySeq[bool] = None,
+    ) -> Self:
+        """Sort by columns.
+
+        Args:
+            by (TryIter[IntoExpr]): Columns to sort by.
+            *more_by (IntoExpr): Additional columns to sort by.
+            descending (TrySeq[bool]): Whether to sort in descending order.
+            nulls_last (TrySeq[bool]): Whether to place nulls last.
+
+        Returns:
+            Self: A new LazyFrame with the sorted rows.
+        """
+        return self._cls(nodes.Sort(self._inner, by, more_by, descending, nulls_last))
 
     def cast(self, dtypes: Mapping[str, dt.DataType] | dt.DataType) -> Self:
         """Cast columns to specified dtypes.
@@ -907,6 +883,25 @@ class LazyFrame(CoreHandler[nodes.Node]):
             .drop(Marker.TEMP)
         )
 
+    def with_row_index(self, name: str = "index", *, order_by: TryIter[str]) -> Self:
+        """Insert row index based on order_by.
+
+        Args:
+            name (str): The name of the new index column.
+            order_by (TrySeq[str]): Columns to order by for row numbering.
+
+        Returns:
+            Self: A new LazyFrame with the row index added.
+        """
+        return self._cls(nodes.WithRowIndex(self._inner, name, order_by))
+
+    @override
+    def _cls(self, value: nodes.Node) -> Self:
+        cls = self.__class__
+        out = cls.__new__(cls)
+        out._inner = value
+        return out
+
     def fetch_all(self) -> Vec[tuple[Any, ...]]:  # pyright: ignore[reportExplicitAny]
         return Vec(self._collect().relation.fetchall())
 
@@ -929,6 +924,11 @@ class LazyFrame(CoreHandler[nodes.Node]):
     @property
     def shape(self) -> tuple[int, int]:
         return self._collect().relation.shape
+
+    def _collect(self) -> scans.ScanResult:
+        compiled = compile_plan(self._inner)
+
+        return compiled.ast.pipe(scans.run_query, compiled.sources)
 
     @property
     def height(self) -> int:

@@ -134,11 +134,6 @@ class QueryTree:
 
     query: nodes.Node
 
-    def logical(self, *, optimized: bool = True) -> exp.Select:
-        from ._plan import compile_plan
-
-        return compile_plan(self.query, optimize=optimized).ast
-
     def show(
         self,
         theme: Themes = "github-dark",
@@ -180,6 +175,11 @@ class QueryTree:
             pad=pad,
             identify=True,
         )
+
+    def logical(self, *, optimized: bool = True) -> exp.Select:
+        from ._plan import compile_plan
+
+        return compile_plan(self.query, optimize=optimized).ast
 
 
 def sql_tree(query: str, theme: Themes = "github-dark") -> Syntax:

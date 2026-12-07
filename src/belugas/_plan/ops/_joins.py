@@ -156,10 +156,6 @@ class JoinBuilder:
 
         return col(name, table=Tables.LHS)
 
-    @staticmethod
-    def rhs(name: str) -> Expr:
-        return col(name, table=Tables.RHS)
-
     def for_inner_left(self, name: str) -> Option[Expr]:
         match (name in self.left, name in self.right):
             case (_, True):
@@ -183,6 +179,10 @@ class JoinBuilder:
 
     def _aliased(self, name: str) -> Expr:
         return self.rhs(name).alias(f"{name}{self.suffix}")
+
+    @staticmethod
+    def rhs(name: str) -> Expr:
+        return col(name, table=Tables.RHS)
 
     def get_join_cols_cross(self) -> PyoIterator[exp.Expr]:
         return (

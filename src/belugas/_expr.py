@@ -200,45 +200,6 @@ class Expr(Fns):
 
         return expr_tree(self.inner)
 
-    @classmethod
-    def new(cls, value: IntoExpr, *, as_col: bool = False) -> Self:
-        """Convert a value to a `Expr`.
-
-        Args:
-            value (IntoExpr): The value to convert.
-            as_col (bool): Whether to treat `str` values as column names (default: `False`).
-
-        Returns:
-            Expr
-        """
-        return cls(into_expr(value, as_col=as_col))
-
-    @override
-    def _cls(self, value: exp.Expr) -> Self:
-        return self.__class__(value, self.aliaser)
-
-    def _rolling_agg(
-        self,
-        agg: Callable[[Expr], Expr],
-        window_size: int,
-        min_samples: int | None,
-        *,
-        center: bool,
-    ) -> Self:
-        from ._when import when
-
-        spec = BoundsValues.rolling(window_size, center=center)
-
-        def _clause(e: Expr) -> Expr:
-            return e.inner.pipe(rolling_agg, Marker.TEMP, spec).pipe(Expr)
-
-        return (
-            when(self.count().pipe(_clause).ge(min_samples or window_size))
-            .then(self.pipe(agg).pipe(_clause))
-            .otherwise(None)
-            .inner.pipe(self._cls)
-        )
-
     def rolling_max(
         self,
         window_size: int,
@@ -343,71 +304,39 @@ class Expr(Fns):
             lambda expr: expr.var(ddof), window_size, min_samples, center=center
         )
 
-    def _build_op[T: exp.Binary](
-        self, op: type[T], left: exp.Expr, right: exp.Expr
+    def _rolling_agg(
+        self,
+        agg: Callable[[Expr], Expr],
+        window_size: int,
+        min_samples: int | None,
+        *,
+        center: bool,
     ) -> Self:
+        from ._when import when
 
-        def _cols_op(expr: exp.Expr) -> exp.Expr:
-            match expr:
-                case exp.Star():
-                    return exp.Columns(this=expr)
-                case _:
-                    return expr
+        spec = BoundsValues.rolling(window_size, center=center)
 
-        expr = exp.Paren(this=op(this=_cols_op(left), expression=_cols_op(right)))
-        return self._cls(expr)
+        def _clause(e: Expr) -> Expr:
+            return e.inner.pipe(rolling_agg, Marker.TEMP, spec).pipe(Expr)
 
-    def _binop[T: exp.Binary](self, op: type[T], other: IntoExpr) -> Self:
-        return self._build_op(op, self.inner, into_expr(other))
-
-    def _rbinop[T: exp.Binary](self, op: type[T], other: IntoExpr) -> Self:
-        return self._build_op(op, into_expr(other), self.inner).alias(Marker.LITERAL)
-
-    def __add__(self, other: IntoExpr) -> Self:
-        return self._binop(exp.Add, other)
-
-    def add(self, other: IntoExpr) -> Self:
-        return self.__add__(other)
-
-    def __and__(self, other: IntoExpr) -> Self:
-        return self._binop(exp.And, other)
+        return (
+            when(self.count().pipe(_clause).ge(min_samples or window_size))
+            .then(self.pipe(agg).pipe(_clause))
+            .otherwise(None)
+            .inner.pipe(self._cls)
+        )
 
     def and_(self, other: IntoExpr) -> Self:
         return self.__and__(other)
 
-    def __truediv__(self, other: IntoExpr) -> Self:
-        return self._binop(exp.Div, other)
-
-    def truediv(self, other: IntoExpr) -> Self:
-        return self.__truediv__(other)
-
-    @override
-    def __eq__(self, other: IntoExpr) -> Self:  # pyright: ignore[reportIncompatibleMethodOverride]
-        return self._binop(exp.EQ, other)
-
-    def eq(self, other: IntoExpr) -> Self:
-        return self.__eq__(other)
-
-    def _floordiv_op(self, left: exp.Expr, right: exp.Expr) -> Self:
-        return self._build_op(exp.Div, left, right).floor()
-
-    def __floordiv__(self, other: IntoExpr) -> Self:
-        return self._floordiv_op(self.inner, into_expr(other))
+    def __and__(self, other: IntoExpr) -> Self:
+        return self._binop(exp.And, other)
 
     def floordiv(self, other: IntoExpr) -> Self:
         return self.__floordiv__(other)
 
-    def __ge__(self, other: IntoExpr) -> Self:
-        return self._binop(exp.GTE, other)
-
-    def ge(self, other: IntoExpr) -> Self:
-        return self.__ge__(other)
-
-    def __gt__(self, other: IntoExpr) -> Self:
-        return self._binop(exp.GT, other)
-
-    def gt(self, other: IntoExpr) -> Self:
-        return self.__gt__(other)
+    def __floordiv__(self, other: IntoExpr) -> Self:
+        return self._floordiv_op(self.inner, into_expr(other))
 
     def __invert__(self) -> Self:
         return self.not_()
@@ -415,112 +344,94 @@ class Expr(Fns):
     def not_(self) -> Self:
         return self._cls(exp.Not(this=self.inner))
 
-    def __le__(self, other: IntoExpr) -> Self:
-        return self._binop(exp.LTE, other)
-
-    def le(self, other: IntoExpr) -> Self:
-        return self.__le__(other)
-
-    def __lt__(self, other: IntoExpr) -> Self:
-        return self._binop(exp.LT, other)
-
-    def lt(self, other: IntoExpr) -> Self:
-        return self.__lt__(other)
-
     def __mod__(self, other: IntoExprColumn | Decimal | float) -> Self:
         return self.mod(other)
 
-    def __mul__(self, other: IntoExpr) -> Self:
-        return self._binop(exp.Mul, other)
-
-    def mul(self, other: IntoExpr) -> Self:
-        return self.__mul__(other)
+    def ne(self, other: IntoExpr) -> Self:
+        return self.__ne__(other)
 
     @override
     def __ne__(self, other: IntoExpr) -> Self:  # pyright: ignore[reportIncompatibleMethodOverride]
         return self._binop(exp.NEQ, other)
 
-    def ne(self, other: IntoExpr) -> Self:
-        return self.__ne__(other)
+    def neg(self) -> Self:
+        return self.__neg__()
 
     def __neg__(self) -> Self:
         return self._cls(exp.Neg(this=self.inner))
 
-    def neg(self) -> Self:
-        return self.__neg__()
+    def or_(self, other: IntoExpr) -> Self:
+        return self.__or__(other)
 
     def __or__(self, other: IntoExpr) -> Self:
         return self._binop(exp.Or, other)
 
-    def or_(self, other: IntoExpr) -> Self:
-        return self.__or__(other)
-
     def __pow__(self, other: IntoExprColumn | float) -> Self:
         return self.pow(other)
-
-    def __radd__(self, other: IntoExpr) -> Self:
-        return self._rbinop(exp.Add, other)
 
     def radd(self, other: IntoExpr) -> Self:
         return self.__radd__(other)
 
-    def __rand__(self, other: IntoExpr) -> Self:
-        return self._rbinop(exp.And, other)
+    def __radd__(self, other: IntoExpr) -> Self:
+        return self._rbinop(exp.Add, other)
 
     def rand(self, other: IntoExpr) -> Self:
         return self.__rand__(other)
 
-    def __rfloordiv__(self, other: IntoExpr) -> Self:
-        return self._floordiv_op(into_expr(other), self.inner).alias(Marker.LITERAL)
+    def __rand__(self, other: IntoExpr) -> Self:
+        return self._rbinop(exp.And, other)
 
     def rfloordiv(self, other: IntoExpr) -> Self:
         return self.__rfloordiv__(other)
 
-    def __rmod__(self, other: IntoExpr) -> Self:
-        return self.new(other).fmod(self.inner).alias(Marker.LITERAL)
+    def __rfloordiv__(self, other: IntoExpr) -> Self:
+        return self._floordiv_op(into_expr(other), self.inner).alias(Marker.LITERAL)
+
+    def _floordiv_op(self, left: exp.Expr, right: exp.Expr) -> Self:
+        return self._build_op(exp.Div, left, right).floor()
 
     def rmod(self, other: IntoExpr) -> Self:
         return self.__rmod__(other)
 
-    def __rmul__(self, other: IntoExpr) -> Self:
-        return self._rbinop(exp.Mul, other)
+    def __rmod__(self, other: IntoExpr) -> Self:
+        return self.new(other).fmod(self.inner).alias(Marker.LITERAL)
 
     def rmul(self, other: IntoExpr) -> Self:
         return self.__rmul__(other)
 
-    def __ror__(self, other: IntoExpr) -> Self:
-        return self._rbinop(exp.Or, other)
+    def __rmul__(self, other: IntoExpr) -> Self:
+        return self._rbinop(exp.Mul, other)
 
     def ror(self, other: IntoExpr) -> Self:
         return self.__ror__(other)
 
-    def __rpow__(self, other: IntoExpr) -> Self:
-        return self._rbinop(exp.Pow, other)
+    def __ror__(self, other: IntoExpr) -> Self:
+        return self._rbinop(exp.Or, other)
 
     def rpow(self, other: IntoExpr) -> Self:
         return self.__rpow__(other)
 
-    def __rsub__(self, other: IntoExpr) -> Self:
-        return self._rbinop(exp.Sub, other)
+    def __rpow__(self, other: IntoExpr) -> Self:
+        return self._rbinop(exp.Pow, other)
 
     def rsub(self, other: IntoExpr) -> Self:
         return self.__rsub__(other)
 
-    def __rtruediv__(self, other: IntoExpr) -> Self:
-        return self._rbinop(exp.Div, other)
+    def __rsub__(self, other: IntoExpr) -> Self:
+        return self._rbinop(exp.Sub, other)
 
     def rtruediv(self, other: IntoExpr) -> Self:
         return self.__rtruediv__(other)
 
-    def __sub__(self, other: IntoExpr) -> Self:
-        return self._binop(exp.Sub, other)
+    def __rtruediv__(self, other: IntoExpr) -> Self:
+        return self._rbinop(exp.Div, other)
+
+    def _rbinop[T: exp.Binary](self, op: type[T], other: IntoExpr) -> Self:
+        return self._build_op(op, into_expr(other), self.inner).alias(Marker.LITERAL)
 
     @override
     def __hash__(self) -> int:
         return hash(self.inner.output_name)
-
-    def sub(self, other: IntoExpr) -> Self:
-        return self.__sub__(other)
 
     def alias(self, name: str) -> Self:
         expr = exp.Alias(this=self.inner.unalias(), alias=exp.to_identifier(name))
@@ -568,18 +479,15 @@ class Expr(Fns):
                 expr.set("nulls_first", value=True)
         return self._cls(expr)
 
+    def is_not_in(self, args: TryIter[IntoExpr], *more_args: IntoExpr) -> Self:
+        return self._cls(exp.Not(this=self.is_in(args, *more_args).inner))
+
     def is_in(self, args: TryIter[IntoExpr], *more_args: IntoExpr) -> Self:
         exprs = try_iter(args).chain(more_args).collect(into_expr_list)
         return self._cls(exp.In(this=self.inner, expressions=exprs))
 
-    def is_not_in(self, args: TryIter[IntoExpr], *more_args: IntoExpr) -> Self:
-        return self._cls(exp.Not(this=self.is_in(args, *more_args).inner))
-
     def is_not_null(self) -> Self:
         return self._cls(exp.Not(this=self.is_null().inner))
-
-    def is_null(self) -> Self:
-        return self._cls(exp.Is(this=self.inner, expression=exp.Null()))
 
     def show(self) -> None:
         print(self.inner.sql(dialect="duckdb", identify=True))
@@ -759,16 +667,16 @@ class Expr(Fns):
             case _:
                 return self.stddev_samp()
 
-    def kurtosis_fisher(self, *, bias: bool = True) -> Self:
-        if bias:
-            return self.kurtosis_pop()
-        return self.kurtosis_samp()
-
     def kurtosis(self, *, fisher: bool = True, bias: bool = True) -> Self:
         base = self.kurtosis_fisher(bias=bias)
         if fisher:
             return base
         return base.add(3)
+
+    def kurtosis_fisher(self, *, bias: bool = True) -> Self:
+        if bias:
+            return self.kurtosis_pop()
+        return self.kurtosis_samp()
 
     def skew(self, *, bias: bool) -> Self:
         adjusted = self.skewness()
@@ -777,15 +685,6 @@ class Expr(Fns):
         n = self.count()
         factor = n.sub(2).truediv(n.mul(n.sub(1)).sqrt())
         return adjusted.mul(factor)
-
-    def shift(self, n: int = 1) -> Self:
-        match n:
-            case 0:
-                return self
-            case n_val if n_val > 0:
-                return self.lag(n_val, None).window()
-            case _:
-                return self.lead(-n, None).window()
 
     def round(self, decimals: int, mode: RoundMode) -> Self:
         match mode:
@@ -811,6 +710,30 @@ class Expr(Fns):
                 return self.gt(lower_bound).and_(self.le(upper_bound))
             case "none":
                 return self.gt(lower_bound).and_(self.lt(upper_bound))
+
+    def ge(self, other: IntoExpr) -> Self:
+        return self.__ge__(other)
+
+    def __ge__(self, other: IntoExpr) -> Self:
+        return self._binop(exp.GTE, other)
+
+    def le(self, other: IntoExpr) -> Self:
+        return self.__le__(other)
+
+    def __le__(self, other: IntoExpr) -> Self:
+        return self._binop(exp.LTE, other)
+
+    def lt(self, other: IntoExpr) -> Self:
+        return self.__lt__(other)
+
+    def __lt__(self, other: IntoExpr) -> Self:
+        return self._binop(exp.LT, other)
+
+    def gt(self, other: IntoExpr) -> Self:
+        return self.__gt__(other)
+
+    def __gt__(self, other: IntoExpr) -> Self:
+        return self._binop(exp.GT, other)
 
     def clip(self, lower_bound: IntoExpr = None, upper_bound: IntoExpr = None) -> Self:
         match (lower_bound, upper_bound):
@@ -846,6 +769,21 @@ class Expr(Fns):
     def pct_change(self, n: int = 1) -> Self:
         return self.truediv(self.shift(n)).sub(1)
 
+    def truediv(self, other: IntoExpr) -> Self:
+        return self.__truediv__(other)
+
+    def __truediv__(self, other: IntoExpr) -> Self:
+        return self._binop(exp.Div, other)
+
+    def shift(self, n: int = 1) -> Self:
+        match n:
+            case 0:
+                return self
+            case n_val if n_val > 0:
+                return self.lag(n_val, None).window()
+            case _:
+                return self.lead(-n, None).window()
+
     def n_unique(self) -> Self:
         """Count distinct values.
 
@@ -864,6 +802,9 @@ class Expr(Fns):
             Self: A boolean expression indicating whether the expression contains nulls.
         """
         return self.is_null().any()
+
+    def is_null(self) -> Self:
+        return self._cls(exp.Is(this=self.inner, expression=exp.Null()))
 
     def repeat_by(self, by: IntoExprColumn | int) -> Self:
         """Repeat values by count, returning a list.
@@ -896,6 +837,13 @@ class Expr(Fns):
             .inner
         )
 
+    def eq(self, other: IntoExpr) -> Self:
+        return self.__eq__(other)
+
+    @override
+    def __eq__(self, other: IntoExpr) -> Self:  # pyright: ignore[reportIncompatibleMethodOverride]
+        return self._binop(exp.EQ, other)
+
     def is_close(
         self,
         other: IntoExpr,
@@ -924,6 +872,12 @@ class Expr(Fns):
             .alias(self.inner.output_name)
             .inner
         )
+
+    def sub(self, other: IntoExpr) -> Self:
+        return self.__sub__(other)
+
+    def __sub__(self, other: IntoExpr) -> Self:
+        return self._binop(exp.Sub, other)
 
     def is_first_distinct(self) -> Self:
         """Check if value is first occurrence.
@@ -1029,6 +983,12 @@ class Expr(Fns):
         else:
             expr = self.mul(self.ln().neg()).sum()
         return expr.truediv(lit(base).ln())
+
+    def mul(self, other: IntoExpr) -> Self:
+        return self.__mul__(other)
+
+    def __mul__(self, other: IntoExpr) -> Self:
+        return self._binop(exp.Mul, other)
 
     def log(self, x: IntoExprColumn | float | None = None) -> Self:
         """Computes the logarithm of x to base b.
@@ -1166,13 +1126,18 @@ class Expr(Fns):
             .unwrap_or_else(lambda: expr(partition_exprs))
         )
 
-    def dense_rank(self) -> Self:
-        """The rank of the current row without gaps; this function counts peer groups.
+    @classmethod
+    def new(cls, value: IntoExpr, *, as_col: bool = False) -> Self:
+        """Convert a value to a `Expr`.
+
+        Args:
+            value (IntoExpr): The value to convert.
+            as_col (bool): Whether to treat `str` values as column names (default: `False`).
 
         Returns:
-            Self
+            Expr
         """
-        return self._cls(exp.DenseRank())
+        return cls(into_expr(value, as_col=as_col))
 
     def cume_dist(
         self,
@@ -1262,6 +1227,14 @@ class Expr(Fns):
             case "ordinal":
                 return self.row_number().pipe(_over)
 
+    def dense_rank(self) -> Self:
+        """The rank of the current row without gaps; this function counts peer groups.
+
+        Returns:
+            Self
+        """
+        return self._cls(exp.DenseRank())
+
     # TODO: handle this correctly
     def row_number(
         self,
@@ -1325,6 +1298,29 @@ class Expr(Fns):
             Self
         """
         return self.add(1).ln()
+
+    def add(self, other: IntoExpr) -> Self:
+        return self.__add__(other)
+
+    def __add__(self, other: IntoExpr) -> Self:
+        return self._binop(exp.Add, other)
+
+    def _binop[T: exp.Binary](self, op: type[T], other: IntoExpr) -> Self:
+        return self._build_op(op, self.inner, into_expr(other))
+
+    def _build_op[T: exp.Binary](
+        self, op: type[T], left: exp.Expr, right: exp.Expr
+    ) -> Self:
+
+        def _cols_op(expr: exp.Expr) -> exp.Expr:
+            match expr:
+                case exp.Star():
+                    return exp.Columns(this=expr)
+                case _:
+                    return expr
+
+        expr = exp.Paren(this=op(this=_cols_op(left), expression=_cols_op(right)))
+        return self._cls(expr)
 
     def is_not_nan(self) -> Self:
         """Check if value is not NaN.
@@ -1475,3 +1471,7 @@ class Expr(Fns):
             Self
         """
         return self._cls(func("MIN_BY", self.inner, into_expr(by, as_col=True), col2))
+
+    @override
+    def _cls(self, value: exp.Expr) -> Self:
+        return self.__class__(value, self.aliaser)

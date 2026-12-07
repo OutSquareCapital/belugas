@@ -96,17 +96,17 @@ def assert_eq_eager(bl_expr: bl.Expr, polars_expr: pl.Expr) -> None:
     _assert(df.with_columns(polars_expr), sample_bl().with_columns(bl_expr).collect())
 
 
-def assert_empty(bl_lf: bl.LazyFrame) -> None:
-    """DuckDB keeps the source height on an empty selection, Polars returns a 0x0 frame."""
-    assert bl_lf.width == 0
-
-
 def assert_empty_select(bl_expr: bl.Expr, polars_expr: pl.Expr) -> None:
     assert_empty(sample_bl().select(bl_expr))
     _assert(
         sample_lf().with_columns(polars_expr),
         sample_bl().with_columns(bl_expr).collect(),
     )
+
+
+def assert_empty(bl_lf: bl.LazyFrame) -> None:
+    """DuckDB keeps the source height on an empty selection, Polars returns a 0x0 frame."""
+    assert bl_lf.width == 0
 
 
 def assert_lf_eq(polars_lf: pl.LazyFrame, bl_lf: bl.LazyFrame) -> None:

@@ -128,6 +128,14 @@ class ComparisonInfos:
     def has_reference(self) -> bool:
         return self.polars.is_some()
 
+    def to_status(self) -> Status:
+        """Classify the method comparison result.
+
+        Returns:
+            Status: The status of the method comparison.
+        """
+        return self.status().unwrap_or(Status.MISSING)
+
     def status(self) -> Option[Status]:
         match (self.polars, self.belugas_info):
             case (Some(_), Null()):
@@ -146,14 +154,6 @@ class ComparisonInfos:
                 )
             case (Null(), Null()):
                 return NONE
-
-    def to_status(self) -> Status:
-        """Classify the method comparison result.
-
-        Returns:
-            Status: The status of the method comparison.
-        """
-        return self.status().unwrap_or(Status.MISSING)
 
 
 def _mismatch_against(target: MapInfo, other: MapInfo, ignored: Set[str]) -> bool:
@@ -175,15 +175,6 @@ def _mismatch_against(target: MapInfo, other: MapInfo, ignored: Set[str]) -> boo
         )
     )
     return on_params or on_ann
-
-
-def ignored_params_for(class_name: Pql, method_name: str) -> Set[str]:
-    return (
-        IGNORED_PARAMS
-        .get_item(class_name)
-        .and_then(lambda method_map: method_map.get_item(method_name))
-        .unwrap_or_else(lambda: Set(()))
-    )
 
 
 @dataclass(slots=True, init=False)
@@ -237,6 +228,15 @@ class ComparisonResult:
                 ))
             case _:
                 return Iter.once(f"- `{self.method_name}`")
+
+
+def ignored_params_for(class_name: Pql, method_name: str) -> Set[str]:
+    return (
+        IGNORED_PARAMS
+        .get_item(class_name)
+        .and_then(lambda method_map: method_map.get_item(method_name))
+        .unwrap_or_else(lambda: Set(()))
+    )
 
 
 def _get_method_info(cls: object, name: str) -> Option[MethodInfo]:

@@ -20,10 +20,6 @@ def when(predicates: TryIter[IntoExpr], *more_predicates: IntoExpr) -> When:
     return When(_into_pred(predicates, more_predicates))
 
 
-def _into_pred(preds: TryIter[IntoExpr], more_preds: Iterable[IntoExpr]) -> Expr:
-    return try_iter(preds).chain(more_preds).pipe(reduce, function=Expr.and_)
-
-
 @dataclass(slots=True)
 class When:
     _when: Expr
@@ -75,3 +71,7 @@ class ChainedThen(Expr):
         case = self.inner.copy()
         case.set("default", into_expr(statement))
         return Expr(case)
+
+
+def _into_pred(preds: TryIter[IntoExpr], more_preds: Iterable[IntoExpr]) -> Expr:
+    return try_iter(preds).chain(more_preds).pipe(reduce, function=Expr.and_)
