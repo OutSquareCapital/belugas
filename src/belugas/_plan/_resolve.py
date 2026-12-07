@@ -305,7 +305,9 @@ def _resolve_scan(node: nodes.Scan) -> scans.ScanResult:
         case nodes.ScanTable():
             return scans.from_table(node.table)
         case nodes.ScanTableFunction():
-            return scans.from_table_function(node.function)
+            return scans.from_table_function(
+                node.function, node.params, node.connection
+            )
         case nodes.ScanCSV():
             return scans.from_csv(node.path, node.connection, node.options)
         case nodes.ScanParquet():

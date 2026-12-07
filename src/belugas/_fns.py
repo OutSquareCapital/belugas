@@ -535,7 +535,7 @@ class Fns(ExprHandler):
 
         Returns:
             Self
-        """  # ruff: ignore[signature-in-docstring]
+        """
         return self._cls(anon("binom", self.inner, k))
 
     def bit_and(self) -> Self:

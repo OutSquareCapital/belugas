@@ -205,8 +205,26 @@ def from_table(name: str) -> ScanResult:
     return from_query(duckdb.table(name))
 
 
-def from_table_function(name: str, *args: object) -> ScanResult:
-    return from_query(duckdb.table_function(name, *args))
+def from_table_function(
+    name: str, params: Dict[str, PythonLiteral], connection: Option[DuckDBPyConnection]
+) -> ScanResult:
+    conn = _get_conn(connection)
+    rel = params.then(_named_table_function, name, conn).unwrap_or_else(
+        lambda: conn.table_function(name)
+    )
+    return from_query(rel)
+
+
+def _named_table_function(
+    params: Dict[str, PythonLiteral], name: str, conn: DuckDBPyConnection
+) -> DuckDBPyRelation:
+    """Named parameters (`name := value`) can't go through `table_function`, which only accepts positional ones.
+
+    Returns:
+        DuckDBPyRelation
+    """
+    args = params.keys().iter().map(lambda k: f"{k} := ${k}").join(", ")
+    return conn.sql(f"FROM {name}({args})", params=params)
 
 
 def from_parquet(

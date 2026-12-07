@@ -39,14 +39,7 @@ parametrize-values-type = "tuple"
 convention = "google"
 
 [lint.per-file-ignores]
-"src/belugas/_fns.py" = [
-  "builtin-argument-shadowing",
-  "any-type",
-  "boolean-type-hint-positional-argument",
-  "boolean-default-value-positional-argument",
-  "too-many-arguments",
-  "eq-without-hash",
-]
+"src/belugas/_fns.py" = ["builtin-argument-shadowing", "any-type", "boolean-type-hint-positional-argument", "boolean-default-value-positional-argument", "too-many-arguments", "eq-without-hash", "signature-in-docstring"]
 "src/belugas/meta.py" = ["boolean-type-hint-positional-argument"]
 "src/belugas/typing.py" = ["any-type", "undocumented-public-method", "undocumented-magic-method", "bad-dunder-method-name"]
 "t.py" = ["missing-return-type-public-function", "undocumented-public-module", "undocumented-public-class", "undocumented-public-function"]

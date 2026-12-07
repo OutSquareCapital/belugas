@@ -98,10 +98,10 @@ def gen_meta(
     check_only: CheckArg = False,
 ) -> None:
     """Generate DuckDB meta table functions (duckdb_* module-level functions)."""
-    from .meta_generator import run_pipeline
+    from .fn_generator import run_meta_pipeline
 
     console.print("Generating meta table functions...")
-    content = run_pipeline(_Paths.SELF, data_path)
+    content = run_meta_pipeline(_Paths.SELF, data_path)
 
     output.parent.mkdir(parents=True, exist_ok=True)
     res = output.write_text(content, encoding="utf-8")

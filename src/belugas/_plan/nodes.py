@@ -121,6 +121,7 @@ class ScanTable(BaseScan):
 @dataclass(slots=True, repr=False)
 class ScanTableFunction(BaseScan):
     function: str
+    params: Dict[str, PythonLiteral]
 
 
 @dataclass(slots=True, repr=False)

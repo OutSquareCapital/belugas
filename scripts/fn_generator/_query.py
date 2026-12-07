@@ -8,7 +8,7 @@ from pyochain import Iter, Seq
 
 from .._utils import Pql, Typing
 from ._dtypes import DuckDbTypes, FuncTypes
-from ._format import to_func
+from ._format import MethodBuilder
 from ._rules import (
     CONVERTER,
     DK_FUNC_KEYS,
@@ -18,96 +18,186 @@ from ._rules import (
     SHADOWERS,
     SPECIAL_CASES,
 )
-from ._schemas import DuckCols, ParamLens, ParamLists, Params, PyCols
 from ._str_builder import EMPTY_STR, format_kwords
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Callable, Iterable
+
+    from ._schemas import DuckCols, ParamLens, Params, PyCols
 
 
 def run_qry(lf: pl.LazyFrame) -> pl.LazyFrame:
-    py = PyCols()
-    params = Params()
-    dk = DuckCols()
+    builder = MethodBuilder.new()
     return (
         lf
-        .pipe(_filters, dk)
-        .with_columns(
-            dk.parameter_types.list.eval(pl.element().fill_null(DuckDbTypes.ANY)),
-            *dk.parameters.list.len().pipe(
-                lambda expr_len: (
-                    expr_len.alias("sig_param_count"),
-                    expr_len.min().over(dk.function_name).alias("min_params_per_fn"),
-                    expr_len
-                    .min()
-                    .over(dk.function_name, dk.categories, dk.description)
-                    .alias("min_params_per_fn_cat_desc"),
-                )
-            ),
-        )
+        .pipe(_filters, builder.dk)
+        .pipe(_with_param_lens, builder.dk)
         .pipe(
-            lambda lf: lf.join(lf.pipe(_alias_map, dk), on=dk.function_name, how="left")
+            lambda lf: lf.join(
+                lf.pipe(_alias_map, builder.dk), on=builder.dk.function_name, how="left"
+            )
         )
         .pipe(
             lambda lf: lf.join(
-                lf.pipe(_py_name_map, dk, params.lens),
-                on=[dk.function_name, dk.categories, dk.description],
+                lf.pipe(_py_name_map, builder.dk, builder.params.lens),
+                on=[
+                    builder.dk.function_name,
+                    builder.dk.categories,
+                    builder.dk.description,
+                ],
                 how="left",
             )
         )
         .join(
             DK_FUNC_KEYS,
-            left_on=dk.function_name.str.to_uppercase(),
+            left_on=builder.dk.function_name.str.to_uppercase(),
             right_on="glot_name",
             how="left",
         )
         .with_columns(
-            dk.function_name.alias(py.sql_name.meta.output_name()),
-            dk.function_name.replace_strict(
-                RENAME_RULES, default=dk.function_name, return_dtype=pl.String
-            ).alias(py.raw_name.meta.output_name()),
-            _expr_builder(py.glot_name, dk.function_type),
-            _expr_name(py.glot_name, dk.function_name),
+            builder.dk.function_name.alias(builder.py.sql_name.meta.output_name()),
+            builder.dk.function_name.replace_strict(
+                RENAME_RULES, default=builder.dk.function_name, return_dtype=pl.String
+            ).alias(builder.py.raw_name.meta.output_name()),
+            _expr_builder(builder.py.glot_name, builder.dk.function_type),
+            _expr_name(builder.py.glot_name, builder.dk.function_name),
         )
-        .with_columns(dk.categories.pipe(_namespace_specs, py.raw_name))
+        .with_columns(builder.dk.categories.pipe(_namespace_specs, builder.py.raw_name))
         .explode("namespace", empty_as_null=True)
-        .with_columns(_py_name(py.raw_name, py), py.namespace.pipe(_return_type))
+        .with_columns(
+            _py_name(builder.py.raw_name, builder.py),
+            builder.py.namespace.pipe(_return_type),
+        )
+        .pipe(_signatures, _make_type_union, builder)
+        .select(builder.py.namespace, builder.py.name, builder.to_func())
+        .sort(builder.py.namespace, builder.py.name)
+    )
+
+
+def run_meta_qry(lf: pl.LazyFrame) -> pl.LazyFrame:
+    """DuckDB `duckdb_*` table functions, generated as module-level functions.
+
+    All their parameters are named (`name := value`), hence all optional.
+
+    Returns:
+        pl.LazyFrame
+    """
+    meta_prefix = "duckdb_"
+    builder = MethodBuilder.new()
+    return (
+        lf
+        .select(builder.dk.to_dict().keys())
+        .filter(
+            builder.dk.function_type.eq(FuncTypes.TABLE),
+            builder.dk.function_name.str.starts_with(meta_prefix),
+            builder.dk.function_name.ne("duckdb_table_sample"),
+        )
+        .pipe(_with_param_lens, builder.dk)
+        .pipe(
+            lambda lf: lf.join(
+                lf.pipe(_alias_map, builder.dk), on=builder.dk.function_name, how="left"
+            )
+        )
+        .with_columns(
+            pl.lit(0).alias(builder.params.lens.min_params_per_fn.meta.output_name()),
+            builder.dk.function_name.alias(builder.py.sql_name.meta.output_name()),
+            builder.dk.function_name.str.strip_prefix(meta_prefix).alias(
+                builder.py.name.meta.output_name()
+            ),
+            pl.lit(None, dtype=pl.String).alias(
+                builder.py.namespace.meta.output_name()
+            ),
+        )
+        .pipe(_signatures, _plain_type, builder)
+        .select(builder.py.namespace, builder.py.name, builder.to_meta_func())
+        .sort(builder.py.name)
+    )
+
+
+def _with_param_lens(lf: pl.LazyFrame, dk: DuckCols) -> pl.LazyFrame:
+    return lf.with_columns(
+        dk.parameter_types.list.eval(pl.element().fill_null(DuckDbTypes.ANY)),
+        *dk.parameters.list.len().pipe(
+            lambda expr_len: (
+                expr_len.alias("sig_param_count"),
+                expr_len.min().over(dk.function_name).alias("min_params_per_fn"),
+                expr_len
+                .min()
+                .over(dk.function_name, dk.categories, dk.description)
+                .alias("min_params_per_fn_cat_desc"),
+            )
+        ),
+    )
+
+
+def _signatures(
+    lf: pl.LazyFrame, type_union: Callable[[pl.Expr], pl.Expr], builder: MethodBuilder
+) -> pl.LazyFrame:
+    def _longest(expr: pl.Expr) -> pl.Expr:
+        return (
+            expr
+            .sort_by(
+                builder.params.lens.sig_param_count,
+                descending=True,
+                maintain_order=True,
+            )
+            .drop_nulls()
+            .first()
+        )
+
+    return (
+        lf
         .with_row_index("sig_id")
         .explode("parameters", "parameter_types", empty_as_null=True)
         .with_columns(
             pl.int_range(pl.len()).over("sig_id").alias("param_idx"),
-            dk.parameters.pipe(_to_param_names),
-            dk.varargs
+            builder.dk.parameters.pipe(_to_param_names),
+            builder.dk.varargs
             .pipe(_convert_duckdb_type_to_python)
-            .pipe(_make_type_union)
+            .pipe(type_union)
             .alias("py_varargs_type"),
         )
-        .group_by(py.namespace, py.name, params.idx, maintain_order=True)
+        .group_by(
+            builder.py.namespace,
+            builder.py.name,
+            builder.params.idx,
+            maintain_order=True,
+        )
         .agg(
-            pl.all().exclude("parameter_types", "param_names").drop_nulls().first(),
-            params.names
-            .sort_by(params.lens.sig_param_count, descending=True, maintain_order=True)
+            pl
+            .all()
+            .exclude("parameter_types", "param_names", "parameters")
             .drop_nulls()
             .first(),
-            dk.parameter_types.pipe(_into_union),
-            dk.parameter_types
+            builder.params.names.pipe(_longest),
+            builder.dk.parameters.pipe(_longest),
+            builder.dk.parameter_types.pipe(_into_union),
+            builder.dk.parameter_types
             .pipe(_convert_duckdb_type_to_python)
             .pipe(_into_union)
-            .pipe(_make_type_union)
+            .pipe(type_union)
             .alias("py_types"),
         )
-        .group_by(py.namespace, py.name, maintain_order=True)
+        .group_by(builder.py.namespace, builder.py.name, maintain_order=True)
         .agg(
             pl.all().exclude("param_names").first(),
-            *_joined_parts(params, py.types, dk.parameter_types),
+            *_joined_parts(
+                builder.params,
+                builder.py.types,
+                builder.dk.parameter_types,
+                builder.dk.parameters,
+            ),
         )
-        .select(
-            py.namespace,
-            py.name,
-            pl.col("has_params").pipe(to_func, py, ParamLists(), dk),
-        )
-        .sort(py.namespace, py.name)
     )
+
+
+def _plain_type(py_type: pl.Expr) -> pl.Expr:
+    """Python value types, for parameters that take literals and not expressions.
+
+    Returns:
+        pl.Expr
+    """
+    return pl.when(py_type.eq(EMPTY_STR)).then(pl.lit("object")).otherwise(py_type)
 
 
 def _filters(lf: pl.LazyFrame, dk: DuckCols) -> pl.LazyFrame:
@@ -216,13 +306,16 @@ def _into_union(expr: pl.Expr) -> pl.Expr:
 
 
 def _joined_parts(
-    params: Params, py_union: pl.Expr, params_union: pl.Expr
+    params: Params, py_union: pl.Expr, params_union: pl.Expr, sql_names: pl.Expr
 ) -> Iterable[pl.Expr]:
     cond = params.idx.ge(params.lens.min_params_per_fn)
 
     return (
         params.names.alias("param_names_list"),
-        params.names.len().alias("has_params"),
+        params.names.drop_nulls().len().alias("has_params"),
+        format_kwords(
+            "{sql_name}={py_name}", sql_name=sql_names, py_name=params.names
+        ).alias("param_kwargs_list"),
         format_kwords(
             "{param_name}: {py_type}{union}",
             param_name=params.names,

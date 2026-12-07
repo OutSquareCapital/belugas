@@ -9,24 +9,39 @@ from pyochain import Iter, Seq
 from rich import print
 from rich.text import Text
 
-from ._query import run_qry
+from ._query import run_meta_qry, run_qry
 from ._schemas import TableSchema
-from ._sections import FunctionInfo, build_file
+from ._sections import FunctionInfo, build_file, build_meta_file
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
     from pathlib import Path
 
 
 def run_pipeline(caller: Path, source: Path, *, regenerate: bool) -> str:
+    return _functions(source, run_qry, regenerate=regenerate).pipe(build_file, caller)
+
+
+def run_meta_pipeline(caller: Path, source: Path) -> str:
+    return _functions(source, run_meta_qry, regenerate=False).pipe(
+        build_meta_file, caller
+    )
+
+
+def _functions(
+    source: Path,
+    query: Callable[[pl.LazyFrame], pl.LazyFrame],
+    *,
+    regenerate: bool,
+) -> Seq[FunctionInfo]:
     return (
         _try_scan(source, regenerate=regenerate)
-        .pipe(run_qry)
+        .pipe(query)
         .collect(engine="in-memory")
         .map_rows(lambda x: FunctionInfo(*x), return_dtype=pl.Object)  # pyright: ignore[reportAny]
         .pipe(lambda df: Iter[FunctionInfo](df.to_series()))
         .collect(Seq)
         .tap(lambda x: print(Text(f"Generated {x.len()} functions", style="yellow")))
-        .pipe(build_file, caller)
     )
 
 

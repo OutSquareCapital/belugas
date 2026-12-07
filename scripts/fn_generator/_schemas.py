@@ -97,6 +97,7 @@ class ParamLists:
     signatures: pl.Expr = field(default=pl.col("param_sig_list"))
     docs: pl.Expr = field(default=pl.col("param_doc_list"))
     names: pl.Expr = field(default=pl.col("param_names_list"))
+    kwargs: pl.Expr = field(default=pl.col("param_kwargs_list"))
 
 
 @dataclass(slots=True)

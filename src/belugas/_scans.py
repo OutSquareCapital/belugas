@@ -3,11 +3,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from duckdb import DuckDBPyConnection
-from pyochain import option
+from pyochain import Dict, option
 
 from ._frame import LazyFrame
 from ._plan import nodes
-from .typing import CSVOptions, JsonOptions, ParquetOptions
+from .typing import CSVOptions, JsonOptions, ParquetOptions, PythonLiteral
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
@@ -36,7 +36,6 @@ if TYPE_CHECKING:
         Orientation,
         ParquetSource,
         PathOrBuffer,
-        PythonLiteral,
         SeqIntoVals,
     )
 type Conn = DuckDBPyConnection | None
@@ -51,8 +50,27 @@ def from_table(table: str, connection: Conn = None) -> LazyFrame:
     return _from_node(nodes.ScanTable(option(connection), table))
 
 
-def from_table_function(function: str, connection: Conn = None) -> LazyFrame:
-    return _from_node(nodes.ScanTableFunction(option(connection), function))
+def from_table_function(
+    function: str, connection: Conn = None, **params: PythonLiteral
+) -> LazyFrame:
+    """Scan a DuckDB table function.
+
+    Args:
+        function (str): The table function name.
+        connection (Conn): The DuckDB connection to use.
+        **params (PythonLiteral): Named parameters of the table function. `None` values are not passed.
+
+    Returns:
+        LazyFrame
+    """
+    named = (
+        Dict(params)
+        .items()
+        .iter()
+        .filter_map_star(lambda k, v: option(v).map(lambda val: (k, val)))
+        .collect(Dict[str, PythonLiteral])
+    )
+    return _from_node(nodes.ScanTableFunction(option(connection), function, named))
 
 
 def from_numpy(
