@@ -4,8 +4,9 @@ from dataclasses import dataclass
 from enum import StrEnum, auto
 from typing import TYPE_CHECKING, Self, override
 
-from pyochain import Iter, option
+from pyochain import iterator
 from pyochain.mixins import Pipe
+from pyochain.option import option
 from sqlglot import exp
 
 from ._sqlglot_patch import DUCKDB_FUNCTIONS
@@ -150,7 +151,8 @@ def into_expr_list(args: Iterable[IntoExpr], *, as_col: bool = False) -> list[ex
         list[exp.Expr]: A list of sqlglot expressions.
     """
     return (
-        Iter(args)
+        iterator
+        .from_iter(args)
         .filter_map(option)
         .map(lambda x: into_expr(x, as_col=as_col))
         .collect(list)

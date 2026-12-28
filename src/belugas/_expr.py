@@ -6,10 +6,10 @@ from dataclasses import dataclass, field
 from functools import partial
 from typing import TYPE_CHECKING, Self, override
 
-from pyochain import (
+from pyochain.abc import PyoCollection, PyoIterator
+from pyochain.prelude import (
     NONE,
     Err,
-    Iter,
     Null,
     Ok,
     Option,
@@ -18,9 +18,9 @@ from pyochain import (
     Seq,
     Set,
     Some,
+    iterator,
     option,
 )
-from pyochain.abc import PyoCollection, PyoIterator
 from sqlglot import exp
 
 from . import datatypes as dt
@@ -105,7 +105,12 @@ class Resolver:
     @classmethod
     def ordered_name(cls, names: Iterable[str]) -> Self:
         def _ordered(schema: Schema) -> Cols:
-            return Iter(names).filter(lambda name: name in schema).collect(Seq)
+            return (
+                iterator
+                .from_iter(names)
+                .filter(lambda name: name in schema)
+                .collect(Seq)
+            )
 
         return cls(_ordered)
 
@@ -1070,7 +1075,7 @@ class Expr(Fns):
             try_iter(predicates)
             .chain(more_predicates)
             .map(lambda x: into_expr(x, as_col=True))
-            .chain(Iter(constraints.items()).map_star(_constraint))
+            .chain(iterator.from_iter(constraints.items()).map_star(_constraint))
             .unpack_into(exp.and_)
         )
         return self._cls(

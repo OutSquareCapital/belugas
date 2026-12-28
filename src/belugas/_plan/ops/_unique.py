@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from pyochain import Err, Null, Ok, Result, Seq, Some
+from pyochain.prelude import Err, Null, Ok, Result, Seq, Some
 from sqlglot import exp
 
 from ..._core import Tables

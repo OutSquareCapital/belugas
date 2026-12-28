@@ -22,7 +22,8 @@ from typing import (
 import duckdb
 from duckdb import sqltypes
 from duckdb.sqltypes import DuckDBPyType
-from pyochain import Dict, Iter, Seq, Vec
+from pyochain.builtins import Dict, Seq, Vec
+from pyochain.prelude import iterator
 from sqlglot import exp
 
 if TYPE_CHECKING:
@@ -622,9 +623,11 @@ class Enum(StringType, ComplexDataType):
         """
         match categories:
             case type():
-                values: PyoIterator[str] = Iter(categories).map(lambda i: i.value)  # pyright: ignore[reportAny]
+                values: PyoIterator[str] = iterator.from_iter(categories).map(
+                    lambda i: i.value  # pyright: ignore[reportAny]
+                )
             case Iterable():
-                values = Iter(categories)
+                values = iterator.from_iter(categories)
         exprs = values.map(exp.Literal.string).collect(list)
         self.raw = _into_enum(exprs)
 
@@ -645,7 +648,7 @@ class Enum(StringType, ComplexDataType):
         """The categories of the enum type."""
         exprs: list[exp.Expr] = self.raw.expressions
         return (
-            Iter(exprs).map(lambda lit: lit.this).collect(Seq)  # pyright: ignore[reportAny]
+            iterator.from_iter(exprs).map(lambda lit: lit.this).collect(Seq)  # pyright: ignore[reportAny]
         )
 
 
@@ -664,14 +667,21 @@ class Union(NestedType, ComplexDataType):
         Args:
             fields (Iterable[DataType]): The fields of the union type.
         """
-        exprs = Iter(fields).enumerate().map_star(_into_union_field).collect(list)
+        exprs = (
+            iterator
+            .from_iter(fields)
+            .enumerate()
+            .map_star(_into_union_field)
+            .collect(list)
+        )
         self.raw = _into_union(exprs)
 
     @override
     @classmethod
     def from_duckdb(cls, dtype: DuckDBPyType) -> Self:
         exprs = (
-            Iter(_Cast.into_union(dtype.children))
+            iterator
+            .from_iter(_Cast.into_union(dtype.children))
             .skip(1)  # First dtype is the tag of the union itself
             .map(lambda f: Field.from_raw(f).dtype)
             .enumerate()
@@ -685,7 +695,8 @@ class Union(NestedType, ComplexDataType):
     def fields(self) -> Seq[DataType]:
         """The fields of the union type."""
         return (
-            Iter(self.raw.expressions)
+            iterator
+            .from_iter(self.raw.expressions)
             .map(lambda col_def: self.from_sql(col_def.kind))  # pyright: ignore[reportAny]
             .collect(Seq)
         )
@@ -753,7 +764,8 @@ class Struct(NestedType, ComplexDataType):
     @classmethod
     def from_duckdb(cls, dtype: DuckDBPyType) -> Self:
         exprs = (
-            Iter(_Cast.into_struct(dtype.children))
+            iterator
+            .from_iter(_Cast.into_struct(dtype.children))
             .map(Field.from_raw)
             .map(lambda f: (f.name, f.dtype))
             .map_star(_into_struct_field)
@@ -771,7 +783,7 @@ class Struct(NestedType, ComplexDataType):
         )
 
 
-def extract_struct_fields(dtype: exp.DataType) -> Iter[tuple[str, exp.DataType]]:
+def extract_struct_fields(dtype: exp.DataType) -> PyoIterator[tuple[str, exp.DataType]]:
     """Extract the fields of a struct type from a raw sqlglot DataType expression.
 
     Useful if you don't need to convert them to `DataType` instances, i.e for flattening nested structs.
@@ -793,8 +805,8 @@ def extract_struct_fields(dtype: exp.DataType) -> Iter[tuple[str, exp.DataType]]
         Iter[tuple[str, exp.DataType]]: An `Iterator` over the field names and types of the struct type.
     """
     exprs: list[exp.ColumnDef] = dtype.expressions
-    return (  # pyright: ignore[reportReturnType]
-        Iter(exprs).map(lambda col_def: (col_def.this.this, col_def.kind))  # pyright: ignore[reportAny]
+    return iterator.from_iter(exprs).map(  # pyright: ignore[reportReturnType]
+        lambda col_def: (col_def.this.this, col_def.kind)  # pyright: ignore[reportAny]
     )
 
 
@@ -948,31 +960,31 @@ class _Cast:
 
     @staticmethod
     def into_list(dtype: object) -> RawListChildren:
-        return cast(RawListChildren, dtype)
+        return cast("RawListChildren", dtype)
 
     @staticmethod
     def into_array(dtype: object) -> RawArrayChildren:
-        return cast(RawArrayChildren, dtype)
+        return cast("RawArrayChildren", dtype)
 
     @staticmethod
     def into_struct(dtype: object) -> RawStructChildren:
-        return cast(RawStructChildren, dtype)
+        return cast("RawStructChildren", dtype)
 
     @staticmethod
     def into_map(dtype: object) -> RawMapChildren:
-        return cast(RawMapChildren, dtype)
+        return cast("RawMapChildren", dtype)
 
     @staticmethod
     def into_enum(dtype: object) -> RawEnumChildren:
-        return cast(RawEnumChildren, dtype)
+        return cast("RawEnumChildren", dtype)
 
     @staticmethod
     def into_union(dtype: object) -> RawUnionChildren:
-        return cast(RawUnionChildren, dtype)
+        return cast("RawUnionChildren", dtype)
 
     @staticmethod
     def into_decimal(dtype: object) -> RawDecimalChildren:
-        return cast(RawDecimalChildren, dtype)
+        return cast("RawDecimalChildren", dtype)
 
 
 type DTypeBuilder[T] = Callable[[T], DataType]

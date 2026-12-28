@@ -2,8 +2,8 @@ from pathlib import Path
 from types import ModuleType
 from typing import NamedTuple, Self
 
-from pyochain import Dict, Iter
 from pyochain.abc import PyoIterator
+from pyochain.prelude import Dict, iterator
 
 SCAN_DOC = """All nodes that represent logical scan sources.
 
@@ -69,8 +69,8 @@ def generate_nodes(caller: Path) -> tuple[int, Path]:
     dest = _resolve_module_path(node_module)
 
     def all_subclasses(cls: type) -> PyoIterator[type]:
-        def _subcls() -> Iter[type]:
-            return Iter(cls.__subclasses__())
+        def _subcls() -> PyoIterator[type]:
+            return iterator.from_iter(cls.__subclasses__())
 
         return _subcls().chain(_subcls().flat_map(all_subclasses))
 
@@ -123,7 +123,7 @@ def _resolve_module_path(module: ModuleType) -> Path:
     return Path(file_path)
 
 
-def _build_content(  # ruff: ignore[too-many-arguments, too-many-positional-arguments]
+def _build_content(  # ruff: ignore[too-many-parameters, too-many-positional-parameters]
     dest: Path,
     caller: Path,
     start_marker: str,

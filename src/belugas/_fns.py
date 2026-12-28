@@ -1,4 +1,4 @@
-# ruff: file-ignore[too-many-positional-arguments]
+# ruff: file-ignore[too-many-positional-parameters]
 
 """DuckDB SQL function wrappers with type hints.
 

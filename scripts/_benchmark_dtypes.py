@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING, NamedTuple
 
 import duckdb
 from duckdb import sqltypes
-from pyochain import Range, Seq, Vec
+from pyochain.prelude import Range, Seq, Vec
 from rich.console import Console
 from rich.progress import Progress
 from rich.table import Table

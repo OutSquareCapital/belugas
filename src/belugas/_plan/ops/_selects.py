@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections.abc import Callable, Iterable, Mapping
 from typing import TYPE_CHECKING
 
-from pyochain import Dict, Iter, Null, Seq, Some, Vec
+from pyochain.prelude import Dict, Null, Seq, Some, Vec, iterator
 from sqlglot import exp
 
 from ..._core import Marker, Tables
@@ -35,7 +35,7 @@ def with_columns(
     def _resolved(updates: Dict[str, Expr]) -> PyoIterator[exp.Expr]:
         update_iter = updates.items().iter()
         if not updates.iter().any(lambda name: name in schema):
-            return Iter.once(exp.Star()).chain(
+            return iterator.once(exp.Star()).chain(
                 update_iter.map_star(lambda _name, expr: expr.inner)
             )
         return (
@@ -120,7 +120,7 @@ def with_row_index(
 ) -> tuple[exp.Expr, Schema]:
     row_nb = row_number().window(order_by=order_by).sub(1).alias(name).inner
     new_schema = (
-        Iter
+        iterator
         .once((name, exp.DType.BIGINT.into_expr()))
         .chain(schema.items())
         .collect(Dict)

@@ -4,13 +4,13 @@ from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, fields
 from typing import TYPE_CHECKING, override
 
-from pyochain import Dict, Seq
+from pyochain.prelude import Dict, Seq
 
 from ..typing import DescConds, ParquetSource, PathOrBuffer
 
 if TYPE_CHECKING:
     from duckdb import DuckDBPyConnection
-    from pyochain import Option
+    from pyochain.prelude import Option
     from rich.console import RenderableType
 
     from .._expr import Expr

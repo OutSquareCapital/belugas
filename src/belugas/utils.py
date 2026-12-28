@@ -6,7 +6,7 @@ from collections.abc import Iterable
 from enum import StrEnum
 from typing import TYPE_CHECKING, override
 
-from pyochain import Iter, Option, Seq
+from pyochain.prelude import Option, Seq, iterator
 from sqlglot import exp
 
 if TYPE_CHECKING:
@@ -49,10 +49,10 @@ def try_iter[T](val: TryIter[T]) -> PyoIterator[T]:
     """
     match val:
         case None:
-            return Iter(())
+            return iterator.empty()
         case str() | bytes() | bytearray() | exp.Expr():
-            return Iter[T].once(val)  # pyright: ignore[reportReturnType]
+            return iterator.once(val)  # pyright: ignore[reportReturnType]
         case Iterable():
-            return Iter(val)  # pyright: ignore[reportUnknownArgumentType]
+            return iterator.from_iter(val)  # pyright: ignore[reportUnknownArgumentType]
         case _:
-            return Iter[T].once(val)
+            return iterator.once(val)

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from pyochain import Iter
+from pyochain.prelude import iterator
 from sqlglot import Dialect, exp, parser
 from sqlglot.dialects.dialect import build_formatted_time, build_regexp_extract
 from sqlglot.dialects.duckdb import DuckDB
@@ -68,7 +68,7 @@ def _struct_insert(args: list[exp.Expr]) -> exp.Expr:
         case []:
             return exp.Struct(expressions=[])
         case [exp.Expr() as source, *fields]:
-            return Iter(fields).fold(source, _object_insert)
+            return iterator.from_iter(fields).fold(source, _object_insert)
         case _:
             return exp.Struct(expressions=args)
 
@@ -149,15 +149,12 @@ def _missing_from_glot() -> FuncRegistery:
         "ARRAY_TRANSFORM": exp.Transform.from_arg_list,
         "BASE64": exp.ToBase64.from_arg_list,
         "BIN": exp.ToBinary.from_arg_list,
-        "FROM_HEX": exp.Unhex.from_arg_list,
         "LIST_APPLY": exp.Transform.from_arg_list,
         "LIST_CAT": _bind_dialect(parser.build_array_concat),
         "LIST_INDEXOF": exp.ArrayPosition.from_arg_list,
-        "LIST_INTERSECT": lambda args: exp.ArrayIntersect(expressions=args),  # pyright: ignore[reportUnknownLambdaType, reportUnknownArgumentType]
         "LIST_PACK": lambda args: exp.Array(expressions=args),  # pyright: ignore[reportUnknownLambdaType, reportUnknownArgumentType]
         "LIST_POSITION": exp.ArrayPosition.from_arg_list,
         "LIST_REDUCE": exp.Reduce.from_arg_list,
-        "LIST_SLICE": exp.ArraySlice.from_arg_list,
         "MEAN": exp.Avg.from_arg_list,
         "ORD": exp.Unicode.from_arg_list,
         "POSITION": exp.StrPosition.from_arg_list,
@@ -195,7 +192,9 @@ DuckDBGenerator.TRANSFORMS |= {
 def _add_to_meta(
     *exprs: type[exp.Expr], dtype: exp.DType
 ) -> dict[type[exp.Expr], dict[str, exp.DType]]:
-    return Iter(exprs).map(lambda e: (e, {"returns": dtype})).collect(dict)
+    return (
+        iterator.from_iter(exprs).map(lambda e: (e, {"returns": dtype})).collect(dict)
+    )
 
 
 DuckDB.EXPRESSION_METADATA |= {  # pyright: ignore[reportUnknownMemberType]

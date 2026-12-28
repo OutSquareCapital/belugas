@@ -2,7 +2,7 @@
 
 import polars as pl
 from polars.lazyframe.group_by import LazyGroupBy as plLazyGroupBy
-from pyochain import Iter, Seq
+from pyochain.prelude import Seq, iterator
 
 import belugas as bl
 from belugas import typing as t
@@ -19,7 +19,8 @@ def get_comparisons() -> str:
     pl_col = pl.col("x")
     bl_col = bl.col("x")
     return (
-        Iter((
+        iterator
+        .of(
             ClassComparison(
                 pl.LazyFrame,
                 bl.LazyFrame,
@@ -62,7 +63,7 @@ def get_comparisons() -> str:
             ),
             ClassComparison(pl.DataType, bl.DataType, Pql.DATA_TYPE),
             ClassComparison(pl.Schema, t.Schema, Pql.SCHEMA),
-        ))
+        )
         .map(lambda comp: comp.to_report())
         .collect(Seq)
         .pipe(

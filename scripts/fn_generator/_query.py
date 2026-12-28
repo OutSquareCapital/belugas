@@ -4,7 +4,7 @@ import re
 from typing import TYPE_CHECKING
 
 import polars as pl
-from pyochain import Iter, Seq
+from pyochain.prelude import Seq, iterator
 
 from .._utils import Pql, Typing
 from ._dtypes import DuckDbTypes, FuncTypes
@@ -359,7 +359,8 @@ def _token_pattern(token: str) -> str:
 
 def _simplify_generated_union(type_hint: str) -> str:
     tokens = (
-        Iter(type_hint.split("|"))
+        iterator
+        .from_iter(type_hint.split("|"))
         .map(str.strip)
         .filter(lambda type_name: type_name != "")
         .collect(Seq)

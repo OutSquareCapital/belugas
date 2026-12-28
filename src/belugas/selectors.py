@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import TYPE_CHECKING, Self, final, overload, override
 
-from pyochain import Seq
+from pyochain.builtins import Seq
 
 from . import (
     datatypes as dt,

@@ -3,7 +3,7 @@ from __future__ import annotations
 from enum import StrEnum, auto
 
 import polars as pl
-from pyochain import Dict, Option, Set
+from pyochain.prelude import Dict, Option, Set
 
 from .._utils import Builtins, DateTime, Decimal, Pql, Typing
 

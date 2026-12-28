@@ -1,7 +1,7 @@
 import polars as pl
 import pytest
-from pyochain import Some
 from pyochain.abc import PyoIterable
+from pyochain.prelude import Some
 
 import belugas as bl
 

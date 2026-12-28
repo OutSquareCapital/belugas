@@ -7,7 +7,7 @@ import numpy as np
 import polars as pl
 import pytest
 from polars.testing import assert_frame_equal
-from pyochain import Iter, Range, Seq
+from pyochain.prelude import Range, Seq, iterator
 
 import belugas as bl
 import belugas.typing as t
@@ -128,7 +128,7 @@ def test_from_numpy_4d(orient: t.Orientation) -> None:
 
 
 def test_from_seq_of_dicts() -> None:
-    dicts = Iter(range(10)).map(lambda _: _get_data()).collect(Seq)
+    dicts = iterator.from_iter(range(10)).map(lambda _: _get_data()).collect(Seq)
     assert_eq(bl.LazyFrame(dicts).collect(), pl.DataFrame(dicts))
     assert_eq(bl.from_records(dicts).collect(), pl.from_records(dicts))
     assert_eq(bl.from_dicts(dicts).collect(), pl.from_dicts(dicts))

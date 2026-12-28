@@ -3,7 +3,19 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, NamedTuple
 
-from pyochain import NONE, Dict, Err, Iter, Null, Ok, Option, Result, Seq, SetMut, Some
+from pyochain.prelude import (
+    NONE,
+    Dict,
+    Err,
+    Null,
+    Ok,
+    Option,
+    Result,
+    Seq,
+    SetMut,
+    Some,
+    iterator,
+)
 from sqlglot import exp
 
 from ..._core import Tables
@@ -19,7 +31,7 @@ type OptSeq = Option[Seq[str]]
 type JoinKeysRes[T: Seq[str] | str] = Result[JoinKeys[T], ValueError]
 
 
-def join(  # ruff: ignore[too-many-arguments, too-many-positional-arguments]
+def join(  # ruff: ignore[too-many-parameters, too-many-positional-parameters]
     lhs_ast: exp.Select,
     rhs_ast: exp.Select,
     schema: Schema,
@@ -50,7 +62,7 @@ def join(  # ruff: ignore[too-many-arguments, too-many-positional-arguments]
     )
 
 
-def join_asof(  # ruff: ignore[too-many-arguments, too-many-positional-arguments]
+def join_asof(  # ruff: ignore[too-many-parameters, too-many-positional-parameters]
     lhs_ast: exp.Select,
     rhs_ast: exp.Select,
     schema: Schema,
@@ -86,7 +98,7 @@ def join_asof(  # ruff: ignore[too-many-arguments, too-many-positional-arguments
         .iter()
         .zip(by_keys.right)
         .map_star(builder.equals)
-        .chain(builder.lhs(on_keys.left).pipe(_get_strategy).pipe(Iter.once))
+        .chain(builder.lhs(on_keys.left).pipe(_get_strategy).pipe(iterator.once))
         .reduce(Expr.and_)
         .inner
     )
@@ -281,7 +293,7 @@ class JoinBuilder:
                     .map(lambda c: c.inner)
                 )
             case "semi" | "anti":
-                return Iter.once("lhs.*")
+                return iterator.once("lhs.*")
 
 
 class JoinKeys[T: Seq[str] | str](NamedTuple):

@@ -3,7 +3,7 @@ from __future__ import annotations
 import duckdb
 import polars as pl
 import pytest
-from pyochain import ResultUnwrapError
+from pyochain.prelude import ResultUnwrapError
 
 import belugas as bl
 import belugas.typing as t

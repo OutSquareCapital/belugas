@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import polars as pl
 import pytest
-from pyochain import Seq
+from pyochain.prelude import Seq
 from sqlglot import exp
 
 import belugas as bl

@@ -1,7 +1,7 @@
 from string import Formatter
 
 import polars as pl
-from pyochain import Dict, Iter, Seq, option
+from pyochain.prelude import Dict, Seq, iterator, option
 
 EMPTY_STR = pl.lit("")
 
@@ -14,7 +14,8 @@ def format_kwords(
         kword_map = _ignore_nulls(kword_map)
 
     return (
-        Iter(Formatter().parse(txt))
+        iterator
+        .from_iter(Formatter().parse(txt))
         .map_star(lambda lit, field, _fmt, _conv: (lit, option(field)))
         .collect(Seq)
         .pipe(

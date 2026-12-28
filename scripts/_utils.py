@@ -8,13 +8,16 @@ from dataclasses import dataclass
 from enum import StrEnum, auto
 
 import duckdb
-from pyochain import Dict, Iter, Option, Seq, Set, Vec, option
+from pyochain.prelude import Dict, Iter, Option, Seq, Set, Vec, iterator, option
 
 import belugas as bl
 from belugas import (
     _core as bl_core,  # ruff: ignore[import-private-name]
     namespaces as bl_nm,
 )
+
+if ty.TYPE_CHECKING:
+    from pyochain.abc import PyoIterator
 
 
 class KwordEnum(StrEnum):
@@ -25,17 +28,17 @@ class KwordEnum(StrEnum):
         return cls.__name__.lower()
 
     @classmethod
-    def into_iter(cls) -> Iter[KwordEnum]:
-        return Iter(cls)
+    def into_iter(cls) -> PyoIterator[KwordEnum]:
+        return iterator.from_iter(cls)
 
     def of_type(self, *dtypes: str, has_ellipsis: bool = False) -> str:
-        type_union = Iter(dtypes).join(" | ")
+        type_union = iterator.from_iter(dtypes).join(" | ")
         if has_ellipsis:
             type_union = f"{type_union}, ..."
         return f"{self.value}[{type_union}]"
 
     def into_union(self, *args: str) -> str:
-        return Iter.once(self).chain(args).join(" | ")
+        return iterator.once(self).chain(args).join(" | ")
 
 
 def get_attr(obj: object, name: str) -> Option[object]:
@@ -56,7 +59,7 @@ class From[T: KwordEnum]:
     module: type[T]
 
     def import_(self, *names: T) -> str:
-        return f"from {self.module.module()} import {Iter(names).map(lambda n: n.value).join(', ')}"
+        return f"from {self.module.module()} import {iterator.from_iter(names).map(lambda n: n.value).join(', ')}"
 
 
 @dataclass(slots=True)

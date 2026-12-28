@@ -1,7 +1,7 @@
 import polars as pl
 import pytest
 from polars.testing import assert_frame_equal
-from pyochain import Range
+from pyochain.prelude import Range
 
 import belugas as bl
 from belugas.typing import TransferEncoding

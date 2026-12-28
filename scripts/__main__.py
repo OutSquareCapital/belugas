@@ -155,7 +155,7 @@ def bench(
     ] = None,
 ) -> None:
     """Run the benchmarks comparing belugas and polars implementations."""
-    from pyochain import option
+    from pyochain.prelude import option
 
     from ._benchmark import run_benchmark
 

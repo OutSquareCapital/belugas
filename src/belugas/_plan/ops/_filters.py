@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from pyochain import Dict, Iter, Set, option
+from pyochain.prelude import Dict, Set, iterator, option
 from sqlglot import exp
 
 from ..._core import Tables, into_expr
@@ -74,7 +74,8 @@ def drop(
         case None, current_cols if not ast.is_star:
             excluded_names = excluded.map(lambda expr: expr.output_name).collect(Set)
             exprs = (
-                Iter(current_cols)
+                iterator
+                .from_iter(current_cols)
                 .filter(lambda expr: expr.output_name not in excluded_names)
                 .collect(list)
             )

@@ -41,7 +41,7 @@ if TYPE_CHECKING:
         StrIntoPyType as DuckStrIntoPyType,
     )
     from duckdb import DuckDBPyRelation
-    from pyochain import Dict
+    from pyochain.builtins import Dict
     from rich.console import ConsoleRenderable
 
     from ._core import ExprHandler

@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from pyochain import Dict, option
+from pyochain.prelude import Dict, option
 
 from ._expr import Expr
 from ._frame import LazyFrame

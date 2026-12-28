@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import polars as pl
-from pyochain import Iter, Seq
+from pyochain.prelude import Seq, iterator
 from rich import print
 from rich.text import Text
 
@@ -39,7 +39,7 @@ def _functions(
         .pipe(query)
         .collect(engine="in-memory")
         .map_rows(lambda x: FunctionInfo(*x), return_dtype=pl.Object)  # pyright: ignore[reportAny]
-        .pipe(lambda df: Iter[FunctionInfo](df.to_series()))
+        .pipe(lambda df: iterator.from_iter(df.to_series()))
         .collect(Seq)
         .tap(lambda x: print(Text(f"Generated {x.len()} functions", style="yellow")))
     )

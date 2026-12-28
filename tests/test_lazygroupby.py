@@ -7,7 +7,7 @@ import polars as pl
 import pytest
 from polars.lazyframe.group_by import LazyGroupBy as PlLazyGroupBy
 from polars.testing import assert_frame_equal
-from pyochain import Seq
+from pyochain.prelude import Seq
 
 import belugas as bl
 from belugas._groupby import LazyGroupBy  # ruff: ignore[import-private-name]

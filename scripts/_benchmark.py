@@ -6,7 +6,7 @@ import timeit
 from collections.abc import Callable
 
 import polars as pl
-from pyochain import Dict, Iter, Option, Range, Seq
+from pyochain.prelude import Dict, Option, Range, Seq, iterator
 from rich import print
 from rich.progress import Progress
 from rich.table import Table
@@ -156,7 +156,8 @@ def _run_all(
         progress.track, benchmarks.len(), description=descr
     )
     return (
-        Iter(tracker)
+        iterator
+        .from_iter(tracker)
         .map_star(_run_bench)
         .sort_by(operator.itemgetter(1))
         .iter()
@@ -166,7 +167,9 @@ def _run_all(
 
 def _get_benchmarks(names: Option[list[str]]) -> Dict[str, BenchFn]:
     return names.map(
-        lambda ns: Iter(ns).map(lambda t: (t, BENCHS.pop(t))).collect(Dict)
+        lambda ns: (
+            iterator.from_iter(ns).map(lambda t: (t, BENCHS.pop(t))).collect(Dict)
+        )
     ).unwrap_or(BENCHS)
 
 

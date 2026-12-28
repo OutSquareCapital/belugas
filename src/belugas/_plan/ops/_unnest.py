@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from pyochain import Dict, Set, Vec
+from pyochain.prelude import Dict, Set, Vec
 from sqlglot import exp
 
 from ... import datatypes as dt

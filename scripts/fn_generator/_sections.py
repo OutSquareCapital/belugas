@@ -4,7 +4,7 @@ import textwrap
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
-from pyochain import Seq, option
+from pyochain.prelude import Seq, option
 
 from .._utils import CollectionsABC, DateTime, From, Pql, Typing
 from ._rules import NAMESPACE_SPECS, NamespaceSpec

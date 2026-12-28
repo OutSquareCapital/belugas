@@ -3,20 +3,22 @@ import keyword
 from dataclasses import dataclass, field
 
 import polars as pl
-from pyochain import Dict, Iter, Seq, Set
+from pyochain.prelude import Dict, Seq, Set, iterator
 from sqlglot.parsers.duckdb import DuckDBParser
 
 from .._utils import Builtins, Pql, Typing
 from ._dtypes import Categories, DuckDbTypes
 
-CONVERTER = Iter(DuckDbTypes).map(lambda t: (t, t.into_py())).collect(dict)
+CONVERTER = (
+    iterator.from_iter(DuckDbTypes).map(lambda t: (t, t.into_py())).collect(dict)
+)
 """DuckDB type -> Python type hint mapping."""
 
 DK_FUNC_KEYS = pl.LazyFrame({"glot_name": tuple(DuckDBParser.FUNCTIONS)})  # pyright: ignore[reportUnknownMemberType, reportUnknownArgumentType]
 """DuckDBParser.FUNCTIONS keys as a single-column LazyFrame."""
 
 SHADOWERS = (
-    Iter
+    iterator
     .once("l")
     .chain(Pql.into_iter().chain(Typing, Builtins).map(lambda s: s.value))
     .chain(dir(builtins), keyword.kwlist)

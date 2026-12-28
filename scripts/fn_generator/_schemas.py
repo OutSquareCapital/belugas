@@ -2,7 +2,7 @@ from dataclasses import asdict, dataclass, field
 from typing import final
 
 import polars as pl
-from pyochain import Dict
+from pyochain.prelude import Dict
 
 from ._dtypes import CATEGORY_TYPES, DTYPES, FUNC_TYPES, SchemaName, Stability
 

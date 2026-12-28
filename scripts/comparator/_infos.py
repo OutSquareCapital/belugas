@@ -4,7 +4,17 @@ import inspect
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Self
 
-from pyochain import NONE, Dict, Iter, Null, Option, Seq, Set, Some, option
+from pyochain.prelude import (
+    NONE,
+    Dict,
+    Null,
+    Option,
+    Seq,
+    Set,
+    Some,
+    iterator,
+    option,
+)
 
 from .._utils import Builtins, Pql, get_attr
 from ._parse import annotations_compatible, extract_last_name
@@ -76,7 +86,8 @@ class MethodInfo:
         """
         return cls(
             name=name,
-            params=Iter(sig.parameters.values())
+            params=iterator
+            .from_iter(sig.parameters.values())
             .map(ParamInfo.from_signature)
             .collect(Seq),
             return_annotation=_get_annotation_str(sig.return_annotation),  # pyright: ignore[reportAny]
@@ -209,25 +220,25 @@ class ComparisonResult:
             status (Status): The status to filter the results by.
 
         Returns:
-            Iter[str]: An iterator over the formatted markdown lines.
+            PyoIterator[str]: An iterator over the formatted markdown lines.
         """
         match (status, self.infos.polars, self.infos.belugas_info):
             case (Status.MISSING, _, _):
-                return Iter.once(f"- `{self.method_name}`").chain(
+                return iterator.once(f"- `{self.method_name}`").chain(
                     self.infos.polars.map(
-                        lambda info: Iter.once(
+                        lambda info: iterator.once(
                             f"  - **Polars**: {info.signature_str()}"
                         )
-                    ).unwrap_or(Iter(()))
+                    ).unwrap_or_else(iterator.empty)
                 )
             case (Status.SIGNATURE_MISMATCH, Some(pl_info), Some(belugas_info)):
-                return Iter((
+                return iterator.from_iter((
                     f"- `{self.method_name}`",
                     f"  - **Polars**: {_signature_with_diff(pl_info, belugas_info, self.infos.ignored_params)}",
                     f"  - **belugas**: {_signature_with_diff(belugas_info, pl_info, self.infos.ignored_params)}",
                 ))
             case _:
-                return Iter.once(f"- `{self.method_name}`")
+                return iterator.once(f"- `{self.method_name}`")
 
 
 def ignored_params_for(class_name: Pql, method_name: str) -> Set[str]:

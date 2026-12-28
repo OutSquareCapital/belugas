@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from pyochain import Dict, Iter, Seq, Set, Vec
+from pyochain.prelude import Dict, Seq, Set, Vec, iterator
 from sqlglot import exp
 
 from ..._core import Tables
@@ -149,9 +149,9 @@ def _group_by_clause(
 ) -> Iterable[exp.Expr]:
     match strategy:
         case "CUBE":
-            return Iter.once(exp.Cube(expressions=list(key_glots)))
+            return iterator.once(exp.Cube(expressions=list(key_glots)))
         case "ROLLUP":
-            return Iter.once(exp.Rollup(expressions=list(key_glots)))
+            return iterator.once(exp.Rollup(expressions=list(key_glots)))
         case None:
             return key_glots
 

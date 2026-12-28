@@ -3,8 +3,8 @@ from enum import StrEnum
 from types import ModuleType
 
 import polars as pl
-from pyochain import Iter, Seq, Set, Vec
 from pyochain.abc import PyoIterator
+from pyochain.prelude import Seq, Set, Vec, iterator
 
 from .._utils import Dunders, Pql, get_attr
 from ._infos import ComparisonResult
@@ -64,7 +64,7 @@ This report shows the API coverage of belugas compared to polars.
 
 Each summary cell is relative to Polars.
 """
-    return Iter.once(txt)
+    return iterator.once(txt)
 
 
 @dataclass(slots=True)
@@ -193,7 +193,7 @@ def render_summary_table(comps: Seq[ComparisonReport]) -> PyoIterator[str]:
             "Belugas Only",
         )
         .collect()
-        .pipe(lambda df: Iter.once(repr(df)))
+        .pipe(lambda df: iterator.once(repr(df)))
     )
 
 
@@ -210,7 +210,7 @@ def _format(results: Vec[ComparisonResult], title: str, *, status: Status) -> st
     """
     return results.pipe(_by_status, status).pipe(
         lambda items: (
-            Iter.once(f"\n### {title} ({items.len()})\n").chain(
+            iterator.once(f"\n### {title} ({items.len()})\n").chain(
                 items.iter().flat_map(lambda r: r.to_format(status=status))
             )
         ).join("\n")

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, final
 
-from pyochain import Iter, Seq, option
+from pyochain.prelude import Seq, iterator, option
 from sqlglot import exp
 
 from ._core import Marker, func, into_expr, into_expr_list
@@ -30,7 +30,12 @@ def reduce(
     Returns:
         Expr: The result of reducing the expressions with the given function.
     """
-    return Iter(exprs).map(lambda value: Expr.new(value, as_col=True)).reduce(function)
+    return (
+        iterator
+        .from_iter(exprs)
+        .map(lambda value: Expr.new(value, as_col=True))
+        .reduce(function)
+    )
 
 
 # TODO: handle this correctly and in an unified way with the corresponding expr method

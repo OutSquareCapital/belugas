@@ -1,6 +1,6 @@
 from enum import StrEnum, auto
 
-from pyochain import Dict, Set
+from pyochain.prelude import Dict, Set
 
 from .._utils import Builtins, CollectionsABC, DuckDB, Pql, Pyochain
 

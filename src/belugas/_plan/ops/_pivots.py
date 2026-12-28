@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from pyochain import Dict, Err, Null, Ok, Result, Seq, Some
+from pyochain.prelude import Dict, Err, Null, Ok, Result, Seq, Some
 from sqlglot import exp
 
 from ..._core import Tables
@@ -30,7 +30,7 @@ PIVOT_AGG: dict[PivotAgg, Callable[[Expr], Expr]] = {
 }
 
 
-def pivot(  # ruff: ignore[too-many-arguments, too-many-locals, too-many-positional-arguments]
+def pivot(  # ruff: ignore[too-many-parameters, too-many-locals, too-many-positional-parameters]
     ast: exp.Select,
     schema: Schema,
     on: TryIter[str],
@@ -170,7 +170,7 @@ def pivot(  # ruff: ignore[too-many-arguments, too-many-locals, too-many-positio
     )
 
 
-def unpivot(  # ruff: ignore[too-many-arguments, too-many-positional-arguments]
+def unpivot(  # ruff: ignore[too-many-parameters, too-many-positional-parameters]
     ast: exp.Select,
     schema: Schema,
     on: TryIter[str],

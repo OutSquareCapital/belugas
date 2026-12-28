@@ -5,8 +5,19 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, NamedTuple
 
 from duckdb import DuckDBPyRelation
-from pyochain import Dict, Err, Iter, Null, Ok, Result, Seq, Set, Some, option
 from pyochain.mixins import Fluent
+from pyochain.prelude import (
+    Dict,
+    Err,
+    Null,
+    Ok,
+    Result,
+    Seq,
+    Set,
+    Some,
+    iterator,
+    option,
+)
 from sqlglot import exp
 
 from belugas.typing import (
@@ -326,7 +337,7 @@ def _apply_filter_clause(src_ast: exp.Select, predicate: exp.Condition) -> exp.S
         case _ if (
             src_ast.args.get("limit") is not None
             or src_ast.args.get("offset") is not None
-            or not Iter(src_ast.selects).all(_is_passthrough_projection)
+            or not iterator.from_iter(src_ast.selects).all(_is_passthrough_projection)
         ):
             return (
                 exp
@@ -340,12 +351,14 @@ def _apply_filter_clause(src_ast: exp.Select, predicate: exp.Condition) -> exp.S
 
 def _is_window_filter(src_ast: exp.Select, predicate: exp.Condition) -> bool:
     predicate_names = (
-        Iter(predicate.find_all(exp.Column))
+        iterator
+        .from_iter(predicate.find_all(exp.Column))
         .map(lambda col: col.output_name)
         .collect(Set)
     )
     return (
-        Iter(src_ast.selects)
+        iterator
+        .from_iter(src_ast.selects)
         .filter(lambda expr: expr.find(exp.Window) is not None)
         .any(lambda expr: expr.output_name in predicate_names)
     )
@@ -425,9 +438,9 @@ def into_resolved(expr: Expr) -> tuple[Expr, bool, bool]:
             case _:
                 return acc
 
-    has_distinct, has_bare_agg, has_bare_col = Iter(inner.walk(bfs=False)).fold(
-        (False, False, False), _classify
-    )
+    has_distinct, has_bare_agg, has_bare_col = iterator.from_iter(
+        inner.walk(bfs=False)
+    ).fold((False, False, False), _classify)
     if has_distinct:
 
         def _strip(node: exp.Expr) -> exp.Expr:
@@ -491,7 +504,7 @@ def _resolve(val: IntoExpr, schema: Schema) -> PyoIterator[ResolvedExpr]:
             case exp.Star():
                 return schema.keys()
             case list() as cols:
-                return Iter(cols).map(lambda c: c.name).collect(Seq)
+                return iterator.from_iter(cols).map(lambda c: c.name).collect(Seq)
 
     match val:
         case Expr():
@@ -513,7 +526,7 @@ def _resolve(val: IntoExpr, schema: Schema) -> PyoIterator[ResolvedExpr]:
                     match val.inner.find(exp.Columns, exp.Star):
                         case None:
                             name = extract_root_name(val.inner)
-                            return ResolvedExpr(val, name).pipe(Iter.once)
+                            return ResolvedExpr(val, name).pipe(iterator.once)
                         case exp.Star() as star:
                             excepts: list[exp.Expr] | None = star.args.get("except_")
                             match excepts:
@@ -521,7 +534,10 @@ def _resolve(val: IntoExpr, schema: Schema) -> PyoIterator[ResolvedExpr]:
                                     base_names = schema.keys()
                                 case list():
                                     excluded = (
-                                        Iter(excepts).map(lambda c: c.name).collect(Set)
+                                        iterator
+                                        .from_iter(excepts)
+                                        .map(lambda c: c.name)
+                                        .collect(Set)
                                     )
                                     base_names = (
                                         schema
@@ -538,7 +554,7 @@ def _resolve(val: IntoExpr, schema: Schema) -> PyoIterator[ResolvedExpr]:
                 Expr
                 .new(val, as_col=True)
                 .pipe(lambda e: ResolvedExpr(e, e.inner.output_name))
-                .pipe(Iter.once)
+                .pipe(iterator.once)
             )
 
 
@@ -642,5 +658,7 @@ def _root_col_name(node: exp.Expr) -> str:
     )
 
 
-def find_all[T: exp.Expr](expr: exp.Expr, *exprs: type[T], bfs: bool = True) -> Iter[T]:
-    return Iter(expr.find_all(*exprs, bfs=bfs))
+def find_all[T: exp.Expr](
+    expr: exp.Expr, *exprs: type[T], bfs: bool = True
+) -> PyoIterator[T]:
+    return iterator.from_iter(expr.find_all(*exprs, bfs=bfs))

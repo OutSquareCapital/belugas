@@ -6,7 +6,7 @@ from enum import auto
 from functools import partial
 from typing import TYPE_CHECKING, NamedTuple, Self, TypedDict, Unpack
 
-from pyochain import NONE, Iter, Null, Option, Seq, Some
+from pyochain.prelude import NONE, Null, Option, Seq, Some, iterator
 from sqlglot import exp
 
 from ._core import into_expr
@@ -168,7 +168,7 @@ def _ordered(
 
 def _inject_into_existing(expr: exp.Expr, clauses: ClauseArgs) -> exp.Expr:
     inj = partial(_inject, clauses=clauses, with_spec=False)
-    Iter(expr.find_all(exp.Window)).for_each(inj)
+    iterator.from_iter(expr.find_all(exp.Window)).for_each(inj)
     return expr
 
 

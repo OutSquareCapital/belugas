@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, NamedTuple
 
-from pyochain import Dict
+from pyochain.prelude import Dict
 from sqlglot import exp
 
 from ..._core import Tables

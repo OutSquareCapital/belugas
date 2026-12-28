@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Any
 
 import polars as pl
-from pyochain import Iter
+from pyochain.prelude import iterator
 from rich.console import Console
 from rich.table import Table
 
@@ -15,11 +15,13 @@ from .fn_generator._schemas import DuckCols
 if TYPE_CHECKING:
     from pathlib import Path
 
+    from pyochain.abc import PyoIterator
+
 CONSOLE = Console()
 
 
-def _df_to_iter(df: pl.DataFrame) -> Iter[tuple[Any, ...]]:  # pyright: ignore[reportExplicitAny]
-    return Iter(df.iter_rows())
+def _df_to_iter(df: pl.DataFrame) -> PyoIterator[tuple[Any, ...]]:  # pyright: ignore[reportExplicitAny]
+    return iterator.from_iter(df.iter_rows())
 
 
 def analyze(path: Path) -> None:
@@ -83,7 +85,11 @@ def _analyze_multi_category(lf: pl.LazyFrame) -> None:
     table.add_column("Count", justify="right", style="green")
 
     df.pipe(_df_to_iter).for_each_star(
-        lambda name, cats, n: table.add_row(name, Iter(cats).join(", "), str(n))  # pyright: ignore[reportUnknownArgumentType, reportUnknownLambdaType]
+        lambda name, cats, n: table.add_row(  # pyright: ignore[reportUnknownLambdaType, reportUnknownArgumentType]
+            name,  # pyright: ignore[reportUnknownArgumentType]
+            iterator.from_iter(cats).join(", "),  # pyright: ignore[reportUnknownArgumentType]
+            str(n),  # pyright: ignore[reportUnknownArgumentType]
+        )
     )
 
     CONSOLE.print(table)

@@ -10,7 +10,7 @@ import belugas as bl
 
 if TYPE_CHECKING:
     from _duckdb._typing import StrIntoPyType
-    from pyochain import Dict
+    from pyochain.prelude import Dict
 
 
 class MyEnum(Enum):

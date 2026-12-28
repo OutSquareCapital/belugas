@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from enum import IntEnum
 from typing import TYPE_CHECKING, final
 
-from pyochain import Iter
+from pyochain import iterator
 from sqlglot import exp
 
 from . import datatypes as dt
@@ -484,7 +484,7 @@ class ExprStructNameSpace(StructFns[Expr]):
             expr = Expr.new(val, as_col=True)
             return expr.alias(extract_root_name(expr.inner))
 
-        named = Iter(named_exprs.items()).map_star(
+        named = iterator.from_iter(named_exprs.items()).map_star(
             lambda name, val: Expr.new(val, as_col=True).alias(name)
         )
         all_exprs = try_iter(exprs).chain(more_exprs).map(_to_aliased).chain(named)

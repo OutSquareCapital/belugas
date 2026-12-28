@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, Any, Self, cast
 
 import duckdb
 from duckdb import DuckDBPyConnection, DuckDBPyRelation
-from pyochain import Dict, Iter, Null, Option, Range, Seq, Some
+from pyochain.prelude import Dict, Null, Option, Range, Seq, Some, iterator
 
 from .._core import BelugasConversionError
 from ..datatypes import DataType
@@ -63,7 +63,8 @@ def run_query(
         exec("relation = duckdb.from_query(parsed)", namespace)
         relation = cast(DuckDBPyRelation, namespace["relation"])
         schema = (
-            Iter(relation.columns)
+            iterator
+            .from_iter(relation.columns)
             .zip(relation.dtypes, strict=True)
             .map_star(lambda k, d: (k, DataType.from_duckdb(d).raw))
             .collect(Dict)
@@ -86,7 +87,7 @@ def from_numpy(data: AnyArray, orient: Orientation = "col") -> ScanResult:
     match data.ndim:
         case 1:
             return from_query(
-                _unnest_values(Iter.once(COL0), (duckdb.ConstantExpression(data),))
+                _unnest_values(iterator.once(COL0), (duckdb.ConstantExpression(data),))
             )
         case _:
             arr = data.T if orient == "col" else data
@@ -159,12 +160,17 @@ def from_records(data: SeqIntoVals, orient: Orientation = "col") -> ScanResult:
 
 
 def from_dicts(data: Sequence[Mapping[str, PythonLiteral]]) -> ScanResult:
-    return Iter(data[0]).map(lambda key: (key, _into_tup(data, key))).pipe(from_dict)
+    return (
+        iterator
+        .from_iter(data[0])
+        .map(lambda key: (key, _into_tup(data, key)))
+        .pipe(from_dict)
+    )
 
 
 def from_seq_lit(data: LitSeq) -> ScanResult:
     return from_query(
-        _unnest_values(Iter.once(COL0), (duckdb.ConstantExpression(tuple(data)),))
+        _unnest_values(iterator.once(COL0), (duckdb.ConstantExpression(tuple(data)),))
     )
 
 
@@ -180,7 +186,13 @@ def _unnest(idx: int, k: str) -> duckdb.Expression:
 
 
 def from_seq_col(data: NestedSeq) -> ScanResult:
-    return Iter(data).enumerate().map_star(lambda k, v: (_named(k), v)).pipe(from_dict)
+    return (
+        iterator
+        .from_iter(data)
+        .enumerate()
+        .map_star(lambda k, v: (_named(k), v))
+        .pipe(from_dict)
+    )
 
 
 def from_seq_row(data: NestedSeq) -> ScanResult:
@@ -198,7 +210,7 @@ def _named(j: object) -> str:
 
 
 def _into_tup[K, V](vals: Iterable[SupportsGetItem[K, V]], key: K) -> tuple[V, ...]:
-    return Iter(vals).map(operator.itemgetter(key)).collect(tuple)
+    return iterator.from_iter(vals).map(operator.itemgetter(key)).collect(tuple)
 
 
 def from_table(name: str) -> ScanResult:
@@ -258,7 +270,8 @@ def _get_conn(connection: Option[DuckDBPyConnection]) -> DuckDBPyConnection:
 
 def from_query(relation: DuckDBPyRelation) -> ScanResult:
     schema = (
-        Iter(relation.columns)
+        iterator
+        .from_iter(relation.columns)
         .zip(relation.dtypes, strict=True)
         .map_star(lambda k, d: (k, DataType.from_duckdb(d).raw))
         .collect(Dict)

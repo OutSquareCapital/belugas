@@ -3,8 +3,8 @@ from __future__ import annotations
 from collections.abc import Iterable, Sequence
 from typing import TYPE_CHECKING, Literal, overload
 
-from pyochain import Err, Iter, Ok, Result, Seq
 from pyochain.abc import PyoIterator
+from pyochain.prelude import Err, Ok, Result, Seq, iterator
 
 from ..._expr import Expr
 from ...utils import try_iter
@@ -81,10 +81,10 @@ def check_by_arg(
         case Sequence():
             len_arg = len(arg)
             if len_arg == length:
-                return Ok(Iter(arg))
+                return Ok(iterator.from_iter(arg))
             return Err(SortArgsError(name, len_arg, compared, length))
         case None if broadcast_nones:
-            return Ok(Iter.once(arg).cycle().take(length))
+            return Ok(iterator.once(arg).cycle().take(length))
 
         case _:
             return Ok(try_iter(arg).cycle().take(length))

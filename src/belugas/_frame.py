@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from functools import partial
 from typing import TYPE_CHECKING, Any, Literal, Self, SupportsInt, overload, override
 
-from pyochain import Dict, Seq, Vec, option
+from pyochain.prelude import Dict, Seq, Vec, option
 
 from . import datatypes as dt
 from ._core import CoreHandler, Marker

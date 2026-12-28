@@ -1,5 +1,5 @@
 import pytest
-from pyochain import Err, Ok, Result
+from pyochain.prelude import Err, Ok, Result
 
 import belugas as bl
 

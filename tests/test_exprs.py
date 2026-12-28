@@ -5,7 +5,7 @@ from typing import Protocol
 
 import polars as pl
 import pytest
-from pyochain import Seq
+from pyochain.prelude import Seq
 
 import belugas as bl
 import belugas.typing as t

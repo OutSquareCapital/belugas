@@ -6,8 +6,8 @@ from typing import Any, NamedTuple, override
 
 import polars as pl
 from polars.testing import assert_frame_equal
-from pyochain import Iter, Seq
 from pyochain.abc import PyoCollection, PyoIterator
+from pyochain.prelude import Seq, iterator
 
 import belugas as bl
 
@@ -43,7 +43,7 @@ class FnsCat(PyoCollection[Fns]):
     fns: Seq[Fns]
 
     def __init__(self, *fns: tuple[PqlFn, PlFn]) -> None:
-        self.fns = Iter(fns).map_star(Fns).collect(Seq)
+        self.fns = iterator.from_iter(fns).map_star(Fns).collect(Seq)
 
     @override
     def __iter__(self) -> Iterator[Fns]:

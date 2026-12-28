@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from pyochain import NONE, Dict, Iter, Null, Option, Some
+from pyochain.prelude import NONE, Dict, Null, Option, Some, iterator
 
 from ..utils import try_iter
 from . import nodes
@@ -156,7 +156,8 @@ def _merge_drops(lhs: nodes.Drop, rhs: nodes.Drop) -> nodes.Drop:
 def _merge_renames(lhs: nodes.Rename, rhs: nodes.Rename) -> nodes.Rename:
 
     mapping = (
-        Iter(lhs.mapping.keys())
+        iterator
+        .from_iter(lhs.mapping.keys())
         .chain(rhs.mapping.keys())
         .map(
             lambda name: (

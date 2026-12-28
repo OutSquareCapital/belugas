@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 import pytest
-from pyochain import Iter, Seq
+from pyochain.prelude import Seq, iterator
 
 import belugas as bl
 from belugas import meta
@@ -17,7 +17,8 @@ def _get_fn(name: str) -> Callable[..., bl.LazyFrame]:
 
 
 _META_FNS: Seq[Callable[[], bl.LazyFrame]] = (
-    Iter(dir(meta))
+    iterator
+    .from_iter(dir(meta))
     .map(_get_fn)
     .filter(lambda fn: callable(fn) and fn.__module__ == meta.__name__)
     .collect(Seq)

@@ -12,7 +12,7 @@ from ._funcs import lit
 try:  # ruff: ignore[too-many-statements-in-try-clause]
     from pygments import token
     from pygments.lexers.sql import SqlLexer  # pyright: ignore[reportMissingTypeStubs]
-    from pyochain import Dict, Iter, Set, Some, Vec
+    from pyochain.prelude import Dict, Set, Some, Vec, iterator
     from rich.console import Console
     from rich.pretty import Pretty
     from rich.syntax import Syntax
@@ -83,7 +83,9 @@ class DuckDbSqlLexer(SqlLexer):
     def get_tokens_unprocessed(self, text: str) -> PyoIterator[ProcessedToken]:  # pyright: ignore[reportIncompatibleMethodOverride]
         duck_tokens = Dict(duckdb.tokenize(text))
         process = partial(_process_token, duck_tokens)
-        return Iter(super().get_tokens_unprocessed(text)).map_star(process)
+        return iterator.from_iter(super().get_tokens_unprocessed(text)).map_star(
+            process
+        )
 
 
 def _process_token(
@@ -215,7 +217,7 @@ def node_tree(node: BaseNode) -> RenderableType:
                     item_branch = branch.add(Text(repr(key), style="bright_black"))
                     _attach(item_branch, item)
 
-                _ = Iter(value.items()).for_each_star(_add_map_item)  # pyright: ignore[reportUnknownArgumentType, reportUnknownMemberType]
+                _ = iterator.from_iter(value.items()).for_each_star(_add_map_item)  # pyright: ignore[reportUnknownArgumentType, reportUnknownMemberType]
             case Iterable() as items if not isinstance(items, str | bytes | bytearray):
                 if not items:
                     _ = branch.add(Pretty(items, expand_all=True))
@@ -225,7 +227,7 @@ def node_tree(node: BaseNode) -> RenderableType:
                     item_branch = branch.add(Text(f"[{index}]", style="bright_black"))
                     _attach(item_branch, item)
 
-                _ = Iter(items).enumerate().for_each_star(_add_iter_item)
+                _ = iterator.from_iter(items).enumerate().for_each_star(_add_iter_item)
             case _:
                 _ = branch.add(Pretty(value, expand_all=True))
 
@@ -245,9 +247,12 @@ def node_tree(node: BaseNode) -> RenderableType:
     tree = Tree(header)
     node_fields = fields(node)
     (
-        Iter(node_fields)
+        iterator
+        .from_iter(node_fields)
         .filter(lambda field: field.name != "inner")
-        .chain(Iter(node_fields).filter(lambda field: field.name == "inner"))
+        .chain(
+            iterator.from_iter(node_fields).filter(lambda field: field.name == "inner")
+        )
         .for_each(_add_to_tree)
     )
 
@@ -294,7 +299,7 @@ def expr_tree(node: exp.Expr) -> RenderableType:
         if not items:
             return
 
-        Iter(items.items()).for_each_star(_add_map_item)
+        iterator.from_iter(items.items()).for_each_star(_add_map_item)
 
     def _handle_iterable(branch: Tree, items: Iterable[Any]) -> None:  # pyright: ignore[reportExplicitAny]
 
@@ -306,7 +311,7 @@ def expr_tree(node: exp.Expr) -> RenderableType:
             _ = branch.add(Pretty(items, expand_all=True))
             return
 
-        Iter(items).enumerate().for_each_star(_add_iter_item)
+        iterator.from_iter(items).enumerate().for_each_star(_add_iter_item)
 
     def _attach(branch: Tree, value: object) -> None:
         match value:
@@ -328,5 +333,5 @@ def expr_tree(node: exp.Expr) -> RenderableType:
                 _attach(branch, value)
 
     tree = Tree(_expr_header(node))
-    Iter(node.args.items()).for_each_star(_add_arg)
+    iterator.from_iter(node.args.items()).for_each_star(_add_arg)
     return tree

@@ -4,7 +4,7 @@ import ast
 import re
 from typing import TYPE_CHECKING
 
-from pyochain import NONE, Dict, Iter, Option, Seq, Some
+from pyochain.prelude import NONE, Dict, Option, Seq, Some, iterator
 
 from .._utils import Builtins, CollectionsABC, Pql, Pyochain, Typing
 from ._rules import CONTAINER_SUPERTYPES, TYPE_SUPERTYPES, ContainerType
@@ -244,7 +244,7 @@ def _union_members(reference: ast.expr) -> PyoIterator[ast.expr]:
         case ast.BinOp(left=left, op=ast.BitOr(), right=right):
             return _union_members(left).chain(_union_members(right))
         case _:
-            return Iter.once(reference)
+            return iterator.once(reference)
 
 
 def _make_generic_canonicalizer() -> Callable[[ast.expr], ast.expr]:
@@ -306,7 +306,8 @@ def _transform_children(fn: Callable[[ast.expr], ast.expr], node: ast.expr) -> a
             )
         case ast.Tuple(elts=elts, ctx=ctx):
             return ast.copy_location(
-                ast.Tuple(elts=Iter(elts).map(fn).collect(list), ctx=ctx), node
+                ast.Tuple(elts=iterator.from_iter(elts).map(fn).collect(list), ctx=ctx),
+                node,
             )
         case ast.Attribute(value=value, attr=attr, ctx=ctx):
             return ast.copy_location(
