@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Polars syntax for SQL"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = ["duckdb>=2.0.0", "pyochain>=0.28.0", "sqlglot[c]>=30.38.0"]
+dependencies = ["duckdb>=2.0.0", "pyochain>=0.31.0", "sqlglot[c]>=30.38.0"]
 
 [dependency-groups]
 dev = [
@@ -32,6 +32,7 @@ build-backend = "uv_build"
 
 [tool.basedpyright]
 reportImportCycles = false
+reportMissingModuleSource = false
 reportMissingSuperCall = false
 typeCheckingMode = "all"
 
