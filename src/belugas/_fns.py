@@ -725,7 +725,7 @@ class Fns(ExprHandler):
         Returns:
             Self
         """
-        return self._cls(anon("cardinality", self.inner, *args))
+        return self._cls(func("CARDINALITY", self.inner, *args))
 
     def cast_to_type(self, type_arg: IntoExpr) -> Self:
         """Casts the first argument to the type of the second argument.
@@ -11431,7 +11431,7 @@ class MapFns[T: Fns](NameSpaceHandler[T]):
         Returns:
             T
         """
-        return self._cls(anon("map_values", self.inner))
+        return self._cls(func("MAP_VALUES", self.inner))
 
 
 @dataclass(slots=True, repr=False)

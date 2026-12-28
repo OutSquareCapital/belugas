@@ -1,4 +1,3 @@
-
 # belugas vs Polars API Comparison Report.
 
 This report shows the API coverage of belugas compared to polars.
@@ -8,9 +7,9 @@ This report shows the API coverage of belugas compared to polars.
 Each summary cell is relative to Polars.
 
 | Class                 | Coverage                     | Belugas Total | Compared | Matched | Missing | Mismatched | Belugas Only |
-|-----------------------|------------------------------|---------------|----------|---------|---------|------------|--------------|
-| LazyFrame             | 🟧🟧🟧⬜⬜⬜⬜⬜⬜⬜ (32.9%) | 63            | 55       | 27      | 27      | 28         | 8            |
-| Expr                  | 🟧🟧🟧⬜⬜⬜⬜⬜⬜⬜ (39.5%) | 494           | 132      | 88      | 91      | 44         | 362          |
+| --------------------- | ---------------------------- | ------------- | -------- | ------- | ------- | ---------- | ------------ |
+| LazyFrame             | 🟧🟧🟧⬜⬜⬜⬜⬜⬜⬜ (32.9%) | 64            | 55       | 27      | 27      | 28         | 9            |
+| Expr                  | 🟧🟧🟧⬜⬜⬜⬜⬜⬜⬜ (39.5%) | 495           | 132      | 88      | 91      | 44         | 363          |
 | LazyGroupBy           | 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ (62.5%) | 12            | 12       | 10      | 4       | 2          | 0            |
 | ExprStringNameSpace   | 🟧🟧🟧⬜⬜⬜⬜⬜⬜⬜ (31.2%) | 125           | 37       | 15      | 11      | 22         | 88           |
 | ExprListNameSpace     | 🟧🟧🟧🟧⬜⬜⬜⬜⬜⬜ (40.9%) | 90            | 28       | 18      | 16      | 10         | 62           |
@@ -24,7 +23,6 @@ Each summary cell is relative to Polars.
 | Schema                | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ (0.0%)  | 0             | 0        | 0       | 19      | 0          | 0            |
 
 ## LazyFrame
-
 
 ### [x] Missing Methods (27)
 
@@ -170,7 +168,7 @@ Each summary cell is relative to Polars.
   - **Polars**: (name: str, `offset: int`) -> LazyFrame
   - **belugas**: (name: str, `order_by: TryIter[str]`) -> Self
 
-### [+] Extra Methods (belugas-only) (8)
+### [+] Extra Methods (belugas-only) (9)
 
 - `fetch_all`
 - `group_by_all`
@@ -179,10 +177,10 @@ Each summary cell is relative to Polars.
 - `join_cross`
 - `query`
 - `shape`
+- `try_into`
 - `union`
 
 ## Expr
-
 
 ### [x] Missing Methods (91)
 
@@ -504,7 +502,7 @@ Each summary cell is relative to Polars.
   - **Polars**: (`other: Any`) -> Expr
   - **belugas**: (`right: IntoExprColumn | bytes | bytearray | memoryview | int`) -> Self
 
-### [+] Extra Methods (belugas-only) (362)
+### [+] Extra Methods (belugas-only) (363)
 
 - `acos`
 - `acosh`
@@ -838,6 +836,7 @@ Each summary cell is relative to Polars.
 - `to_json`
 - `to_map`
 - `trunc`
+- `try_into`
 - `try_strptime`
 - `typeof`
 - `union_extract`
@@ -871,7 +870,6 @@ Each summary cell is relative to Polars.
 
 ## LazyGroupBy
 
-
 ### [x] Missing Methods (4)
 
 - `having`
@@ -894,9 +892,7 @@ Each summary cell is relative to Polars.
 
 ### [+] Extra Methods (belugas-only) (0)
 
-
 ## ExprStringNameSpace
-
 
 ### [x] Missing Methods (11)
 
@@ -1085,7 +1081,6 @@ Each summary cell is relative to Polars.
 
 ## ExprListNameSpace
 
-
 ### [x] Missing Methods (16)
 
 - `agg`
@@ -1221,7 +1216,6 @@ Each summary cell is relative to Polars.
 
 ## ExprStructNameSpace
 
-
 ### [x] Missing Methods (4)
 
 - `drop`
@@ -1257,7 +1251,6 @@ Each summary cell is relative to Polars.
 
 ## ExprNameNameSpace
 
-
 ### [x] Missing Methods (5)
 
 - `map_fields`
@@ -1282,7 +1275,6 @@ Each summary cell is relative to Polars.
 - `inner`
 
 ## ExprArrayNameSpace
-
 
 ### [x] Missing Methods (6)
 
@@ -1386,7 +1378,6 @@ Each summary cell is relative to Polars.
 - `zip`
 
 ## ExprDateTimeNameSpace
-
 
 ### [x] Missing Methods (18)
 
@@ -1504,7 +1495,6 @@ Each summary cell is relative to Polars.
 - `yearweek`
 
 ## ModuleFunctions
-
 
 ### [x] Missing Methods (117)
 
@@ -1879,7 +1869,6 @@ Each summary cell is relative to Polars.
 
 ## selectors
 
-
 ### [x] Missing Methods (13)
 
 - `alpha`
@@ -1926,9 +1915,7 @@ Each summary cell is relative to Polars.
 
 ### [+] Extra Methods (belugas-only) (0)
 
-
 ## DataType
-
 
 ### [x] Missing Methods (5)
 
@@ -1960,7 +1947,6 @@ Each summary cell is relative to Polars.
 - `from_str`
 
 ## Schema
-
 
 ### [x] Missing Methods (19)
 
@@ -2002,6 +1988,5 @@ Each summary cell is relative to Polars.
   - **Polars**: ()
 
 ### [!] Signature Mismatches (0)
-
 
 ### [+] Extra Methods (belugas-only) (0)
