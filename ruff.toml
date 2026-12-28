@@ -6,7 +6,7 @@ lint.ignore = [
   "missing-trailing-comma",
   "missing-trailing-comma",
   "missing-copyright-notice",
-  "non-imperative-mood",
+  "non-imperative-docstring-summary",
   "line-too-long",
   "line-contains-todo",
   "pandas-use-of-dot-is-null",
@@ -18,13 +18,13 @@ lint.ignore = [
   "too-many-branches",
   "magic-value-comparison",
   "assert",
-  "exec-builtin",
+  "exec",
   "suspicious-subprocess-import",
-  "hardcoded-sql-expression",
+  "suspicious-sql-string-construction",
   "private-member-access",
   "print",
-  "p-print",
-  "runtime-cast-value",
+  "pprint",
+  "cast-with-unquoted-type",
   "missing-todo-author",
   "missing-todo-link",
   "relative-imports",
@@ -39,11 +39,11 @@ parametrize-values-type = "tuple"
 convention = "google"
 
 [lint.per-file-ignores]
-"src/belugas/_fns.py" = ["builtin-argument-shadowing", "any-type", "boolean-type-hint-positional-argument", "boolean-default-value-positional-argument", "too-many-arguments", "eq-without-hash", "signature-in-docstring"]
-"src/belugas/meta.py" = ["boolean-type-hint-positional-argument"]
+"src/belugas/_fns.py" = ["builtin-parameter-shadowing", "any-type", "boolean-annotated-positional-parameter", "boolean-positional-parameter-default", "too-many-parameters", "eq-without-hash", "signature-in-docstring"]
+"src/belugas/meta.py" = ["boolean-annotated-positional-parameter"]
 "src/belugas/typing.py" = ["any-type", "undocumented-public-method", "undocumented-magic-method", "bad-dunder-method-name"]
-"t.py" = ["missing-return-type-public-function", "undocumented-public-module", "undocumented-public-class", "undocumented-public-function"]
-"tests/*" = ["undocumented-public-module", "undocumented-public-class", "undocumented-public-method", "undocumented-public-function", "undocumented-public-package", "call-datetime-without-tzinfo", "boolean-type-hint-positional-argument"]
+"t.py" = ["missing-return-annotation-for-public-function", "undocumented-public-module", "undocumented-public-class", "undocumented-public-function"]
+"tests/*" = ["undocumented-public-module", "undocumented-public-class", "undocumented-public-method", "undocumented-public-function", "undocumented-public-package", "call-datetime-without-tzinfo", "boolean-annotated-positional-parameter"]
 
 [lint.isort]
 combine-as-imports = true
